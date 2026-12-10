@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ABG Tutor">
+<meta name="theme-color" content="#9b0c26">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="apple-touch-icon" sizes="152x152" href="icons/icon-152.png">
+<link rel="apple-touch-icon" sizes="167x167" href="icons/icon-167.png">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+<title>ABG Tutor course</title>
+<meta name="claude:search" content="An interactive course on arterial blood gas and acid-base interpretation, from pH basics to mixed disorders in ICU patients. Learners read short modules, solve step-by-step clinical cases, practise on randomly generated blood gases, and plug any gas into a live analyser that plots it on an acid-base map. Styled like a blood gas analyser printout in arterial red and cobalt.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, clinical and exact, with a teacher's warmth
+   IDEA a blood gas analyser printout on a ward round: slips of thermal paper, red arterial ink, the acid-base map on the wall
+   PICTURE the live acid-base map (PaCO2 vs HCO3 with pH isopleths and the six compensation bands) with the patient's gas plotted
+   COLOUR white ground, arterial crimson leading, cobalt for CO2/lungs, paper tone for slips; deep plum-black at night
+   TYPE IBM Plex Sans Condensed for titles, Plex Sans for text, Plex Mono for analyser numbers
+   LAYOUT crimson header band; first screen = title over map + analyser slip; phone = title, map, inputs, reading */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141116);--ink:light-dark(#17151b,#eeebf0);--mut:light-dark(#5b5763,#a9a4b0);--line:light-dark(#e4e0e7,#2f2a34);--paper:light-dark(#f7f4ee,#1d1920);--red:light-dark(#b0102b,#ff6b7d);--redbg:light-dark(#fbe9ec,#3a1820);--blue:light-dark(#2350c8,#89a5ff);--bluebg:light-dark(#e8eefc,#1b2342);--ok:light-dark(#18744a,#62d394);--okbg:light-dark(#e6f4ec,#14301f);--warn:light-dark(#9a5a00,#f2b660);--warnbg:light-dark(#fdf1df,#33270f);--band:#9b0c26}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"IBM Plex Sans Condensed","IBM Plex Sans",sans-serif;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(32px,4.6vw,50px)}
+h2{font-size:clamp(26px,3.2vw,36px)}
+h3{font-size:21px;margin-top:1.4em}
+p{margin:0 0 .9em;max-width:70ch}
+a{color:var(--red)}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.top{background:var(--band);color:#fff;position:sticky;top:0;z-index:5}
+.top .in{display:flex;align-items:center;gap:18px;padding:10px max(4vw,16px)}
+.brand{font:700 20px "IBM Plex Sans Condensed",sans-serif;color:#fff;text-decoration:none;white-space:nowrap}
+.nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.nav a{flex:none;color:#ffe3e7;text-decoration:none;padding:9px 11px;border-radius:8px;font-size:15px;white-space:nowrap}
+.nav a:hover,.nav a:focus-visible{background:rgba(255,255,255,.14);color:#fff}
+.nav a.on{background:#fff;color:var(--band);font-weight:600}
+.nav a .tick{color:#9df0bd;margin-left:4px}
+.nav a.on .tick{color:#18744a}
+.band{padding-block:clamp(24px,3.6vw,52px);padding-inline:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.view{display:none}
+.view.on{display:block}
+.lede{font-size:18px;color:var(--mut);max-width:62ch}
+.hero{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:24px;align-items:start;margin-top:18px}
+.fig{position:relative;min-height:420px;background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig.small{min-height:320px}
+svg text{font:13px "IBM Plex Sans",sans-serif;paint-order:stroke;stroke:var(--paper);stroke-width:4px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mut);margin-top:8px}
+.legend i{display:inline-block;width:14px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle}
+.slip{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;font-family:"IBM Plex Mono",monospace}
+.slip h3{font-family:"IBM Plex Sans Condensed",sans-serif;margin:0 0 8px;font-size:18px}
+.inputs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 10px}
+.inputs label{display:flex;flex-direction:column;font:13px "IBM Plex Sans",sans-serif;color:var(--mut)}
+.inputs input,select{font:16px "IBM Plex Mono",monospace;padding:8px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px;width:100%}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.presetrow{display:flex;gap:8px;align-items:center;margin:10px 0 2px;flex-wrap:wrap;font-family:"IBM Plex Sans",sans-serif;font-size:14px}
+.presetrow select{flex:1 1 180px;font:15px "IBM Plex Sans",sans-serif}
+.read{margin-top:14px;font-family:"IBM Plex Sans",sans-serif}
+.read ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.read li{border-left:4px solid var(--line);padding:6px 10px;background:var(--bg);border-radius:0 8px 8px 0;font-size:15px}
+.read li b{display:block;font-size:13px;color:var(--mut);font-weight:600}
+.read li.ok{border-color:var(--ok)}
+.read li.warn{border-color:var(--warn)}
+.read li.bad{border-color:var(--red)}
+.verdict{font:600 19px/1.3 "IBM Plex Sans Condensed",sans-serif;margin:12px 0 0;color:var(--red)}
+.bigph{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.bigph strong{font:600 clamp(40px,6vw,60px)/1 "IBM Plex Mono",monospace;color:var(--red)}
+.bigph span{font-family:"IBM Plex Sans",sans-serif;color:var(--mut)}
+.method{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;counter-reset:s;margin-top:16px}
+.method div{border-top:3px solid var(--red);padding:12px 4px 4px;counter-increment:s}
+.method div::before{content:"Q" counter(s);font:600 14px "IBM Plex Mono",monospace;color:var(--red)}
+.method h3{margin:.2em 0 .3em;font-size:19px}
+.method p{font-size:15px;margin:0;color:var(--mut)}
+.path{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px}
+.card{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--bg)}
+.card:hover{border-color:var(--red)}
+.card h3{margin:0 0 6px;font-size:20px}
+.card p{margin:0;color:var(--mut);font-size:15px}
+.card .meta{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mut);margin-top:10px}
+.card .meta .done{color:var(--ok);font-weight:600}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.article{max-width:820px}
+.article h2{margin-top:.2em}
+.hook{background:var(--redbg);border-radius:14px;padding:16px 20px;margin:14px 0 22px}
+.hook p:last-child,.pearl p:last-child{margin:0}
+.pearl{border-left:4px solid var(--blue);background:var(--bluebg);padding:12px 16px;border-radius:0 12px 12px 0;margin:16px 0}
+.src{font-size:13px;color:var(--mut);margin-top:6px}
+.formula{font:600 17px/1.5 "IBM Plex Mono",monospace;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0 14px;overflow-x:auto;white-space:nowrap}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin:8px 0 16px;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mut);font-size:14px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.q{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:16px 0;background:var(--bg)}
+.q .qq{font-weight:600;margin-bottom:10px}
+.opts{display:grid;gap:8px}
+.opts button,.btn{font:15px/1.35 "IBM Plex Sans",sans-serif;text-align:left;padding:11px 14px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);cursor:pointer}
+.opts button:hover{border-color:var(--blue)}
+.opts button.right{background:var(--okbg);border-color:var(--ok)}
+.opts button.wrong{background:var(--redbg);border-color:var(--red)}
+.opts button[disabled]{cursor:default}
+.why{display:none;margin:10px 0 0;padding:10px 12px;border-radius:10px;background:var(--paper);font-size:15px}
+.q.done .why{display:block}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff;text-align:center;font-weight:600}
+.btn.ghost{background:transparent}
+.numrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.numrow input{font:16px "IBM Plex Mono",monospace;padding:8px;border:1px solid var(--line);border-radius:8px;width:9em;min-height:44px;background:var(--bg);color:var(--ink)}
+.fb{font-weight:600;margin-top:8px}
+.fb.ok{color:var(--ok)}
+.fb.no{color:var(--red)}
+.case-top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:start}
+.printout{background:var(--paper);border:1px solid var(--line);border-radius:6px 6px 14px 14px;padding:14px 18px 18px;font-family:"IBM Plex Mono",monospace;font-size:15px;box-shadow:0 1px 0 var(--line)}
+.printout .hd{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--mut);padding-bottom:6px;margin-bottom:8px;font-size:13px;color:var(--mut)}
+.printout .row{display:grid;grid-template-columns:7.5em 1fr 4.5em;gap:8px;padding:2px 0}
+.printout .row .v{text-align:right;font-weight:600}
+.printout .row .f{font-size:13px;color:var(--mut)}
+.printout .row.hi .v,.printout .row.lo .v{color:var(--red)}
+.printout .tag{margin-top:8px;border-top:1px dashed var(--mut);padding-top:6px;font-size:13px;color:var(--mut)}
+.steps{margin-top:18px}
+.step{display:none}
+.step.show{display:block}
+.debrief{display:none;background:var(--bluebg);border-radius:14px;padding:18px 20px;margin-top:18px}
+.debrief.show{display:block}
+.caselist{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px;margin-top:16px}
+.lvl{font-size:13px;font-weight:600;padding:2px 8px;border-radius:20px;background:var(--paper);border:1px solid var(--line);white-space:nowrap}
+.drillbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.score{display:flex;gap:18px;flex-wrap:wrap;font-size:15px;color:var(--mut);margin:6px 0 12px}
+.score b{color:var(--ink);font:600 22px "IBM Plex Mono",monospace;margin-right:4px}
+.foot{color:var(--mut);font-size:14px;border-top:1px solid var(--line);margin-top:30px;padding-top:14px}
+@media(max-width:900px){.hero,.case-top,.drillbox,.split{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.inputs{grid-template-columns:repeat(2,minmax(0,1fr))}.fig{min-height:340px}table{font-size:13px}th,td{padding:6px 4px}.printout{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.pulse{animation:none!important}}
+@keyframes pulse{0%{r:9;opacity:.7}100%{r:22;opacity:0}}
+.pulse{animation:pulse 1.6s ease-out infinite}
+.top .in{padding-top:max(10px,env(safe-area-inset-top));padding-left:max(4vw,16px,env(safe-area-inset-left));padding-right:max(4vw,16px,env(safe-area-inset-right))}
+body{padding-bottom:env(safe-area-inset-bottom)}
+.brand{display:inline-flex;align-items:center;gap:9px;flex:none}.brand svg{width:28px;height:28px;flex:none;border-radius:7px}
+@media (display-mode:standalone){html{scroll-padding-top:calc(72px + env(safe-area-inset-top))}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+<a class="brand" href="#home"><svg viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" fill="#c3142f"/><path fill="#fff" d="M512 132C604 268 790 428 790 612A278 278 0 1 1 234 612C234 428 420 268 512 132Z"/><g transform="rotate(-7 512 664)"><rect x="322" y="652" width="380" height="24" rx="12" fill="#17151b"/><circle cx="384" cy="596" r="56" fill="#b0102b"/><circle cx="640" cy="596" r="56" fill="#2350c8"/></g><path d="M512 668L566 776H458Z" fill="#17151b"/></svg>ABG Tutor</a>
+<nav class="nav" id="nav">
+<a href="#home" data-v="home">Start</a>
+<a href="#language" data-v="language">Language of pH</a>
+<a href="#primary" data-v="primary">Primary disorder</a>
+<a href="#compensation" data-v="compensation">Compensation</a>
+<a href="#gaps" data-v="gaps">The gaps</a>
+<a href="#oxygen" data-v="oxygen">Oxygenation</a>
+<a href="#alkalosis" data-v="alkalosis">Metabolic alkalosis</a>
+<a href="#acids" data-v="acids">Lactate, ketones, Stewart</a>
+<a href="#cases" data-v="cases">Case rounds</a>
+<a href="#drill" data-v="drill">Drill</a>
+<a href="#formulas" data-v="formulas">Formula sheet</a>
+</nav></div></header>
+
+<main>
+<!-- ============ HOME ============ -->
+<section class="view" id="v-home"><div class="band"><div class="wrap">
+<h1>Read any blood gas in seven questions</h1>
+<p class="lede">A course built from Marino's <i>The ICU Book</i>, Irwin &amp; Rippe and <i>ICU Protocols</i>. Seven short modules give you the 20% that does 80% of the work, then twelve ward cases make you use it. Below, a live analyser: change any value and watch the gas move on the acid-base map.</p>
+<div class="hero">
+<div>
+<div class="fig" id="mapHome"><svg role="img" aria-label="Acid-base map with the current blood gas plotted"></svg></div>
+<div class="legend" id="legHome"></div>
+</div>
+<div class="slip">
+<h3>Analyser</h3>
+<div class="presetrow"><label for="preset">Load a gas</label><select id="preset"></select></div>
+<div class="inputs" id="anIn">
+<label>pH<input id="a-ph" inputmode="decimal" value="7.50"></label>
+<label>PaCO₂ mmHg<input id="a-pco2" inputmode="decimal" value="50"></label>
+<label>HCO₃ mEq/L<input id="a-hco3" inputmode="decimal" value="38"></label>
+<label>Na<input id="a-na" inputmode="decimal" value="132"></label>
+<label>Cl<input id="a-cl" inputmode="decimal" value="82"></label>
+<label>Albumin g/dL<input id="a-alb" inputmode="decimal" value="3.6"></label>
+<label>PaO₂ mmHg<input id="a-pao2" inputmode="decimal" value="68"></label>
+<label>FiO₂<input id="a-fio2" inputmode="decimal" value="0.21"></label>
+<label>Age<input id="a-age" inputmode="decimal" value="52"></label>
+</div>
+<div class="read" id="anOut"></div>
+</div>
+</div>
+</div></div>
+
+<div class="band" style="background:var(--paper)"><div class="wrap">
+<h2>The seven questions you ask of every gas</h2>
+<p>This is the 20%. Every module and case below is just practice at asking these in order. Stop at none of them early: most errors come from quitting at the pH.</p>
+<div class="method">
+<div><h3>Is it real?</h3><p>[H⁺] = 24 × PaCO₂ / HCO₃ must match the pH. Air bubble, venous blood or a typo can fool you.</p></div>
+<div><h3>Acidaemia or alkalaemia?</h3><p>pH below 7.35 or above 7.45. A normal pH does not mean a normal gas.</p></div>
+<div><h3>Which is primary?</h3><p>pH and PaCO₂ move the same way: metabolic. Opposite ways: respiratory.</p></div>
+<div><h3>Is the response what it should be?</h3><p>Winter's formula, the 0.7 rule, acute 0.1/0.2 vs chronic 0.4. Off target means a second disorder.</p></div>
+<div><h3>What is the anion gap?</h3><p>Always, even when the pH is alkaline. Correct it for albumin.</p></div>
+<div><h3>Which gap next?</h3><p>High AG: delta ratio, then osmolar gap if unexplained. Normal AG: urine anion gap. Alkalosis: urine chloride.</p></div>
+<div><h3>How is the oxygen?</h3><p>P/F ratio and A-a gradient: hypoventilation, V/Q mismatch or shunt.</p></div>
+</div>
+<p class="src" style="margin-top:14px">Built on Marino ch. 31 stepwise approach (Stages I to III) and ICU Protocols ch. 58 (Pandit), steps 1 to 7.</p>
+</div></div>
+
+<div class="band"><div class="wrap">
+<h2>Course path</h2>
+<p>Do the modules in order the first time; each ends with a few questions that unlock nothing and grade nothing except your confidence. Then go on rounds.</p>
+<div class="path" id="pathCards"></div>
+</div></div>
+</section>
+
+<!-- ============ M1 LANGUAGE ============ -->
+<section class="view" id="v-language"><div class="band"><div class="wrap article">
+<h2>Module 1. The language of pH</h2>
+<div class="hook"><p><b>On rounds.</b> A house officer reads out "pH 7.30, so a bit acidotic." The professor asks: "How much more hydrogen ion is that than normal?" Silence. The answer is 25% more, and it matters, because a fall from 7.10 to 7.00 adds 20 nEq/L while a fall from 7.40 to 7.30 adds only 10. The pH scale hides that.</p></div>
+<h3>pH is a disguised hydrogen ion concentration</h3>
+<p>pH = −log[H⁺]. Normal plasma pH 7.40 means [H⁺] = 40 nEq/L. That is nanoequivalents: about a million times less than sodium, so hydrogen ion behaves like a trace element. Marino points out three awkward features of pH: it has no units, it moves opposite to [H⁺], and it is logarithmic, so equal pH steps are unequal acid loads.</p>
+<div class="scroll"><table style="max-width:520px"><thead><tr><th>pH</th><th class="n">[H⁺] nEq/L</th><th>pH</th><th class="n">[H⁺] nEq/L</th></tr></thead><tbody>
+<tr><td>7.00</td><td class="n">100</td><td>7.40</td><td class="n">40</td></tr>
+<tr><td>7.10</td><td class="n">80</td><td>7.50</td><td class="n">32</td></tr>
+<tr><td>7.20</td><td class="n">64</td><td>7.60</td><td class="n">25</td></tr>
+<tr><td>7.30</td><td class="n">50</td><td>7.70</td><td class="n">20</td></tr></tbody></table></div>
+<p>Bedside trick from ICU Protocols: start at 40 for pH 7.40; for every 0.1 fall multiply by 1.25, for every 0.1 rise multiply by 0.8. Between 7.25 and 7.50, [H⁺] ≈ 80 minus the last two digits of the pH (7.32 gives 48).</p>
+<p class="src">Marino ch. 31, Table 31.1, pp. 587–588. ICU Protocols ch. 58, step 7.</p>
+
+<h3>The one equation</h3>
+<div class="formula">[H⁺] = 24 × PaCO₂ / HCO₃</div>
+<p>This is the Henderson equation, and it is the whole traditional subject. The numerator is run by the lungs (CO₂, the volatile acid). The denominator is run by the kidneys (bicarbonate). A primary rise in PaCO₂ is respiratory acidosis, a fall is respiratory alkalosis; a primary fall in HCO₃ is metabolic acidosis, a rise is metabolic alkalosis.</p>
+<div class="pearl"><p><b>Validity check.</b> Put PaCO₂ and HCO₃ into the equation and compare with the [H⁺] from the pH. If they disagree by more than about 10%, the report is internally inconsistent: recheck the sample before you treat it. (Analysers calculate HCO₃ from pH and PaCO₂, so an inconsistent slip usually means a transcription error or a venous chemistry HCO₃ drawn at a different time.)</p></div>
+
+<h3>Normal values worth memorising</h3>
+<div class="scroll"><table><thead><tr><th>Variable</th><th>Range</th><th>Use in sums</th></tr></thead><tbody>
+<tr><td>pH</td><td>7.35–7.45 (Marino: 7.36–7.44)</td><td>7.40</td></tr>
+<tr><td>PaCO₂</td><td>35–45 mmHg</td><td>40</td></tr>
+<tr><td>HCO₃</td><td>22–26 mEq/L</td><td>24</td></tr>
+<tr><td>PaO₂ (room air)</td><td>80–100 mmHg, falls with age</td><td>age table, module 5</td></tr>
+<tr><td>Anion gap</td><td>12 ± 4 classically; 7 ± 4 on modern analysers</td><td>12 (or your lab's)</td></tr>
+<tr><td>Lactate</td><td>≤ 2 mmol/L</td><td>≥ 4 is clinically significant</td></tr></tbody></table></div>
+<p><b>Acidaemia</b> is a blood pH below normal; <b>acidosis</b> is a process that adds acid or removes base. A patient can have an acidosis with a normal or even high pH if an alkalosis is running at the same time (Irwin ch. 198).</p>
+
+<h3>The sample can lie</h3>
+<ul>
+<li><b>Air bubbles</b> raise PO₂ and lower PCO₂; exposure time matters more than bubble size. Expel air at once and discard frothy samples.</li>
+<li><b>Delay</b>: blood cells keep consuming O₂ and producing CO₂, so PO₂ and pH fall. Cool the sample if it can't be run at once (worse with very high white counts).</li>
+<li><b>Excess heparin</b> dilutes the sample and lowers PCO₂ and PO₂; pH barely changes.</li>
+<li><b>Venous sample</b>: no flash, no pulsation, no autofilling. Cross-check with the pulse oximeter.</li>
+</ul>
+<p>Even a perfect sample varies: in stable ventilated patients PaO₂ wandered by up to 36 mmHg and PaCO₂ by up to 12 mmHg within an hour (Marino Table 20.2). Treat trends and patients, not single numbers.</p>
+<p class="src">ICU Protocols ch. 58, step 1; Marino ch. 20, p. 398.</p>
+
+<div class="q" data-a="1"><p class="qq">pH 7.10. What is the [H⁺]?</p><div class="opts"><button>60 nEq/L</button><button>80 nEq/L</button><button>100 nEq/L</button></div><p class="why">40 × 1.25 = 50 (7.30), × 1.25 = 64 (7.20), × 1.25 = 80 (7.10). Double the normal hydrogen ion for a pH change that looks like "0.3".</p></div>
+<div class="q" data-a="2"><p class="qq">A slip reads pH 7.40, PaCO₂ 40, HCO₃ 12. Your move?</p><div class="opts"><button>Metabolic acidosis with full compensation</button><button>Mixed disorder</button><button>The numbers are inconsistent: recheck the sample</button></div><p class="why">24 × 40 / 12 = 80 nEq/L, which is a pH of 7.10, not 7.40. The equation fails, so one of the values is wrong. No interpretation survives an invalid gas.</p></div>
+<div class="q" data-a="0"><p class="qq">A large air bubble sat in the syringe for 20 minutes. The report most likely shows</p><div class="opts"><button>Falsely high PO₂ and falsely low PCO₂</button><button>Falsely low PO₂ and high PCO₂</button><button>No change if the syringe was capped</button></div><p class="why">Room air has a PO₂ near 150 and a PCO₂ near zero, so the sample equilibrates toward those values. Duration of exposure matters more than bubble volume.</p></div>
+</div></div></section>
+
+<!-- ============ M2 PRIMARY ============ -->
+<section class="view" id="v-primary"><div class="band"><div class="wrap article">
+<h2>Module 2. Find the primary disorder in ten seconds</h2>
+<div class="hook"><p><b>The trap.</b> A patient with pyloric obstruction has pH 7.50 and PaCO₂ 50. The registrar writes "CO₂ retainer, avoid oxygen." Wrong: the high PaCO₂ is the lungs' response to a metabolic alkalosis. The direction rule below would have caught it in one glance.</p></div>
+<h3>Marino's rules, using only pH and PaCO₂</h3>
+<div class="scroll"><table><thead><tr><th>Rule</th><th>What you see</th><th>What it means</th></tr></thead><tbody>
+<tr><td>1</td><td>pH or PaCO₂ outside the normal range</td><td>There is an acid-base disorder</td></tr>
+<tr><td>2a</td><td>pH and PaCO₂ both abnormal, <b>same direction</b></td><td>Primary <b>metabolic</b> disorder (pH tells you acidosis or alkalosis)</td></tr>
+<tr><td>2b</td><td>pH and PaCO₂ both abnormal, <b>opposite directions</b></td><td>Primary <b>respiratory</b> disorder</td></tr>
+<tr><td>3</td><td>Only one of them abnormal</td><td>Mixed metabolic plus respiratory disorder, equal and opposite</td></tr></tbody></table></div>
+<p>Why it works: in a metabolic acidosis the low HCO₃ drops the pH and the lungs blow off CO₂, so both fall together. In a respiratory acidosis the high PaCO₂ itself drops the pH, so they go opposite ways.</p>
+<div class="pearl"><p><b>Rule 3 in practice.</b> pH 7.38 with PaCO₂ 55: only the PaCO₂ is abnormal. High PaCO₂ is a respiratory acidosis, and since the pH is normal there must be an equal metabolic alkalosis. The classic patient: COPD on diuretics.</p></div>
+<p>The traditional four, with their secondary responses, which always move in the <b>same direction</b> as the primary change:</p>
+<div class="scroll"><table><thead><tr><th>Primary disorder</th><th>Primary change</th><th>Secondary response</th></tr></thead><tbody>
+<tr><td>Metabolic acidosis</td><td>↓ HCO₃</td><td>↓ PaCO₂ (hyperventilation)</td></tr>
+<tr><td>Metabolic alkalosis</td><td>↑ HCO₃</td><td>↑ PaCO₂ (hypoventilation)</td></tr>
+<tr><td>Respiratory acidosis</td><td>↑ PaCO₂</td><td>↑ HCO₃ (renal retention)</td></tr>
+<tr><td>Respiratory alkalosis</td><td>↓ PaCO₂</td><td>↓ HCO₃ (renal excretion)</td></tr></tbody></table></div>
+<p>If PaCO₂ and HCO₃ move in <b>opposite</b> directions (high PaCO₂ with low HCO₃, or low PaCO₂ with high HCO₃) there are two primary disorders pushing the pH the same way. These are the dangerous ones, with the most extreme pH values.</p>
+<p class="src">Marino ch. 31, Table 31.2 and Stage I rules 1–3, pp. 589, 592–593.</p>
+
+<div class="q" data-a="0"><p class="qq">pH 7.23, PaCO₂ 23, HCO₃ 9.</p><div class="opts"><button>Primary metabolic acidosis</button><button>Primary respiratory alkalosis</button><button>Mixed disorder with normal pH</button></div><p class="why">pH low, PaCO₂ low: same direction, so metabolic, and the low pH makes it an acidosis. Marino's own example.</p></div>
+<div class="q" data-a="1"><p class="qq">pH 7.54, PaCO₂ 23, HCO₃ 19.</p><div class="opts"><button>Primary metabolic alkalosis</button><button>Primary respiratory alkalosis</button><button>Primary metabolic acidosis</button></div><p class="why">pH up, PaCO₂ down: opposite directions, so respiratory; high pH makes it alkalosis. The slightly low HCO₃ is the renal response.</p></div>
+<div class="q" data-a="2"><p class="qq">pH 7.18, PaCO₂ 60, HCO₃ 22.</p><div class="opts"><button>Acute respiratory acidosis alone</button><button>Metabolic acidosis with respiratory compensation</button><button>Combined respiratory and metabolic acidosis</button></div><p class="why">The high PaCO₂ is respiratory acidosis, but acute hypercapnia to 60 should nudge HCO₃ up to about 26. A HCO₃ of 22 means a metabolic acidosis too. Think cardiac arrest, or a septic patient tiring out.</p></div>
+</div></div></section>
+
+<!-- ============ M3 COMPENSATION ============ -->
+<section class="view" id="v-compensation"><div class="band"><div class="wrap article">
+<h2>Module 3. Is the response what it should be?</h2>
+<div class="hook"><p><b>The question that finds second disorders.</b> Two septic patients both have HCO₃ 15. One has PaCO₂ 30, the other 42. The first is compensating. The second is a patient whose respiratory muscles are failing, and who will arrest if you send him to the ward. The only difference is a formula.</p></div>
+<p>Marino prefers the term <b>secondary responses</b>, because they limit the pH change but never fully correct it. So a normal pH with abnormal PaCO₂ and HCO₃ is a mixed disorder until proven otherwise, and a response that overshoots means a second process.</p>
+<h3>Speed matters</h3>
+<p>The lungs respond to a metabolic disorder within 30 to 120 minutes and finish in 12 to 24 hours. The kidneys respond to a respiratory disorder slowly, over 2 to 3 days. That is why respiratory disorders are split into <b>acute</b> and <b>chronic</b>, and metabolic ones are not.</p>
+<h3>The formulas</h3>
+<div class="scroll"><table><thead><tr><th>Primary disorder</th><th>Expected response</th><th>Bedside version</th></tr></thead><tbody>
+<tr><td>Metabolic acidosis</td><td>PaCO₂ = 1.5 × HCO₃ + 8 ± 2 (Winter)</td><td>PaCO₂ ≈ last two digits of pH (pH 7.27 → 27)</td></tr>
+<tr><td>Metabolic alkalosis</td><td>PaCO₂ = 40 + 0.7 × (HCO₃ − 24)</td><td>Rarely goes above 55</td></tr>
+<tr><td>Acute respiratory acidosis</td><td>HCO₃ = 24 + 0.1 × (PaCO₂ − 40)</td><td>+1 per 10 mmHg</td></tr>
+<tr><td>Chronic respiratory acidosis</td><td>HCO₃ = 24 + 0.4 × (PaCO₂ − 40)</td><td>+3.5 to 4 per 10</td></tr>
+<tr><td>Acute respiratory alkalosis</td><td>HCO₃ = 24 − 0.2 × (40 − PaCO₂)</td><td>−2 per 10</td></tr>
+<tr><td>Chronic respiratory alkalosis</td><td>HCO₃ = 24 − 0.4 × (40 − PaCO₂)</td><td>−4 per 10</td></tr></tbody></table></div>
+<p class="src">Marino Fig. 31.1 (equations from Adrogué and Madias), p. 591; Winter's formula and the pH-digits rule from Irwin ch. 198; "rule of 1, 2, 3, 4" from ICU Protocols ch. 58. Marino writes the metabolic acidosis response as ΔPaCO₂ = 1.2 × ΔHCO₃; Winter's gives nearly the same answer and is easier to remember. Irwin warns Winter's is inaccurate once HCO₃ is above 20, and the digits rule fails near pH 7.0.</p>
+
+<h3>Reading the result</h3>
+<ul>
+<li><b>Metabolic disorder:</b> PaCO₂ higher than expected means an added respiratory acidosis (sedation, fatigue, neuromuscular weakness). Lower than expected means an added respiratory alkalosis (sepsis, pain, salicylate, hypoxaemia, liver failure).</li>
+<li><b>Respiratory disorder:</b> HCO₃ near the acute value means acute. Near the chronic value means chronic and fully adapted. Between them: acute on chronic, or still adapting. Above the chronic value: added metabolic alkalosis. Below the acute value: added metabolic acidosis.</li>
+</ul>
+<div class="pearl"><p><b>Weak brakes.</b> The response to metabolic alkalosis is feeble because the carotid bodies are easier to stimulate than to suppress. HCO₃ has to rise from 24 to about 32 before the PaCO₂ crosses 46 (Marino Fig. 33.2). A HCO₃ of 40 predicts a PaCO₂ of only about 51.</p></div>
+<p>ICU Protocols adds a pH method for respiratory disorders: acute change in pH = 0.008 × ΔPaCO₂; chronic = 0.003 × ΔPaCO₂. Whichever the measured pH sits nearer tells you the tempo.</p>
+
+<div class="q" data-a="1"><p class="qq">Metabolic acidosis, HCO₃ 10. What PaCO₂ do you expect?</p><div class="opts"><button>About 30</button><button>About 23</button><button>About 15</button></div><p class="why">1.5 × 10 + 8 = 23 (range 21–25). A PaCO₂ of 30 would mean a co-existing respiratory acidosis; 15 would mean a respiratory alkalosis, as in salicylate poisoning.</p></div>
+<div class="q" data-a="0"><p class="qq">PaCO₂ 60 with HCO₃ 32, and the history is a 10-year smoker with breathlessness for months.</p><div class="opts"><button>Chronic respiratory acidosis, fully adapted</button><button>Acute respiratory acidosis</button><button>Respiratory acidosis plus metabolic alkalosis</button></div><p class="why">Acute would give 24 + 2 = 26. Chronic gives 24 + 0.4 × 20 = 32, exactly the measured value. Marino uses this very example.</p></div>
+<div class="q" data-a="2"><p class="qq">pH 7.32, PaCO₂ 23, HCO₃ 16. Marino's verdict?</p><div class="opts"><button>Simple metabolic acidosis, appropriately compensated</button><button>Metabolic acidosis plus respiratory acidosis</button><button>Metabolic acidosis plus respiratory alkalosis</button></div><p class="why">Expected PaCO₂ = 1.5 × 16 + 8 = 32 (Marino's 1.2 rule gives 30). Measured 23 is well below, so something else is driving ventilation.</p></div>
+</div></div></section>
+
+<!-- ============ M4 GAPS ============ -->
+<section class="view" id="v-gaps"><div class="band"><div class="wrap article">
+<h2>Module 4. Mind the gaps</h2>
+<div class="hook"><p><b>Why bother?</b> "Metabolic acidosis" is a category, not a diagnosis. The gaps tell you which acid. They also expose acidoses that are hiding behind a normal or alkaline pH, which is where the clinical points are won.</p></div>
+<h3>Anion gap: electroneutrality on a napkin</h3>
+<p>Cations must equal anions. We measure Na, Cl and HCO₃; the rest are unmeasured. So Na + unmeasured cations = Cl + HCO₃ + unmeasured anions, and rearranged:</p>
+<div class="formula">AG = Na − (Cl + HCO₃)    normal ≈ 12 (lab-dependent: 7 ± 4 on newer analysers)</div>
+<div class="scroll"><table style="max-width:560px"><thead><tr><th>Unmeasured anions</th><th class="n">mEq/L</th><th>Unmeasured cations</th><th class="n">mEq/L</th></tr></thead><tbody>
+<tr><td>Albumin</td><td class="n">15</td><td>Calcium</td><td class="n">5</td></tr>
+<tr><td>Organic acids</td><td class="n">5</td><td>Potassium</td><td class="n">4.5</td></tr>
+<tr><td>Phosphate</td><td class="n">2</td><td>Magnesium</td><td class="n">1.5</td></tr>
+<tr><td>Sulfate</td><td class="n">1</td><td></td><td></td></tr>
+<tr><td><b>Total</b></td><td class="n"><b>23</b></td><td><b>Total</b></td><td class="n"><b>11</b></td></tr></tbody></table></div>
+<p class="src">Marino Table 31.3, p. 595.</p>
+<h3>Albumin: the gap's biggest secret</h3>
+<p>Albumin is most of the normal gap, about 2.5 to 3 mEq/L per g/dL. Up to 90% of ICU patients are hypoalbuminaemic, so a "normal" gap can hide a lactic acidosis.</p>
+<div class="formula">Corrected AG = AG + 2.5 × (4.0 − albumin g/dL)</div>
+<p class="src">ICU Protocols uses 4.0 as normal albumin; Marino uses 4.5 (AGc = AG + 2.5 × (4.5 − albumin)). This course uses 4.0 throughout. Marino also notes the AG is not a reliable screen for lactic acidosis: measure lactate.</p>
+
+<h3>High gap or normal gap?</h3>
+<div class="split">
+<div><p><b>High AG (an acid with its own anion)</b>: MUDPILERS</p>
+<ul><li><b>M</b>ethanol</li><li><b>U</b>raemia (advanced renal failure)</li><li><b>D</b>KA, alcoholic and starvation ketoacidosis</li><li><b>P</b>aracetamol (pyroglutamic acid), propylene glycol, paraldehyde</li><li><b>I</b>soniazid, iron</li><li><b>L</b>actate (L and D)</li><li><b>E</b>thylene glycol</li><li><b>R</b>habdomyolysis</li><li><b>S</b>alicylate</li></ul></div>
+<div><p><b>Normal AG (bicarbonate lost, chloride gained)</b>: HARDUP</p>
+<ul><li><b>H</b>yperalimentation, <b>H</b>Cl or NH₄Cl, large-volume <b>0.9% saline</b></li><li><b>A</b>cetazolamide</li><li><b>R</b>enal tubular acidosis</li><li><b>D</b>iarrhoea, pancreatic or biliary fistula, high ileostomy</li><li><b>U</b>reterosigmoidostomy (colon swaps Cl for HCO₃; rare with an ileal conduit)</li><li><b>P</b>ost-hypocapnia</li></ul></div>
+</div>
+<p>Normal-gap acidoses are <b>hyperchloraemic</b>: chloride replaces the lost bicarbonate. Ketoacidosis can run a normal gap when the kidney excretes ketoanions and keeps chloride, especially during treatment.</p>
+<p class="src">ICU Protocols Tables 58.1, 58.2; Marino Table 31.4; Irwin ch. 198, Tables 198.1–198.3.</p>
+
+<h3>Delta ratio (gap-gap): is there a second metabolic disorder?</h3>
+<div class="formula">Δ ratio = (AG − 12) / (24 − HCO₃)</div>
+<p>In a pure high-gap acidosis, each mEq of acid consumes one HCO₃ and leaves one anion, so the rise in gap roughly equals the fall in bicarbonate.</p>
+<div class="scroll"><table><thead><tr><th>Ratio</th><th>Meaning</th><th>Example</th></tr></thead><tbody>
+<tr><td class="n">&lt; 1</td><td>HCO₃ fell more than the gap rose: added normal-gap acidosis</td><td>DKA after litres of saline; lactic acidosis plus diarrhoea</td></tr>
+<tr><td class="n">1 to 2</td><td>Pure high-gap acidosis (ketoacidosis ≈ 1, lactic ≈ 1.6)</td><td>Septic shock</td></tr>
+<tr><td class="n">&gt; 2</td><td>HCO₃ fell less than expected: added metabolic alkalosis</td><td>DKA with days of vomiting</td></tr></tbody></table></div>
+<p class="src">Marino calls it the gap-gap ratio and simplifies to below or above 1 (ch. 31, pp. 596–597). Irwin explains why lactic acidosis sits near 1.6: intracellular and bone buffers absorb part of the acid load (ch. 198). ICU Protocols expresses the same idea as a "delta gap" (ΔAG − ΔHCO₃): above +6 suggests alkalosis, below −6 a hyperchloraemic acidosis.</p>
+
+<h3>Urine anion gap: for normal-gap acidosis</h3>
+<div class="formula">UAG = urine Na + urine K − urine Cl</div>
+<p>A healthy kidney facing acidosis excretes acid as ammonium chloride. NH₄⁺ is not measured but Cl is, so the UAG turns <b>negative</b> (diarrhoea, fistula). If the gap is <b>positive</b>, the kidney cannot excrete acid: think distal RTA. Renal failure can make it positive even with diarrhoea.</p>
+<p class="src">Irwin ch. 198; ICU Protocols ch. 58.</p>
+
+<h3>Osmolar gap: the toxic alcohol detector</h3>
+<div class="formula">Calc osm = 2 × Na + glucose/18 + BUN/2.8 (+ ethanol/3.7)</div>
+<p>Osmolar gap = measured minus calculated, normally under 10. A high gap with a high-AG acidosis and no ethanol, lactate or ketones to explain it means methanol or ethylene glycol until proven otherwise. If your lab reports urea, not BUN: BUN = urea (mg/dL) / 2.14, so use urea/6 in the formula.</p>
+<div class="pearl"><p><b>Timing beats thresholds.</b> Early after ingestion the parent alcohol gives a big osmolar gap and little anion gap. As it is metabolised to formate or glycolate, the osmolar gap shrinks and the anion gap grows. A normal osmolar gap does not rule out poisoning, and the gap must be measured by freezing-point depression. Lactate, ketones and sepsis also raise it a little (Irwin ch. 99). In ICU, high-dose lorazepam for more than 48 hours can produce an osmolar-gap acidosis from propylene glycol (Irwin ch. 198; Marino ch. 32).</p></div>
+
+<div class="q" data-a="2"><p class="qq">Na 136, Cl 108, HCO₃ 15, albumin 1.8. Lactate 5.8. The AG?</p><div class="opts"><button>13, normal: this is a hyperchloraemic acidosis only</button><button>13, but lactate is unrelated to the gap</button><button>13 raw, 18.5 corrected: a high-gap acidosis is hiding</button></div><p class="why">13 + 2.5 × (4 − 1.8) = 18.5. Albumin, the main unmeasured anion, was missing, which masked the lactate. This patient is in Case 2.</p></div>
+<div class="q" data-a="0"><p class="qq">AG 28, HCO₃ 20. Delta ratio and meaning?</p><div class="opts"><button>4: there is also a metabolic alkalosis</button><button>0.25: there is also a normal-gap acidosis</button><button>1: pure high-gap acidosis</button></div><p class="why">(28 − 12)/(24 − 20) = 16/4 = 4. Sixteen mEq of acid should have dropped the HCO₃ to about 8. Something has been adding bicarbonate back: vomiting, NG suction, diuretics.</p></div>
+<div class="q" data-a="1"><p class="qq">Normal-gap acidosis with hypokalaemia; urine Na 35, K 30, Cl 40.</p><div class="opts"><button>UAG −25: diarrhoea</button><button>UAG +25: suspect distal RTA</button><button>UAG is useless here</button></div><p class="why">35 + 30 − 40 = +25. The kidney is not making ammonium chloride, so the defect is renal acid excretion. Distal RTA also comes with hypokalaemia, alkaline urine (pH above 5.5) and nephrocalcinosis.</p></div>
+</div></div></section>
+
+<!-- ============ M5 OXYGEN ============ -->
+<section class="view" id="v-oxygen"><div class="band"><div class="wrap article">
+<h2>Module 5. Oxygenation: what the PaO₂ is really telling you</h2>
+<div class="hook"><p><b>A post-op puzzle.</b> Two drowsy patients on the ward both have PaO₂ 55 on room air. One needs naloxone. The other needs a CT pulmonary angiogram. The A-a gradient tells them apart in one line of arithmetic.</p></div>
+<h3>The alveolar gas equation</h3>
+<div class="formula">PAO₂ = FiO₂ × (760 − 47) − PaCO₂ / 0.8</div>
+<div class="formula">A-a gradient = PAO₂ − PaO₂      on room air at sea level: PAO₂ ≈ 150 − PaCO₂/0.8</div>
+<p>Every mmHg of CO₂ in the alveolus displaces oxygen. That is why pure hypoventilation causes hypoxaemia with a <b>normal</b> gradient: the lung is fine, there is just less oxygen arriving.</p>
+<div class="scroll"><table style="max-width:600px"><thead><tr><th>Age</th><th class="n">PaO₂ (room air)</th><th class="n">Normal A-a</th></tr></thead><tbody>
+<tr><td>20</td><td class="n">84–95</td><td class="n">4–17</td></tr>
+<tr><td>40</td><td class="n">78–90</td><td class="n">10–24</td></tr>
+<tr><td>60</td><td class="n">72–84</td><td class="n">17–31</td></tr>
+<tr><td>80</td><td class="n">67–79</td><td class="n">25–38</td></tr></tbody></table></div>
+<p>Quick rule: expected A-a ≈ age/4 + 4 on room air. Marino warns the gradient also rises 5 to 7 mmHg for every 10% increase in FiO₂ (loss of hypoxic vasoconstriction), and on a ventilator you should add mean airway pressure to barometric pressure. So the A-a gradient is most trustworthy on room air.</p>
+<p class="src">Marino ch. 20, Table 20.1 and pp. 396–397; ICU Protocols ch. 58, step 4.</p>
+<h3>Ratios that survive oxygen therapy</h3>
+<ul>
+<li><b>P/F ratio</b> = PaO₂ / FiO₂. Normal 400–500. Below 200 suggests a shunt fraction above 20%. With bilateral infiltrates and PEEP of at least 5: 200–300 mild, 100–200 moderate, under 100 severe ARDS. Its weak point is guessing FiO₂ on nasal prongs or open masks.</li>
+<li><b>a/A ratio</b> = PaO₂ / PAO₂, normally 0.75 to 0.82 whatever the FiO₂.</li>
+</ul>
+<h3>Three mechanisms of hypoxaemia</h3>
+<div class="scroll"><table><thead><tr><th>Source</th><th>A-a gradient</th><th>Mixed venous PO₂</th><th>ICU examples</th></tr></thead><tbody>
+<tr><td>Hypoventilation</td><td>Normal</td><td>Normal</td><td>Opioids, obesity hypoventilation, Guillain-Barré, critical illness myopathy, hypophosphataemia</td></tr>
+<tr><td>V/Q mismatch (dead space or shunt)</td><td>Increased</td><td>Normal</td><td>Pneumonia, atelectasis, ARDS, pulmonary oedema, embolism, emphysema</td></tr>
+<tr><td>DO₂/VO₂ imbalance</td><td>Increased</td><td>Low</td><td>Low cardiac output, anaemia, hypermetabolism</td></tr></tbody></table></div>
+<div class="pearl"><p><b>Dead space vs shunt.</b> Dead space (ventilated, not perfused; VD/VT above 0.3) gives hypoxaemia and, above 0.5, hypercapnia. Shunt (perfused, not ventilated) drops PaO₂ steadily but leaves PaCO₂ normal or low until the shunt passes 50%, and responds poorly to extra oxygen once the shunt is large.</p></div>
+<p class="src">Marino ch. 20, Fig. 20.1, Tables 20.3–20.4, pp. 392–399.</p>
+<div class="q" data-a="0"><p class="qq">Room air, PaCO₂ 70, PaO₂ 55, age 60. A-a gradient?</p><div class="opts"><button>About 7: pure hypoventilation</button><button>About 40: lung disease</button><button>Cannot calculate without FiO₂</button></div><p class="why">150 − 70/0.8 − 55 = 150 − 87.5 − 55 = 7.5. Normal for 60. The fix is ventilation (reverse the opioid, support breathing), not just oxygen.</p></div>
+<div class="q" data-a="1"><p class="qq">FiO₂ 0.6, PaO₂ 90. P/F ratio?</p><div class="opts"><button>540</button><button>150</button><button>54</button></div><p class="why">90 / 0.6 = 150. With bilateral infiltrates and PEEP, that is moderate ARDS, despite a "reassuring" PaO₂ of 90.</p></div>
+</div></div></section>
+
+<!-- ============ M6 ALKALOSIS ============ -->
+<section class="view" id="v-alkalosis"><div class="band"><div class="wrap article">
+<h2>Module 6. Metabolic alkalosis: the surgeon's disorder</h2>
+<div class="hook"><p><b>The most common acid-base disorder in hospital</b> is not lactic acidosis. It is metabolic alkalosis: NG suction, vomiting, diuretics. Marino calls it "a common and often untreated disorder." On a GI surgery floor you will see it daily.</p></div>
+<h3>Generation and maintenance</h3>
+<p>Alkalosis starts with loss of H⁺ (vomiting, NG aspirate, which holds 50–100 mEq/L of H⁺, 120–160 of Cl and 10–15 of K), gain of HCO₃, or volume loss. A normal kidney would excrete the extra bicarbonate within hours. The alkalosis persists only because the kidney is prevented from doing so, by three things:</p>
+<ol>
+<li><b>Chloride depletion</b>: low chloride in the distal tubule switches off pendrin, the Cl/HCO₃ exchanger that secretes bicarbonate. This is the main mechanism, and why chloride, not volume, fixes it. "Contraction alkalosis" is a misnomer.</li>
+<li><b>Hypokalaemia</b>: K⁺ leaves cells and H⁺ enters, acidifying tubular cells, which reabsorb more HCO₃.</li>
+<li><b>Aldosterone</b>: drives the luminal H⁺ pump.</li>
+</ol>
+<div class="pearl"><p><b>Paradoxical aciduria.</b> In late gastric outlet obstruction the urine is acid despite an alkaline blood. The kidney is defending volume by reabsorbing sodium, but there is too little chloride to go with it, so sodium is swapped for H⁺ and K⁺. The acid urine is a sign of severe chloride and potassium depletion.</p></div>
+<h3>Urine chloride sorts the causes</h3>
+<div class="scroll"><table><thead><tr><th>Type</th><th>Urine Cl</th><th>Causes</th><th>Volume</th></tr></thead><tbody>
+<tr><td>Chloride-responsive</td><td>&lt; 15–20 mEq/L</td><td>Vomiting, NG suction, diuretics (after the drug wears off), chloride-wasting diarrhoea, villous adenoma, laxative abuse, post-hypercapnia</td><td>Depleted</td></tr>
+<tr><td>Chloride-resistant</td><td>&gt; 20–25 mEq/L</td><td>Primary aldosteronism, Cushing's, liquorice, Bartter, Liddle, severe hypokalaemia (K &lt; 2), active diuretic</td><td>Expanded or normal</td></tr></tbody></table></div>
+<p>Almost all ICU cases are chloride-responsive. Diarrhoea usually causes acidosis, but laxative abuse and villous adenoma lose chloride-rich fluid and cause alkalosis.</p>
+<h3>Does it matter?</h3>
+<p>Often less than you fear: one patient lived through a HCO₃ of 151 (Marino). But alkalosis shifts the haemoglobin curve left, suppresses ventilation (a problem when weaning), and causes arrhythmias with hypokalaemia. Neurological signs like tetany are more typical of respiratory alkalosis.</p>
+<h3>Treatment, in order</h3>
+<div class="formula">Cl deficit (mEq) = 0.2 × weight (kg) × (100 − plasma Cl)<br>Volume of 0.9% saline (L) = Cl deficit / 154</div>
+<ol>
+<li><b>0.9% saline</b> at about 100–125 mL/h above ongoing losses, unless oedematous (each litre adds about 825 mL to the interstitium).</li>
+<li><b>Potassium as KCl</b>, always the chloride salt. Check magnesium: hypokalaemia will not correct while Mg is low.</li>
+<li><b>Reduce the cause</b>: PPI to cut gastric H⁺ loss from NG drainage; stop or reduce diuretics.</li>
+<li><b>Acetazolamide</b> 5–10 mg/kg IV or PO if saline is not an option (oedema, heart failure); peak effect about 15 h, urine pH should rise above 7.</li>
+<li><b>0.1 N HCl</b> via a central vein for severe refractory alkalaemia (pH &gt; 7.5): H⁺ deficit = 0.5 × weight × (HCO₃ − 30), at no more than 0.2 mEq/kg/h.</li>
+</ol>
+<p class="src">Marino ch. 33, Tables 33.1–33.3, pp. 619–628; ICU Protocols ch. 58, Tables 58.3–58.4.</p>
+<div class="q" data-a="1"><p class="qq">70 kg man, persistent vomiting, plasma Cl 80. Saline needed to replace the chloride deficit?</p><div class="opts"><button>About 0.9 L</button><button>About 1.8 L</button><button>About 4 L</button></div><p class="why">0.2 × 70 × (100 − 80) = 280 mEq; 280 / 154 = 1.8 L (Marino's worked example), plus KCl and ongoing losses.</p></div>
+<div class="q" data-a="2"><p class="qq">Metabolic alkalosis, urine Cl 60, BP 170/100, K 2.9, no diuretics.</p><div class="opts"><button>Give 2 L saline</button><button>Laxative abuse</button><button>Chloride-resistant: look for mineralocorticoid excess</button></div><p class="why">High urine chloride, hypertension and hypokalaemia point to aldosterone excess (primary aldosteronism, Cushing's, liquorice). Saline would only expand volume further; treat with KCl and spironolactone or the cause.</p></div>
+</div></div></section>
+
+<!-- ============ M7 ACIDS ============ -->
+<section class="view" id="v-acids"><div class="band"><div class="wrap article">
+<h2>Module 7. Lactate, ketones, bicarbonate and Stewart</h2>
+<div class="hook"><p><b>Marino's big idea:</b> "It's not the acidosis." Ketoacidosis and lactic acidosis can produce the same pH, yet DKA survives far better. The danger lies in the metabolic derangement that makes the acid, not in the hydrogen ion itself. Treat the engine, not the exhaust.</p></div>
+<h3>Lactate</h3>
+<ul>
+<li>Normal ≤ 2 mmol/L; <b>≥ 4</b> carries prognostic weight in shock, and <b>clearance</b> (normal within 24 h) predicts better than the first value.</li>
+<li>In sepsis, lactate rises mainly from more pyruvate (adrenaline, inflammation) and blocked pyruvate dehydrogenase ("cytopathic hypoxia"), not only from tissue hypoxia. Lactate is also a fuel that the heart takes up (the lactate shuttle).</li>
+<li>Look beyond shock: <b>thiamine deficiency</b> (alcoholics, malnourished, long TPN), <b>metformin</b> with renal failure (mortality over 45%, dialyse), nucleoside antiretrovirals, linezolid, adrenaline, nitroprusside, cyanide, carbon monoxide, <b>propylene glycol</b> from high-dose lorazepam or diazepam, seizures (up to 15 mmol/L, transient), liver failure, severe alkalosis (pH above 7.6).</li>
+<li><b>D-lactic acidosis</b>: short bowel or jejunoileal bypass, colonic bacteria ferment carbohydrate. Confusion, ataxia, high AG, and a normal routine lactate, because the assay only measures L-lactate. Ask for D-lactate.</li>
+</ul>
+<h3>Ketones</h3>
+<ul>
+<li>β-hydroxybutyrate dominates: about 3:1 over acetoacetate in DKA and up to 8:1 in alcoholic ketoacidosis (ethanol makes NADH).</li>
+<li>The nitroprusside dipstick detects only acetoacetate and acetone, so it under-reads AKA and can turn <b>more</b> positive as DKA improves. Use blood β-OHB.</li>
+<li>DKA can have a normal gap (ketoanions lost in urine with chloride kept). Following HCO₃ alone during treatment is misleading; follow the AG or the gap-gap ratio.</li>
+<li>AKA: dextrose-saline, and thiamine before glucose. Usually settles in 24 h.</li>
+</ul>
+<h3>Bicarbonate: why it so rarely helps</h3>
+<ul>
+<li>The pK of the CO₂/HCO₃ system is 6.1, so it buffers best between pH 5.1 and 7.1, not in the physiological range.</li>
+<li>Each ampoule is a CO₂ load (PCO₂ over 200 mmHg in 7.5% NaHCO₃): it can worsen intracellular and CSF acidosis unless ventilation rises, and may raise lactate.</li>
+<li>Acidaemia often raises cardiac output through catecholamines, and may protect energy-starved cells.</li>
+<li>When to consider it: pH below 7.0 and deteriorating (Marino: give half of 0.6 × weight × (15 − HCO₃), and continue only if there is a response). Irwin's threshold is pH 7.15–7.20, or HCO₃ below 10–12. Better cases: normal-gap acidosis from bicarbonate loss, severe hyperkalaemia, salicylate poisoning (urine alkalinisation), and preparing a severely acidotic patient for intubation.</li>
+</ul>
+<h3>The Stewart view, in five lines</h3>
+<p>Peter Stewart argued that PaCO₂ and HCO₃ are not independent: HCO₃ is a result, not a cause. The independent variables are PaCO₂, the <b>strong ion difference</b> (SID) and the total of <b>weak acids</b> (mainly albumin and phosphate).</p>
+<div class="formula">Apparent SID ≈ Na + K + Mg + Ca − Cl − lactate ≈ Na − Cl ≈ 40</div>
+<ul>
+<li>A fall in SID lowers pH: hyperchloraemia, lactate, ketones and other unmeasured anions all do this.</li>
+<li><b>0.9% saline has an SID of 0</b> (154 − 154), so large volumes dilute plasma SID and cause acidosis: pH fell from 7.41 to 7.28 in two hours at 30 mL/kg/h, while Ringer's lactate (effective SID 28) left it unchanged.</li>
+<li>Low albumin removes a weak acid, which is alkalinising. That is why hypoalbuminaemic ICU patients often have a near-normal pH while hiding a lactate.</li>
+<li>A practical bedside proxy: Na − Cl below about 32 suggests a hyperchloraemic component.</li>
+</ul>
+<p class="src">Marino ch. 32, pp. 601–614, and ch. 12, pp. 220–223; Irwin ch. 198; ICU Protocols ch. 59.</p>
+<div class="q" data-a="2"><p class="qq">Alcoholic, vomiting, AG 24, urine ketones "trace". What test changes management?</p><div class="opts"><button>Repeat urine dipstick in 6 h</button><button>Serum amylase only</button><button>Blood β-hydroxybutyrate</button></div><p class="why">In AKA the NADH from ethanol shifts ketones to β-OHB, which nitroprusside cannot see. A "trace" dipstick can coexist with 13 mmol/L of ketoacids (Marino Fig. 32.4).</p></div>
+<div class="q" data-a="0"><p class="qq">Why does 6 L of 0.9% saline cause acidosis in Stewart's terms?</p><div class="opts"><button>Its SID of zero dilutes the plasma SID of about 40</button><button>It contains hidden lactic acid</button><button>It dilutes PaCO₂</button></div><p class="why">Na and Cl are equal in saline. Adding it pulls plasma Na − Cl down, and a lower SID forces more water to dissociate into H⁺.</p></div>
+</div></div></section>
+
+<!-- ============ CASES LIST ============ -->
+<section class="view" id="v-cases"><div class="band"><div class="wrap">
+<h2>Case rounds</h2>
+<p>Twelve patients, ordered from the commonest to the cleverest. Each is a series of questions asked one at a time, the way a good teacher would at the bedside, followed by a debrief on the concept underneath. Numeric answers accept a sensible margin.</p>
+<div class="caselist" id="caseCards"></div>
+</div></div></section>
+
+<!-- ============ CASE VIEW ============ -->
+<section class="view" id="v-case"><div class="band"><div class="wrap" id="caseView"></div></div></section>
+
+<!-- ============ DRILL ============ -->
+<section class="view" id="v-drill"><div class="band"><div class="wrap">
+<h2>Drill: unlimited blood gases</h2>
+<p>Each gas is generated from the compensation formulas, so there is always one right answer. Two questions per gas: the primary disorder, then whether the response fits. Ten in a row and the method is yours.</p>
+<div class="score" id="drillScore"></div>
+<div class="drillbox">
+<div><div class="printout" id="drillSlip"></div><div class="fig small" id="mapDrill" style="margin-top:14px"><svg role="img" aria-label="Acid-base map for the drill gas"></svg></div></div>
+<div id="drillQ"></div>
+</div>
+</div></div></section>
+
+<!-- ============ FORMULAS ============ -->
+<section class="view" id="v-formulas"><div class="band"><div class="wrap">
+<h2>Formula sheet</h2>
+<p>Everything in the course on one page, with where it comes from.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Question</th><th>Formula</th><th>Interpretation</th><th>Source</th></tr></thead><tbody>
+<tr><td>Is the gas valid?</td><td class="mono">[H⁺] = 24 × PaCO₂ / HCO₃</td><td>Must match 10^(9 − pH) within about 10%</td><td>Marino 31.2; ICU Prot. step 7</td></tr>
+<tr><td>Metabolic acidosis response</td><td class="mono">PaCO₂ = 1.5 × HCO₃ + 8 ± 2</td><td>Higher: + resp. acidosis. Lower: + resp. alkalosis</td><td>Irwin ch. 198 (Winter); Marino 31.4</td></tr>
+<tr><td>Metabolic alkalosis response</td><td class="mono">PaCO₂ = 40 + 0.7 × (HCO₃ − 24)</td><td>Weak response</td><td>Marino 31.6</td></tr>
+<tr><td>Acute respiratory acidosis</td><td class="mono">HCO₃ = 24 + 0.1 × (PaCO₂ − 40)</td><td>Below: + met. acidosis</td><td>Marino Fig. 31.1</td></tr>
+<tr><td>Chronic respiratory acidosis</td><td class="mono">HCO₃ = 24 + 0.4 × (PaCO₂ − 40)</td><td>Above: + met. alkalosis</td><td>Marino 31.10</td></tr>
+<tr><td>Acute respiratory alkalosis</td><td class="mono">HCO₃ = 24 − 0.2 × (40 − PaCO₂)</td><td>Above: + met. alkalosis</td><td>Marino Fig. 31.1</td></tr>
+<tr><td>Chronic respiratory alkalosis</td><td class="mono">HCO₃ = 24 − 0.4 × (40 − PaCO₂)</td><td>Below: + met. acidosis</td><td>Marino 31.11</td></tr>
+<tr><td>Anion gap</td><td class="mono">Na − (Cl + HCO₃)</td><td>Normal about 12 (lab-dependent)</td><td>Marino 31.14</td></tr>
+<tr><td>Albumin-corrected AG</td><td class="mono">AG + 2.5 × (4.0 − albumin)</td><td>Use in every ICU patient</td><td>ICU Prot. ch. 58; Marino 31.15</td></tr>
+<tr><td>Delta ratio</td><td class="mono">(AG − 12) / (24 − HCO₃)</td><td>&lt; 1 + NAGMA; 1–2 pure; &gt; 2 + met. alkalosis</td><td>Marino 31.16; Irwin ch. 198</td></tr>
+<tr><td>Urine anion gap</td><td class="mono">UNa + UK − UCl</td><td>Negative: GI loss. Positive: RTA</td><td>Irwin ch. 198</td></tr>
+<tr><td>Osmolar gap</td><td class="mono">Measured − (2Na + Glu/18 + BUN/2.8)</td><td>&gt; 10: alcohols, glycols, also ketones, lactate</td><td>Irwin ch. 198, ch. 99</td></tr>
+<tr><td>Alveolar O₂</td><td class="mono">PAO₂ = FiO₂ × 713 − PaCO₂ / 0.8</td><td>Room air: 150 − PaCO₂/0.8</td><td>Marino 20.5</td></tr>
+<tr><td>A-a gradient</td><td class="mono">PAO₂ − PaO₂</td><td>Normal ≈ age/4 + 4 on air; +5–7 per 10% FiO₂</td><td>Marino Table 20.1</td></tr>
+<tr><td>P/F ratio</td><td class="mono">PaO₂ / FiO₂</td><td>&lt; 300, 200, 100: mild, moderate, severe ARDS</td><td>Marino ch. 20; ICU Prot. ch. 58</td></tr>
+<tr><td>Chloride deficit</td><td class="mono">0.2 × wt × (100 − Cl)</td><td>÷ 154 = litres of 0.9% saline</td><td>Marino Table 33.2</td></tr>
+<tr><td>H⁺ deficit (HCl)</td><td class="mono">0.5 × wt × (HCO₃ − 30)</td><td>0.1 N HCl, central line, ≤ 0.2 mEq/kg/h</td><td>Marino Table 33.3</td></tr>
+<tr><td>Bicarbonate deficit</td><td class="mono">0.6 × wt × (15 − HCO₃)</td><td>Give half, only for pH &lt; 7.0 and worsening</td><td>Marino 32.5</td></tr>
+<tr><td>Sodium in hyperglycaemia</td><td class="mono">Na + 1.6 × (glucose − 100)/100</td><td>Marino 1.6–2; ICU Prot. 2.4 per 100 above 200</td><td>Marino ch. 32; ICU Prot. ch. 59</td></tr>
+<tr><td>Strong ion difference</td><td class="mono">≈ Na − Cl</td><td>Normal about 40; 0.9% saline 0, Ringer's lactate 28</td><td>Marino ch. 12</td></tr>
+</tbody></table></div>
+</div></div></section>
+</main>
+<div class="band" style="padding-top:0"><div class="wrap foot">For learning, built from three ICU textbooks; always check local protocols and laboratory reference ranges before acting on a number. Progress is saved in this browser only. <button class="btn ghost" id="resetP" style="margin-left:8px">Reset progress</button></div></div>
+
+<script>
+{
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const r1=x=>Math.round(x*10)/10, r2=x=>Math.round(x*100)/100;
+const phOf=(h,c)=>6.1+Math.log10(h/(0.03*c));
+let P={done:{},cases:{},drill:{n:0,ok:0,best:0}};
+try{const s=JSON.parse(localStorage.getItem('abg-course-v1')||'null');if(s)P=Object.assign(P,s)}catch(e){}
+const save=()=>{try{localStorage.setItem('abg-course-v1',JSON.stringify(P))}catch(e){}};
+
+/* ---------- interpretation engine ---------- */
+function interp(v){
+  const S=[],{ph,pco2,hco3}=v;let verdict=[];
+  if(!(ph>6.5&&ph<8&&pco2>5&&pco2<150&&hco3>2&&hco3<70))return{S:[{k:'Check the values',t:'Enter pH, PaCO₂ and HCO₃ in usual units.',c:'warn'}],verdict:'',code:''};
+  const Hm=24*pco2/hco3,Hp=Math.pow(10,9-ph),dev=Math.abs(Hm-Hp)/Hp;
+  S.push({k:'1. Valid?',t:`24 × ${pco2}/${hco3} = ${r1(Hm)} nEq/L; pH ${ph} means ${r1(Hp)}. `+(dev<=0.1?'Consistent.':'Mismatch of '+Math.round(dev*100)+'%: recheck the sample.'),c:dev<=0.1?'ok':'bad'});
+  const st=ph<7.35?'Acidaemia':ph>7.45?'Alkalaemia':'pH in the normal range';
+  S.push({k:'2. pH',t:st+(ph>=7.35&&ph<=7.45?' (a normal pH can still hide two disorders).':'.'),c:ph<7.35||ph>7.45?'bad':'ok'});
+  const hiC=pco2>45,loC=pco2<35,hiB=hco3>26,loB=hco3<22;let code='';
+  if(!hiC&&!loC&&!hiB&&!loB&&ph>=7.35&&ph<=7.45){S.push({k:'3. Primary',t:'PaCO₂ and HCO₃ normal: no primary disorder on the gas.',c:'ok'});code='normal';}
+  else if(ph<7.40){
+    if(hiC&&loB){code='mixacid';S.push({k:'3. Primary',t:'High PaCO₂ and low HCO₃ both push pH down: combined respiratory and metabolic acidosis.',c:'bad'});verdict.push('Respiratory + metabolic acidosis');}
+    else if(loB||(!hiC&&hco3<24)){code='ma';S.push({k:'3. Primary',t:`pH below 7.40 with ${loC?'PaCO₂ also low (same direction)':'low HCO₃'}: metabolic acidosis.`,c:'bad'});}
+    else{code='ra';S.push({k:'3. Primary',t:'pH below 7.40 with PaCO₂ high (opposite directions): respiratory acidosis.',c:'bad'});}
+  }else{
+    if(loC&&hiB){code='mixalk';S.push({k:'3. Primary',t:'Low PaCO₂ and high HCO₃ both push pH up: combined respiratory and metabolic alkalosis.',c:'bad'});verdict.push('Respiratory + metabolic alkalosis');}
+    else if(hiB||(!loC&&hco3>24)){code='malk';S.push({k:'3. Primary',t:`pH above 7.40 with ${hiC?'PaCO₂ also high (same direction)':'high HCO₃'}: metabolic alkalosis.`,c:'bad'});}
+    else{code='rl';S.push({k:'3. Primary',t:'pH above 7.40 with PaCO₂ low (opposite directions): respiratory alkalosis.',c:'bad'});}
+  }
+  let comp='';
+  if(code==='ma'){const e=1.5*hco3+8;comp=pco2>e+2?'+ra':pco2<e-2?'+rl':'ok';
+    S.push({k:'4. Response',t:`Winter: 1.5 × ${hco3} + 8 = ${r1(e)} ± 2. Measured ${pco2}: `+(comp==='ok'?'appropriate.':comp==='+ra'?'too high, so a respiratory acidosis too.':'too low, so a respiratory alkalosis too.'),c:comp==='ok'?'ok':'warn'});
+    verdict.push('Metabolic acidosis'+(comp==='+ra'?' + respiratory acidosis':comp==='+rl'?' + respiratory alkalosis':' with appropriate respiratory response'));}
+  if(code==='malk'){const e=40+0.7*(hco3-24);comp=pco2>e+2?'+ra':pco2<e-2?'+rl':'ok';
+    S.push({k:'4. Response',t:`40 + 0.7 × (${hco3} − 24) = ${r1(e)} ± 2. Measured ${pco2}: `+(comp==='ok'?'appropriate hypoventilation.':comp==='+ra'?'too high, so a respiratory acidosis too.':'too low, so a respiratory alkalosis too.'),c:comp==='ok'?'ok':'warn'});
+    verdict.push('Metabolic alkalosis'+(comp==='+ra'?' + respiratory acidosis':comp==='+rl'?' + respiratory alkalosis':' with appropriate respiratory response'));}
+  if(code==='ra'){const d=pco2-40,ea=24+0.1*d,ec=24+0.4*d;
+    comp=hco3<ea-2?'+ma':Math.abs(hco3-ea)<=2?'acute':hco3>ec+2?'+malk':Math.abs(hco3-ec)<=2?'chronic':'aoc';
+    S.push({k:'4. Response',t:`Expected HCO₃: acute ${r1(ea)}, chronic ${r1(ec)}. Measured ${hco3}: `+({'+ma':'below the acute value, so a metabolic acidosis too.',acute:'acute.','+malk':'above the chronic value, so a metabolic alkalosis too.',chronic:'chronic, kidneys fully adapted.',aoc:'in between: acute on chronic, or still adapting.'})[comp],c:comp==='acute'||comp==='chronic'?'ok':'warn'});
+    verdict.push(({'+ma':'Respiratory acidosis + metabolic acidosis',acute:'Acute respiratory acidosis','+malk':'Respiratory acidosis + metabolic alkalosis',chronic:'Chronic respiratory acidosis',aoc:'Acute-on-chronic respiratory acidosis'})[comp]);}
+  if(code==='rl'){const d=40-pco2,ea=24-0.2*d,ec=24-0.4*d;
+    comp=hco3>ea+2?'+malk':Math.abs(hco3-ea)<=2?'acute':hco3<ec-2?'+ma':Math.abs(hco3-ec)<=2?'chronic':'aoc';
+    S.push({k:'4. Response',t:`Expected HCO₃: acute ${r1(ea)}, chronic ${r1(ec)}. Measured ${hco3}: `+({'+malk':'above the acute value, so a metabolic alkalosis too.',acute:'acute.','+ma':'below the chronic value, so a metabolic acidosis too.',chronic:'chronic, kidneys adapted (or a metabolic acidosis if the story is only hours old).',aoc:'in between: still adapting.'})[comp],c:comp==='acute'||comp==='chronic'?'ok':'warn'});
+    verdict.push(({'+malk':'Respiratory alkalosis + metabolic alkalosis',acute:'Acute respiratory alkalosis','+ma':'Respiratory alkalosis + metabolic acidosis',chronic:'Chronic respiratory alkalosis',aoc:'Respiratory alkalosis, partly adapted'})[comp]);}
+  if(code==='normal')verdict.push('No disorder on pH, PaCO₂ and HCO₃');
+  if(v.na>0&&v.cl>0){const ag=v.na-v.cl-hco3,alb=v.alb>0?v.alb:null,agc=alb?ag+2.5*(4-alb):ag;
+    let t=`AG = ${v.na} − (${v.cl} + ${hco3}) = ${r1(ag)}`+(alb&&alb<4?`; corrected for albumin ${alb}: ${r1(agc)}`:'')+'. ',c='ok';
+    if(code==='ma')verdict[0]=verdict[0].replace('Metabolic acidosis',agc>14?'High-AG metabolic acidosis':'Normal-AG (hyperchloraemic) metabolic acidosis');
+    if(agc>14&&/^Chronic respiratory alkalosis/.test(verdict[0]||''))verdict[0]='Respiratory alkalosis';
+    if(agc>14){c='bad';t+='High: an organic or toxic acid is present, whatever the pH.';
+      if(hco3<24){const dr=(agc-12)/(24-hco3);t+=` Delta ratio (${r1(agc)} − 12)/(24 − ${hco3}) = ${r2(dr)}: `+(dr<1?'added normal-gap acidosis.':dr>2?'added metabolic alkalosis.':'pure high-gap acidosis.');
+        if(!verdict.join().includes('etabolic acidosis'))verdict.push('high-AG metabolic acidosis');if(dr>2&&!verdict.join().includes('etabolic alkalosis'))verdict.push('metabolic alkalosis');if(dr<1)verdict.push('plus a normal-AG acidosis');}
+      else{t+=' HCO₃ is not low despite the gap, so a metabolic alkalosis must be offsetting it.';verdict.push('hidden high-AG acidosis');}}
+    else if(code==='ma'){t+='Normal: hyperchloraemic (HARDUP) acidosis. Check the urine anion gap.';c='warn';}
+    else t+='Normal.';
+    S.push({k:'5–6. Gaps',t,c});}
+  if(v.pao2>0&&v.fio2>0){const f=v.fio2>1?v.fio2/100:v.fio2,A=f*713-pco2/0.8,aa=A-v.pao2,pf=v.pao2/f,age=v.age>0?v.age:40,exp=age/4+4;
+    let t=`P/F = ${Math.round(pf)}. PAO₂ = ${r1(A)}, A-a = ${r1(aa)} (expected about ${r1(exp)} on air at age ${age}). `,c='ok';
+    if(f>0.22)t+='On supplemental O₂ the gradient reads high anyway; lean on P/F. ';
+    if(aa<=exp+5&&f<=0.22){t+=v.pao2<80?'Low PaO₂ with a normal gradient: hypoventilation.':'Normal gas exchange.';}
+    else if(aa>exp+5){t+='Raised: V/Q mismatch, shunt or diffusion problem.';c='warn';}
+    if(pf<300)c='bad';
+    S.push({k:'7. Oxygen',t,c});}
+  return{S,verdict:verdict.join(', '),code,comp};
+}
+
+/* ---------- acid-base map ---------- */
+const X0=10,X1=100,Y0=4,Y1=52;
+function drawMap(svg,pt){const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+  const m={l:44,r:14,t:14,b:40},sx=c=>m.l+(c-X0)/(X1-X0)*(W-m.l-m.r),sy=h=>H-m.b-(h-Y0)/(Y1-Y0)*(H-m.t-m.b);
+  const narrow=W<520;let o='';
+  o+=`<defs><clipPath id="cp${svg.parentNode.id}"><rect x="${m.l}" y="${m.t}" width="${W-m.l-m.r}" height="${H-m.t-m.b}"/></clipPath></defs>`;
+  for(let c=20;c<=100;c+=20)o+=`<line x1="${sx(c)}" x2="${sx(c)}" y1="${m.t}" y2="${H-m.b}" stroke="var(--line)"/><text x="${sx(c)}" y="${H-m.b+18}" text-anchor="middle" fill="var(--mut)">${c}</text>`;
+  for(let h=10;h<=50;h+=10)o+=`<line x1="${m.l}" x2="${W-m.r}" y1="${sy(h)}" y2="${sy(h)}" stroke="var(--line)"/><text x="${m.l-8}" y="${sy(h)+4}" text-anchor="end" fill="var(--mut)">${h}</text>`;
+  o+=`<text x="${(W+m.l)/2}" y="${H-6}" text-anchor="middle" fill="var(--ink)">PaCO₂ mmHg</text><text x="12" y="${m.t+4}" fill="var(--ink)" transform="rotate(-90 12 ${m.t+4})" text-anchor="end">HCO₃ mEq/L</text>`;
+  let g=`<g clip-path="url(#cp${svg.parentNode.id})">`;
+  const iso=narrow?[7.0,7.2,7.4,7.6]:[7.0,7.1,7.2,7.3,7.4,7.5,7.6,7.7];
+  iso.forEach(p=>{const k=0.03*Math.pow(10,p-6.1);let c2=Math.min(X1,(Y1)/k);g+=`<line x1="${sx(X0)}" y1="${sy(k*X0)}" x2="${sx(c2)}" y2="${sy(k*c2)}" stroke="var(--mut)" stroke-dasharray="3 4" stroke-width="${p===7.4?1.6:1}" opacity=".7"/>`;
+    const lx=c2<X1?c2:X1,ly=k*lx;g+=`<text x="${sx(lx)-4}" y="${sy(ly)+(c2<X1?14:-6)}" text-anchor="end" fill="var(--mut)">pH ${p.toFixed(1)}</text>`;});
+  const band=(pts,col,op)=>`<polygon points="${pts.map(p=>sx(p[0])+','+sy(p[1])).join(' ')}" fill="${col}" opacity="${op}"/>`;
+  const vb=(f,a,b,col,op)=>{const up=[],dn=[];for(let c=a;a<b?c<=b:c>=b;c+=(a<b?2:-2)){up.push([c,f(c)+2]);dn.push([c,f(c)-2]);}return band(up.concat(dn.reverse()),col,op)};
+  const hb=(f,a,b,col,op)=>{const l=[],r=[];for(let h=a;a<b?h<=b:h>=b;h+=(a<b?1:-1)){l.push([f(h)-2,h]);r.push([f(h)+2,h]);}return band(l.concat(r.reverse()),col,op)};
+  g+=hb(h=>1.5*h+8,5,22,'var(--red)',.32);
+  g+=hb(h=>40+0.7*(h-24),26,50,'var(--red)',.2);
+  g+=vb(c=>24+0.1*(c-40),46,100,'var(--blue)',.22);
+  g+=vb(c=>24+0.4*(c-40),46,100,'var(--blue)',.38);
+  g+=vb(c=>24-0.2*(40-c),34,12,'var(--blue)',.22);
+  g+=vb(c=>24-0.4*(40-c),34,12,'var(--blue)',.38);
+  g+=`<rect x="${sx(35)}" y="${sy(26)}" width="${sx(45)-sx(35)}" height="${sy(22)-sy(26)}" fill="none" stroke="var(--ink)" stroke-width="1.5" rx="3"/>`;
+  g+='</g>';o+=g;
+  if(!narrow){const L=[[22,8,'Metabolic acidosis','start','var(--red)',6],[52,44,'Metabolic alkalosis','end','var(--red)',-6],[96,26.5,'Acute resp. acidosis','end','var(--blue)',22],[96,46,'Chronic resp. acidosis','end','var(--blue)',-8],[14,23,'Acute resp. alkalosis','start','var(--blue)',-10],[12,11,'Chronic','start','var(--blue)',20]];
+    L.forEach(l=>o+=`<text x="${sx(l[0])}" y="${sy(l[1])+l[5]}" text-anchor="${l[3]}" fill="${l[4]}" font-weight="600">${l[2]}</text>`);
+    o+=`<text x="${sx(45)+6}" y="${sy(22)+14}" fill="var(--ink)">Normal</text>`;}
+  if(pt&&pt.pco2>=X0&&pt.pco2<=X1&&pt.hco3>=Y0&&pt.hco3<=Y1){const x=sx(pt.pco2),y=sy(pt.hco3);
+    o+=`<circle class="pulse" cx="${x}" cy="${y}" r="9" fill="var(--red)"/><circle cx="${x}" cy="${y}" r="7" fill="var(--red)" stroke="var(--paper)" stroke-width="2.5"/>`;
+    o+=`<text x="${x+(x>W*0.6?-12:12)}" y="${y-12}" text-anchor="${x>W*0.6?'end':'start'}" fill="var(--ink)" font-weight="600">pH ${pt.ph}</text>`;}
+  svg.innerHTML=o;}
+const maps={};
+function mountMap(id,getPt){const box=document.getElementById(id);if(!box)return;const svg=box.querySelector('svg');maps[id]={svg,getPt};
+  const ro=new ResizeObserver(()=>drawMap(svg,getPt()));ro.observe(box);maps[id].ro=ro;}
+const redraw=id=>{const m=maps[id];if(m)drawMap(m.svg,m.getPt())};
+const legendHTML=`<span><i style="background:color-mix(in srgb,var(--red) 40%,transparent)"></i>Metabolic: expected PaCO₂ band</span><span><i style="background:color-mix(in srgb,var(--blue) 25%,transparent)"></i>Acute respiratory</span><span><i style="background:color-mix(in srgb,var(--blue) 45%,transparent)"></i>Chronic respiratory</span><span>Dashed lines: pH isopleths</span>`;
+$('#legHome').innerHTML=legendHTML+' <span>A dot outside every band means a mixed disorder.</span>';
+
+/* ---------- cases data ---------- */
+const NORM={ph:[7.35,7.45],pco2:[35,45],pao2:[80,100],hco3:[22,26],na:[135,145],k:[3.5,5],cl:[98,106],alb:[3.5,5],lac:[0,2],glu:[70,140]};
+const LAB={ph:['pH',''],pco2:['PaCO₂','mmHg'],pao2:['PaO₂','mmHg'],fio2:['FiO₂',''],hco3:['HCO₃','mEq/L'],na:['Na','mEq/L'],k:['K','mEq/L'],cl:['Cl','mEq/L'],alb:['Albumin','g/dL'],lac:['Lactate','mmol/L'],glu:['Glucose','mg/dL']};
+const C=[
+{id:1,t:'The vomiting man with a splash',lvl:'Foundation',tag:'Metabolic alkalosis, urine Cl, paradoxical aciduria',
+ story:'A 52-year-old man, 60 kg, has had three weeks of projectile, non-bilious vomiting of food eaten the day before, and has lost 8 kg. Years of "acidity" treated with antacids. Visible gastric peristalsis, succussion splash, dry tongue, pulse 112. Room air sample.',
+ g:{ph:7.50,pco2:50,pao2:68,fio2:0.21,hco3:38,na:132,k:2.8,cl:82,alb:3.6},extra:'Urine Cl 8 mEq/L, urine pH 5.5',age:52,
+ s:[{q:'What is the primary disorder?',o:['Respiratory acidosis: he is retaining CO₂','Metabolic alkalosis','Respiratory alkalosis'],a:1,w:'pH up and PaCO₂ up move the same way, so the primary disorder is metabolic (Marino rule 2a); the high pH makes it an alkalosis, and the HCO₃ of 38 confirms it.'},
+  {q:'What PaCO₂ do you expect from the lungs\' response? (mmHg)',n:1,a:49.8,tol:2,u:'mmHg',w:'40 + 0.7 × (38 − 24) = 49.8. His 50 is the expected hypoventilation, not lung disease. Do not label him a CO₂ retainer.'},
+  {q:'His PaO₂ is 68. Calculate the A-a gradient on room air.',n:1,a:19.5,tol:3,u:'mmHg',w:'150 − 50/0.8 − 68 = 150 − 62.5 − 68 = 19.5, normal for 52 (about 17). The mild hypoxaemia is just the cost of compensatory hypoventilation.'},
+  {q:'Urine chloride is 8. What does that tell you?',o:['Chloride-responsive alkalosis: saline will correct it','Chloride-resistant: look for aldosterone excess','Renal tubular acidosis'],a:0,w:'Urine Cl below 15 to 20 means the body is hoarding chloride (Marino Table 33.1). Chloride depletion keeps pendrin switched off, so the kidney cannot dump bicarbonate.'},
+  {q:'Why is his urine acid (pH 5.5) when his blood is alkaline?',o:['Laboratory error','To compensate a respiratory acidosis','The kidney reabsorbs sodium avidly, and with no chloride to accompany it, swaps it for H⁺ and K⁺'],a:2,w:'Paradoxical aciduria: volume defence wins over pH defence. Hypokalaemia and aldosterone push the same way. It signals severe Cl and K depletion.'},
+  {q:'Using Marino\'s formula, how many litres of 0.9% saline will replace his chloride deficit?',n:1,a:1.4,tol:0.15,u:'L',w:'Cl deficit = 0.2 × 60 × (100 − 82) = 216 mEq; 216 / 154 = 1.4 L, given on top of ongoing losses, with KCl (always the chloride salt) and magnesium checked. Add a PPI once the NG tube is draining.'}],
+ d:'Metabolic alkalosis is the commonest disorder on a surgical floor. Generation (H⁺ loss) is quick; maintenance needs chloride depletion, hypokalaemia and aldosterone. The cure is chloride and potassium, not "correcting the pH". And when a high PaCO₂ comes with a high pH, look at the bicarbonate before you blame the lungs.',src:'Marino ch. 33, pp. 619–626; ICU Protocols ch. 58, Table 58.4.'},
+{id:2,t:'The leak, the saline and the missing albumin',lvl:'Foundation',tag:'Albumin-corrected AG, delta ratio, SID',
+ story:'A 64-year-old man, day 5 after low anterior resection. Fever, distension, feculent fluid in the pelvic drain. BP 84/50 on noradrenaline, RR 28. He has had 6 L of 0.9% saline overnight. On a 40% mask.',
+ g:{ph:7.32,pco2:30,pao2:88,fio2:0.4,hco3:15,na:136,k:4.2,cl:108,alb:1.8,lac:5.8},age:64,
+ s:[{q:'Primary disorder?',o:['Metabolic acidosis','Respiratory alkalosis','Respiratory acidosis'],a:0,w:'pH and PaCO₂ both down: metabolic, and acidosis.'},
+  {q:'Winter\'s expected PaCO₂?',n:1,a:30.5,tol:1.5,u:'mmHg',w:'1.5 × 15 + 8 = 30.5 ± 2. Measured 30: he is compensating. Watch this number; when it starts rising he is tiring.'},
+  {q:'Calculate the raw anion gap.',n:1,a:13,tol:0.6,u:'mEq/L',w:'136 − (108 + 15) = 13. Many would stop here and call it a normal-gap acidosis.'},
+  {q:'Now correct it for his albumin of 1.8.',n:1,a:18.5,tol:1,u:'mEq/L',w:'13 + 2.5 × (4 − 1.8) = 18.5. High. Albumin is the main unmeasured anion; losing it masked his lactate of 5.8.'},
+  {q:'Delta ratio = (18.5 − 12)/(24 − 15) = 0.72. Meaning?',o:['Pure lactic acidosis','Lactic acidosis plus a normal-gap (hyperchloraemic) acidosis','Lactic acidosis plus metabolic alkalosis'],a:1,w:'The HCO₃ fell more than the gap rose. The extra acid is chloride: 6 L of saline with Cl 154. In Stewart terms his Na − Cl is 28 against a normal of about 40.'},
+  {q:'The intern asks for sodium bicarbonate. Your answer?',o:['Yes, 1 mEq/kg now','No: source control (re-look laparotomy), balanced crystalloid instead of saline, trend lactate','Yes, until HCO₃ is 24'],a:1,w:'pH 7.32 is no reason for bicarbonate. Marino reserves it for pH below 7.0 with deterioration; it adds CO₂ and may raise lactate. Lactate of 4 or more carries prognosis, and its clearance tells you whether source control worked.'}],
+ d:'Two hidden lessons in one gas: hypoalbuminaemia hides a high gap, and saline adds a hyperchloraemic acidosis on top. Correct the gap in every ICU patient, and choose fluids with the acid-base effect in mind. P/F here is 220, so look at the chest too.',src:'Marino ch. 31 pp. 594–597, ch. 32 pp. 601–608, ch. 12 pp. 220–222.'},
+{id:3,t:'DKA: the board question',lvl:'Core',tag:'Gap-gap ratio, K⁺, corrected Na, ketone paradox',
+ story:'A 19-year-old woman with type 1 diabetes is referred to surgery as "acute abdomen": two days of vomiting and pain after missing insulin. Deep sighing breaths. Glucose 520 mg/dL, urine ketones 2+.',
+ g:{ph:7.22,pco2:20,hco3:8,na:130,k:5.6,cl:94,glu:520},age:19,
+ s:[{q:'Winter\'s expected PaCO₂?',n:1,a:20,tol:1.5,u:'mmHg',w:'1.5 × 8 + 8 = 20. Measured 20: Kussmaul breathing is doing exactly its job.'},
+  {q:'Anion gap?',n:1,a:28,tol:0.6,u:'mEq/L',w:'130 − (94 + 8) = 28.'},
+  {q:'Delta ratio (28 − 12)/(24 − 8)?',o:['1.0: pure ketoacidosis','0.5: added normal-gap acidosis','2.5: added alkalosis'],a:0,w:'16/16 = 1. Ketoacidosis sits near 1, since ketoanions are partly lost in urine (Irwin).'},
+  {q:'K is 5.6. How do you handle potassium?',o:['Total body K is high: give none at any stage','Total body K is depleted by 3–5 mEq/kg; give none now, recheck every 1–2 h, add K once below 5','Delay insulin until K is under 4'],a:1,w:'Insulin and correction of acidosis drive K into cells. Marino/ADA: K ≥ 5, give none and check every 2 h; 3.3–5, add 20–30 mEq per litre; below 3.3, hold insulin and replace first.'},
+  {q:'Her sodium corrected for glucose (1.6 per 100 mg/dL)?',n:1,a:136.7,tol:2,u:'mEq/L',w:'130 + 1.6 × (520 − 100)/100 ≈ 136.7. She is not truly hyponatraemic; glucose has pulled water out of cells.'},
+  {q:'Ten hours later, after 6 L of saline and insulin: glucose 210, Na 138, Cl 114, HCO₃ 12, PaCO₂ 26, pH 7.29. The registrar wants more insulin and bicarbonate. What is happening?',o:['Ketoacidosis is not resolving','Ketoacids have cleared; this is now a saline-induced normal-gap acidosis','A new lactic acidosis'],a:1,w:'AG = 138 − 126 = 12, normal. Delta ratio 0/12 = 0. The gap has closed; the low HCO₃ is chloride replacing lost ketoanions. Marino calls this the classic board question: following HCO₃ alone fools you.'},
+  {q:'Her urine ketones are now 3+, higher than on admission. Why?',o:['DKA is relapsing','As the redox state normalises, β-hydroxybutyrate converts to acetoacetate, which the dipstick can see','The dipstick has expired'],a:1,w:'Nitroprusside detects acetoacetate and acetone, not β-OHB. A rising dipstick during recovery is expected. Monitor blood β-OHB and the anion gap instead.'}],
+ d:'The gap-gap ratio is the way to follow DKA. It starts near 1 and falls toward 0 as ketoacids clear and chloride takes their place. And remember the surgical trap: DKA causes abdominal pain that resolves with treatment, so reassess the abdomen once the acidosis is better.',src:'Marino ch. 31 p. 597, ch. 32 pp. 608–613; ICU Protocols ch. 59; Irwin ch. 198.'},
+{id:4,t:'The pancreatic fistula',lvl:'Core',tag:'Normal-gap acidosis, urine anion gap',
+ story:'A 45-year-old woman on day 9 after a Whipple. Her drain is putting out 1.5 L a day of clear, amylase-rich fluid. Weak and nauseated.',
+ g:{ph:7.31,pco2:29,hco3:14,na:136,k:3.1,cl:114,alb:3.5},extra:'Urine Na 40, K 25, Cl 90 mEq/L',age:45,
+ s:[{q:'Winter\'s expected PaCO₂?',n:1,a:29,tol:1.5,u:'mmHg',w:'1.5 × 14 + 8 = 29. Simple metabolic acidosis with appropriate compensation.'},
+  {q:'Albumin-corrected anion gap?',n:1,a:9.25,tol:1,u:'mEq/L',w:'136 − (114 + 14) = 8, plus 2.5 × 0.5 = 9.25. Normal: a hyperchloraemic (HARDUP) acidosis.'},
+  {q:'Urine anion gap?',n:1,a:-25,tol:1,u:'mEq/L',w:'40 + 25 − 90 = −25.'},
+  {q:'What does a negative urine anion gap mean?',o:['The kidney cannot excrete acid: distal RTA','The kidney is excreting plenty of NH₄Cl: the bicarbonate is being lost outside the kidney','Nothing; UAG only works in high-gap acidosis'],a:1,w:'Unmeasured NH₄⁺ travels with measured Cl, so a healthy kidney under acid load gives a negative UAG. Here the loss is pancreatic juice, which is rich in bicarbonate.'},
+  {q:'Best way to replace her drain losses?',o:['0.9% saline, mL for mL','Bicarbonate-containing balanced fluid (Ringer\'s lactate, or added bicarbonate) mL for mL, plus potassium','5% dextrose'],a:1,w:'Saline would add more chloride to a hyperchloraemic acidosis. Replace like with like: the fluid lost is alkaline.'}],
+ d:'Pancreatic fistulae, biliary drains, high ileostomies and diarrhoea all lose bicarbonate and give a normal-gap acidosis with a negative urine anion gap. A positive UAG in the same picture points to the kidney (RTA), unless renal failure limits ammonia production.',src:'Irwin ch. 198 (bicarbonate losses, UAG); ICU Protocols ch. 58, Table 58.2.'},
+{id:5,t:'Drowsy on the morphine pump',lvl:'Foundation',tag:'Acute respiratory acidosis, A-a gradient',
+ story:'A 72-year-old woman, day 1 after open cholecystectomy, on a morphine PCA. Hard to rouse, RR 8, pinpoint pupils. Sample taken on room air before oxygen was started.',
+ g:{ph:7.22,pco2:68,pao2:52,fio2:0.21,hco3:27},age:72,
+ s:[{q:'Primary disorder?',o:['Respiratory acidosis','Metabolic acidosis','Mixed with normal pH'],a:0,w:'pH down, PaCO₂ up: opposite directions, respiratory.'},
+  {q:'Expected HCO₃ if this were acute?',n:1,a:26.8,tol:1,u:'mEq/L',w:'24 + 0.1 × 28 = 26.8 (chronic would be 35). Measured 27: acute.'},
+  {q:'A-a gradient?',n:1,a:13,tol:3,u:'mmHg',w:'150 − 68/0.8 − 52 = 150 − 85 − 52 = 13.'},
+  {q:'What does that gradient tell you?',o:['Pneumonia or embolism is likely','Normal for her age: the hypoxaemia is all hypoventilation','Nothing without a chest X-ray'],a:1,w:'Expected about 72/4 + 4 = 22. Lungs are fine; less air is moving.'},
+  {q:'Management?',o:['High-flow oxygen and observe','Stop the PCA, naloxone, support ventilation if needed','Sodium bicarbonate'],a:1,w:'Oxygen alone would make her SpO₂ look fine while her CO₂ keeps climbing. Treat the cause of hypoventilation.'}],
+ d:'An acute respiratory acidosis barely moves bicarbonate (1 per 10 mmHg). Hypoxaemia with a normal A-a gradient is hypoventilation until proven otherwise: drugs, obesity hypoventilation, neuromuscular weakness.',src:'Marino ch. 20, Tables 20.1, 20.3–20.4; ch. 31 Fig. 31.1.'},
+{id:6,t:'The COPD patient we ventilated too well',lvl:'Core',tag:'Acute on chronic, post-hypercapnic alkalosis',
+ story:'A 68-year-old with COPD (known baseline PaCO₂ about 55, HCO₃ about 32) comes in with pneumonia. On 28% Venturi mask.',
+ g:{ph:7.28,pco2:75,pao2:58,fio2:0.28,hco3:34},age:68,
+ s:[{q:'Expected HCO₃ for acute vs chronic hypercapnia at 75?',o:['Acute 27.5, chronic 38: his 34 lies between, acute on chronic','Acute 34: purely acute','Chronic 34: fully adapted'],a:0,w:'Acute 24 + 0.1 × 35 = 27.5; chronic 24 + 0.4 × 35 = 38. In between means an acute rise on top of a chronic one. ICU Protocols\' pH method agrees: acute would give pH 7.12, chronic 7.30.'},
+  {q:'He is intubated and ventilated to a "normal" PaCO₂ of 40 overnight. HCO₃ is still 34. What is his pH now?',n:1,a:7.55,tol:0.02,u:'',w:'6.1 + log(34 / (0.03 × 40)) = 7.55. The kidneys kept the bicarbonate built up over years; removing the CO₂ suddenly unmasks it.'},
+  {q:'What should you have done, and what now?',o:['Nothing; alkalosis is harmless','Ventilate to his baseline PaCO₂ (target pH, not PaCO₂), give chloride and KCl, consider acetazolamide','Give 0.1 N HCl at once'],a:1,w:'Post-hypercapnic alkalosis is chloride-responsive. It also blunts respiratory drive and delays weaning. Acetazolamide (5–10 mg/kg) helps when saline is not wanted.'}],
+ d:'Respiratory disorders have a tempo. Read HCO₃ against both the acute and the chronic line, and in chronic CO₂ retainers aim for the patient\'s own baseline.',src:'Marino ch. 31 pp. 590–594, ch. 33 p. 627; ICU Protocols ch. 58, Table 58.4.'},
+{id:7,t:'Sixty tablets and ringing ears',lvl:'Advanced',tag:'Mixed respiratory alkalosis + high-AG acidosis',
+ story:'A 24-year-old woman arrives 4 hours after swallowing 60 aspirin tablets. Tinnitus, vomiting, RR 34.',
+ g:{ph:7.51,pco2:18,hco3:14,na:140,k:3.5,cl:104},age:24,
+ s:[{q:'Primary disorder by the direction rule?',o:['Respiratory alkalosis','Metabolic acidosis','Metabolic alkalosis'],a:0,w:'pH up, PaCO₂ down: opposite, respiratory alkalosis. Salicylate stimulates the respiratory centre directly.'},
+  {q:'Expected HCO₃ for an acute respiratory alkalosis at PaCO₂ 18?',n:1,a:19.6,tol:1,u:'mEq/L',w:'24 − 0.2 × 22 = 19.6. Hers is 14. She is 4 hours in, so this cannot be chronic adaptation: a metabolic acidosis is also present.'},
+  {q:'Anion gap?',n:1,a:22,tol:0.6,u:'mEq/L',w:'140 − (104 + 14) = 22: high-gap acidosis, from lactate and other organic acids induced by salicylate.'},
+  {q:'She tires and needs intubation. The key step?',o:['Standard settings, RR 14','Match or exceed her pre-intubation minute ventilation, give 1–2 mEq/kg bicarbonate, check a gas immediately','Permissive hypercapnia'],a:1,w:'Her hyperventilation is keeping salicylate ionised and out of the brain. A normal ventilator rate lets PaCO₂ rise, pH fall, and salicylate cross into the CNS: patients deteriorate after intubation. Alkalinise urine and plan dialysis.'}],
+ d:'Respiratory alkalosis plus a high-gap acidosis in an adult is salicylate until proven otherwise (about half of adult cases show this mixed picture). Also think of it in sepsis and liver failure.',src:'Irwin, Salicylate poisoning chapter and ch. 198.'},
+{id:8,t:'Hooch and a snowstorm in the eyes',lvl:'Advanced',tag:'Osmolar gap, toxic alcohols',
+ story:'A 40-year-old man drank illicit liquor with friends 18 hours ago. Two of them are blind. He says his vision is "like a snowstorm". Ethanol undetectable.',
+ g:{ph:7.20,pco2:16,hco3:6,na:140,k:4.8,cl:100,lac:2.5,glu:90},extra:'BUN 14 mg/dL, measured osmolality 330 mOsm/kg',age:40,
+ s:[{q:'Winter\'s expected PaCO₂?',n:1,a:17,tol:1.5,u:'mmHg',w:'1.5 × 6 + 8 = 17 ± 2. Measured 16: appropriate. A severe metabolic acidosis.'},
+  {q:'Anion gap?',n:1,a:34,tol:0.6,u:'mEq/L',w:'140 − 106 = 34. A lactate of 2.5 explains almost none of it.'},
+  {q:'Calculated osmolality?',n:1,a:290,tol:2,u:'mOsm/kg',w:'2 × 140 + 90/18 + 14/2.8 = 280 + 5 + 5 = 290.'},
+  {q:'Osmolar gap and diagnosis?',o:['40: methanol poisoning; fomepizole (or ethanol), haemodialysis, folinic acid','40: alcoholic ketoacidosis','0: no toxic alcohol'],a:0,w:'330 − 290 = 40. Alcohol dehydrogenase turns methanol into formic acid, which injures the retina and optic nerve. Block ADH, dialyse, give folate.'}],
+ d:'High anion gap plus high osmolar gap: methanol or ethylene glycol (or ketones/lactate contributing). Early on the osmolar gap dominates; late, the anion gap. A normal osmolar gap never excludes poisoning. Ethylene glycol adds oxalate crystals and renal failure.',src:'Irwin ch. 99 (alcohols and glycols) and ch. 198; ICU Protocols ch. 58.'},
+{id:9,t:'Triple trouble behind an alkaline pH',lvl:'Advanced',tag:'Delta ratio > 2, triple disorder',
+ story:'A 30-year-old with type 1 diabetes has vomited for three days and now has fever and a cough. Glucose 480.',
+ g:{ph:7.48,pco2:25,hco3:18,na:140,k:3.2,cl:86,glu:480},age:30,
+ s:[{q:'At first glance, the primary disorder?',o:['Respiratory alkalosis','Metabolic alkalosis','No disorder: pH is near normal'],a:0,w:'pH up, PaCO₂ down: respiratory alkalosis. If you stop here you miss two more disorders.'},
+  {q:'Anion gap?',n:1,a:36,tol:0.6,u:'mEq/L',w:'140 − (86 + 18) = 36. Severe high-gap acidosis: ketoacidosis.'},
+  {q:'Delta ratio?',n:1,a:4,tol:0.3,u:'',w:'(36 − 12)/(24 − 18) = 24/6 = 4. HCO₃ should be near zero for that much acid.'},
+  {q:'So the full diagnosis is',o:['DKA alone','Respiratory alkalosis (pneumonia) + high-gap ketoacidosis + metabolic alkalosis (vomiting)','Metabolic alkalosis alone'],a:1,w:'A triple disorder. Vomiting replaced bicarbonate and chloride; pneumonia drives ventilation. The alkaline pH hides lethal ketoacidosis.'}],
+ d:'Always calculate the anion gap, even with an alkaline pH. A high gap means a metabolic acidosis is present, regardless of what the pH says (Irwin; Marino).',src:'Marino ch. 31 p. 597; Irwin ch. 198 (ΔAG/ΔHCO₃).'},
+{id:10,t:'Short bowel and slurred speech',lvl:'Advanced',tag:'D-lactic acidosis',
+ story:'A 55-year-old man has 90 cm of jejunum in continuity with colon after mesenteric infarction. After sweet-heavy meals he becomes confused, ataxic and slurred.',
+ g:{ph:7.32,pco2:30,hco3:15,na:138,k:3.8,cl:102,alb:4.0,lac:1.1},extra:'β-hydroxybutyrate 0.2 mmol/L, creatinine 1.0 mg/dL, osmolar gap 6',age:55,
+ s:[{q:'Anion gap?',n:1,a:21,tol:0.6,u:'mEq/L',w:'138 − (102 + 15) = 21, high. Delta ratio 9/9 = 1: a single high-gap acid.'},
+  {q:'Lactate, ketones, renal function and osmolar gap are all normal. Next test?',o:['Repeat the lactate','D-lactate assay','Salicylate level only'],a:1,w:'Colonic bacteria ferment the carbohydrate that reaches them into D-lactate. Routine lactate assays measure L-lactate only, so you must ask for D-lactate.'},
+  {q:'Treatment?',o:['Carbohydrate restriction, oral antibiotics such as metronidazole, bicarbonate if needed','Thiamine alone','Haemodialysis'],a:0,w:'Reduce the substrate and the bacteria; correct acidosis.'}],
+ d:'An unexplained high-gap acidosis with neurological signs in a short-bowel patient is D-lactic acidosis. A normal lactate does not exclude it.',src:'Marino ch. 32, p. 606.'},
+{id:11,t:'The alcoholic with a lung abscess',lvl:'Advanced',tag:'From ICU Protocols ch. 58',
+ story:'A 45-year-old alcoholic man has been in hospital two weeks with a pyogenic lung abscess. He seemed to improve, then became unwell again. On FiO₂ 0.3. (This is the case that opens the ABG chapter of ICU Protocols.)',
+ g:{ph:7.31,pco2:30,pao2:106,fio2:0.3,hco3:14,na:131,k:5,cl:96,alb:3,lac:2},extra:'Osmolar gap 8, standard base excess −15',age:45,
+ s:[{q:'Is ventilation matching the acidosis? (Winter)',n:1,a:29,tol:1.5,u:'mmHg',w:'1.5 × 14 + 8 = 29 ± 2. Measured 30: appropriate.'},
+  {q:'Albumin-corrected AG?',n:1,a:23.5,tol:1,u:'mEq/L',w:'131 − 110 = 21, plus 2.5 × (4 − 3) = 23.5. Delta ratio (23.5 − 12)/10 ≈ 1.15: a pure high-gap acidosis.'},
+  {q:'Lactate is normal, the osmolar gap is normal and renal function is stable. What next?',o:['Blood β-hydroxybutyrate; if negative and he has been on regular paracetamol, think pyroglutamic acid','Urine dipstick for ketones is enough','Start bicarbonate'],a:0,w:'Alcoholic or starvation ketoacidosis is likely, and the dipstick under-reads it. In a malnourished alcoholic on weeks of paracetamol, depleted glutathione can produce 5-oxoproline (Irwin). Treat AKA with dextrose-saline and thiamine first.'},
+  {q:'A-a gradient on FiO₂ 0.3?',n:1,a:70.4,tol:4,u:'mmHg',w:'0.3 × 713 − 30/0.8 − 106 = 213.9 − 37.5 − 106 ≈ 70. P/F is 353. The gradient is raised by both the abscess and the added oxygen.'}],
+ d:'When the usual suspects (lactate, renal failure, toxic alcohol) are excluded, a high-gap acidosis in a malnourished patient is ketones or 5-oxoproline. Go after the anion, not the pH.',src:'ICU Protocols ch. 58 (Pandit); Marino ch. 32 pp. 609–614; Irwin ch. 198.'},
+{id:12,t:'Pancreatitis, NIV and a normal pH',lvl:'Advanced',tag:'Mixed disorder with normal pH, P/F, A-a on oxygen',
+ story:'A 38-year-old man, day 3 of severe acute pancreatitis, on NIV with FiO₂ 0.6. Tachypnoeic, bilateral infiltrates.',
+ g:{ph:7.40,pco2:30,pao2:72,fio2:0.6,hco3:18,na:136,k:4.0,cl:103,alb:2.4,lac:3.1},age:38,
+ s:[{q:'pH 7.40. Is this gas normal?',o:['Yes','No: PaCO₂ and HCO₃ are both abnormal, so there are opposing disorders'],a:1,w:'Marino rule 3: a normal pH with abnormal components is a mixed disorder.'},
+  {q:'If the metabolic acidosis is primary, what PaCO₂ would Winter predict?',n:1,a:35,tol:1.5,u:'mmHg',w:'1.5 × 18 + 8 = 35 ± 2. Measured 30 is lower: an added respiratory alkalosis (stiff lungs, pain, sepsis).'},
+  {q:'Albumin-corrected AG?',n:1,a:19,tol:1,u:'mEq/L',w:'136 − (103 + 18) = 15, plus 2.5 × 1.6 = 19. High, with lactate 3.1; delta ratio 7/6 ≈ 1.2, a single high-gap acid.'},
+  {q:'P/F ratio?',n:1,a:120,tol:3,u:'',w:'72 / 0.6 = 120: moderate ARDS by Berlin criteria (with bilateral infiltrates and PEEP ≥ 5).'},
+  {q:'A-a gradient?',n:1,a:318,tol:6,u:'mmHg',w:'0.6 × 713 − 30/0.8 − 72 = 427.8 − 37.5 − 72 ≈ 318. On high FiO₂ the gradient exaggerates; the a/A ratio (72/390 ≈ 0.18, normal above 0.75) or P/F is steadier.'}],
+ d:'A normal pH is not a normal gas. Here a high-gap lactic acidosis and a respiratory alkalosis cancel on the pH while the lungs fail. Report all three: metabolic acidosis, respiratory alkalosis, moderate ARDS.',src:'Marino ch. 31 rule 3, ch. 20 pp. 396–398; ICU Protocols ch. 58.'}
+];
+
+/* ---------- printout ---------- */
+function printout(g,head,extra){const rows=Object.keys(LAB).filter(k=>g[k]!=null).map(k=>{const n=NORM[k];let f='',cls='';if(n){if(g[k]<n[0]){f='L';cls='lo'}else if(g[k]>n[1]){f='H';cls='hi'}}
+  const val=k==='ph'?g[k].toFixed(2):k==='fio2'?g[k].toFixed(2):g[k];return`<div class="row ${cls}"><span>${LAB[k][0]}</span><span class="v">${val}${f?' '+f:''}</span><span class="f">${LAB[k][1]}</span></div>`}).join('');
+  return`<div class="hd"><span>${head}</span><span>37.0 °C</span></div>${rows}${extra?`<div class="tag">${extra}</div>`:''}`;}
+
+/* ---------- analyser ---------- */
+const ids=['ph','pco2','hco3','na','cl','alb','pao2','fio2','age'];
+let anPt={ph:7.5,pco2:50,hco3:38};
+function runAnalyser(){const v={};ids.forEach(k=>{const x=parseFloat($('#a-'+k).value);v[k]=isNaN(x)?null:x});
+  const R=interp(v);anPt={ph:v.ph,pco2:v.pco2,hco3:v.hco3};
+  $('#anOut').innerHTML=`<div class="bigph"><strong>${v.ph!=null?v.ph.toFixed(2):'–'}</strong><span>${R.verdict?'':''}</span></div><ol>${R.S.map(s=>`<li class="${s.c}"><b>${s.k}</b>${s.t}</li>`).join('')}</ol>${R.verdict?`<p class="verdict">${R.verdict.charAt(0).toUpperCase()+R.verdict.slice(1)}</p>`:''}`;
+  redraw('mapHome');}
+$('#preset').innerHTML='<option value="">Choose a case gas…</option>'+C.map(c=>`<option value="${c.id}">Case ${c.id}: ${c.t}</option>`).join('');
+$('#preset').addEventListener('change',e=>{const c=C.find(x=>x.id==e.target.value);if(!c)return;ids.forEach(k=>{$('#a-'+k).value=k==='age'?c.age:(c.g[k]!=null?c.g[k]:(k==='fio2'?'':''))});runAnalyser();});
+$('#anIn').addEventListener('input',runAnalyser);
+mountMap('mapHome',()=>anPt);
+
+/* ---------- module quizzes ---------- */
+const modules=[['language','Module 1. The language of pH','pH as hydrogen ion, the Henderson equation, validity checks, sampling errors.','15 min'],['primary','Module 2. The primary disorder','Marino\'s direction rules: same way metabolic, opposite way respiratory.','10 min'],['compensation','Module 3. Compensation','Winter\'s formula, the 0.7 rule, acute vs chronic respiratory disorders.','20 min'],['gaps','Module 4. The gaps','Anion gap with albumin, MUDPILERS and HARDUP, delta ratio, urine and osmolar gaps.','25 min'],['oxygen','Module 5. Oxygenation','Alveolar gas equation, A-a gradient by age, P/F, three causes of hypoxaemia.','15 min'],['alkalosis','Module 6. Metabolic alkalosis','Chloride, potassium and aldosterone; urine Cl; saline, KCl, acetazolamide, HCl.','15 min'],['acids','Module 7. Lactate, ketones, Stewart','Causes of hyperlactataemia, ketone testing traps, when bicarbonate helps, SID.','20 min']];
+$$('.view .q').forEach(q=>{const btns=[...q.querySelectorAll('.opts button')];btns.forEach((b,i)=>b.addEventListener('click',()=>{if(q.classList.contains('done'))return;const a=+q.dataset.a;b.classList.add(i===a?'right':'wrong');btns[a].classList.add('right');btns.forEach(x=>x.disabled=true);q.classList.add('done');
+  const v=q.closest('.view').id.slice(2),all=$$('#v-'+v+' .q'),fin=all.every(x=>x.classList.contains('done'));if(fin){P.done[v]=1;save();renderNav();renderPath();}}))});
+function renderPath(){const caseDone=Object.keys(P.cases).length;
+  $('#pathCards').innerHTML=modules.map(m=>`<a class="card" href="#${m[0]}"><h3>${m[1]}</h3><p>${m[2]}</p><div class="meta"><span>${m[3]}</span>${P.done[m[0]]?'<span class="done">Done</span>':''}</div></a>`).join('')+
+  `<a class="card" href="#cases" style="border-color:var(--red)"><h3>Case rounds</h3><p>Twelve bedside cases, from pyloric obstruction to methanol, each with a debrief.</p><div class="meta"><span>12 cases</span><span class="${caseDone?'done':''}">${caseDone} completed</span></div></a>`+
+  `<a class="card" href="#drill"><h3>Drill</h3><p>Unlimited generated gases. Classify, check the response, get the working.</p><div class="meta"><span>5 min a day</span><span>Best streak ${P.drill.best||0}</span></div></a>`;}
+function renderNav(){$$('#nav a').forEach(a=>{const v=a.dataset.v;a.querySelector('.tick')?.remove();if(P.done[v])a.insertAdjacentHTML('beforeend','<span class="tick">✓</span>')})}
+
+/* ---------- cases ---------- */
+function renderCaseList(){$('#caseCards').innerHTML=C.map(c=>{const s=P.cases[c.id];return`<a class="card" href="#case-${c.id}"><h3>${c.id}. ${c.t}</h3><p>${c.tag}</p><div class="meta"><span class="lvl">${c.lvl}</span>${s?`<span class="done">${s.ok}/${s.of} first try</span>`:''}</div></a>`}).join('')}
+let cs=null;
+function openCase(id){const c=C.find(x=>x.id==id);if(!c)return;cs={c,i:0,ok:0};
+  $('#caseView').innerHTML=`<p><a href="#cases">← All cases</a></p><h2>Case ${c.id}. ${c.t}</h2><div class="case-top"><div><p>${c.story}</p><div class="printout">${printout(c.g,'Arterial sample',c.extra)}</div></div><div><div class="fig small" id="mapCase"><svg role="img" aria-label="This case plotted on the acid-base map"></svg></div><div class="legend">${legendHTML}</div></div></div>
+  <div class="steps">${c.s.map((s,i)=>`<div class="q step" data-i="${i}"><p class="qq">${i+1}. ${s.q}</p>${s.n?`<div class="numrow"><input type="text" inputmode="decimal" id="cs-${c.id}-${i}" aria-label="Your answer"> <span>${s.u||''}</span><button class="btn pri" data-k="chk">Check</button><button class="btn ghost" data-k="show">Show answer</button></div><p class="fb"></p>`:`<div class="opts">${s.o.map(o=>`<button>${o}</button>`).join('')}</div>`}<p class="why">${s.w}</p></div>`).join('')}</div>
+  <div class="debrief" id="deb"><h3 style="margin-top:0">Professor's debrief</h3><p>${c.d}</p><p class="src">${c.src}</p><p><button class="btn pri" id="nextCase">${c.id<C.length?'Next case →':'Back to all cases'}</button></p></div>`;
+  mountMap('mapCase',()=>c.g);
+  const steps=$$('#caseView .step');steps[0].classList.add('show');
+  const adv=(el,first)=>{if(el.classList.contains('done'))return;el.classList.add('done');if(first)cs.ok++;cs.i++;
+    if(cs.i<steps.length){steps[cs.i].classList.add('show');}else{$('#deb').classList.add('show');const prev=P.cases[c.id];if(!prev||cs.ok>prev.ok){P.cases[c.id]={ok:cs.ok,of:steps.length};save();}renderPath();}};
+  steps.forEach((el,i)=>{const s=c.s[i];let tries=0;
+    if(s.n){const inp=el.querySelector('input'),fb=el.querySelector('.fb');
+      const chk=()=>{if(el.classList.contains('done'))return;const x=parseFloat(inp.value.replace(',','.'));if(isNaN(x)){fb.textContent='Enter a number.';fb.className='fb no';return}tries++;
+        if(Math.abs(x-s.a)<=s.tol){fb.textContent='Correct.';fb.className='fb ok';adv(el,tries===1)}else{fb.textContent=tries<2?'Not quite. Try again, or show the answer.':'Not quite.';fb.className='fb no'}};
+      el.querySelector('[data-k=chk]').addEventListener('click',chk);inp.addEventListener('keydown',e=>{if(e.key==='Enter')chk()});
+      el.querySelector('[data-k=show]').addEventListener('click',()=>{if(el.classList.contains('done'))return;fb.textContent='Answer: '+s.a+(s.u?' '+s.u:'');fb.className='fb no';adv(el,false)});}
+    else{const b=[...el.querySelectorAll('.opts button')];b.forEach((bt,j)=>bt.addEventListener('click',()=>{if(el.classList.contains('done'))return;bt.classList.add(j===s.a?'right':'wrong');b[s.a].classList.add('right');b.forEach(x=>x.disabled=true);adv(el,j===s.a)}));}});
+  $('#nextCase').addEventListener('click',()=>{location.hash=c.id<C.length?'case-'+(c.id+1):'cases'});}
+
+/* ---------- drill ---------- */
+const rnd=(a,b)=>a+Math.random()*(b-a),ri=(a,b)=>Math.round(rnd(a,b));
+const TYPES={ma:'Metabolic acidosis',malk:'Metabolic alkalosis',ra:'Respiratory acidosis',rl:'Respiratory alkalosis'};
+let dg=null,streak=0;
+function genGas(){for(let k=0;k<200;k++){const t=['ma','ma+ra','ma+rl','malk','ara','cra','arl','crl'][ri(0,7)];let h,c;
+  if(t.startsWith('ma')&&t!=='malk'){h=ri(6,t==='ma+rl'?12:18);const e=1.5*h+8;c=t==='ma'?Math.round(e+rnd(-1,1)):t==='ma+ra'?Math.round(e+rnd(6,12)):Math.round(e-rnd(5,8));}
+  else if(t==='malk'){h=ri(31,44);c=Math.round(40+0.7*(h-24)+rnd(-1,1));}
+  else if(t==='ara'){c=ri(56,85);h=Math.round(24+0.1*(c-40)+rnd(-.6,.6));}
+  else if(t==='cra'){c=ri(55,75);h=Math.round(24+0.4*(c-40)+rnd(-.8,.8));}
+  else if(t==='arl'){c=ri(20,30);h=Math.round(24-0.2*(40-c)+rnd(-.6,.6));}
+  else{c=ri(18,28);h=Math.round(24-0.4*(40-c)+rnd(-.8,.8));}
+  if(c<10)continue;const ph=r2(phOf(h,c)),R=interp({ph,pco2:c,hco3:h});
+  const want={ma:['ma','ok'],'ma+ra':['ma','+ra'],'ma+rl':['ma','+rl'],malk:['malk','ok'],ara:['ra','acute'],cra:['ra','chronic'],arl:['rl','acute'],crl:['rl','chronic']}[t];
+  if(R.code===want[0]&&R.comp===want[1])return{t,ph,pco2:c,hco3:h,R,want};}
+  return null;}
+function drillScore(){$('#drillScore').innerHTML=`<span><b>${streak}</b>current streak</span><span><b>${P.drill.best||0}</b>best streak</span><span><b>${P.drill.ok||0}/${P.drill.n||0}</b>gases fully right</span>`}
+function newDrill(){dg=genGas();if(!dg)return;drillScore();
+  $('#drillSlip').innerHTML=printout({ph:dg.ph,pco2:dg.pco2,hco3:dg.hco3},'Drill gas','The story is hidden: read the numbers.');
+  const met=dg.want[0].startsWith('m');
+  const q2=met?[['ok','Appropriate respiratory response'],['+ra','Plus a respiratory acidosis (PaCO₂ too high)'],['+rl','Plus a respiratory alkalosis (PaCO₂ too low)']]:[['acute','Acute: kidneys have not responded yet'],['chronic','Chronic: kidneys have adapted']];
+  $('#drillQ').innerHTML=`<div class="q" id="dq1"><p class="qq">1. Primary disorder?</p><div class="opts">${Object.entries(TYPES).map(([k,v])=>`<button data-k="${k}">${v}</button>`).join('')}</div></div>
+  <div class="q" id="dq2" style="display:none"><p class="qq">2. Is the response what it should be?</p><div class="opts">${q2.map(x=>`<button data-k="${x[0]}">${x[1]}</button>`).join('')}</div></div>
+  <div id="dwork" style="display:none" class="read"><ol>${dg.R.S.map(s=>`<li class="${s.c}"><b>${s.k}</b>${s.t}</li>`).join('')}</ol><p class="verdict">${dg.R.verdict}</p><p><button class="btn pri" id="dnext">Next gas →</button></p></div>`;
+  let allRight=true;
+  const wire=(id,ans,after)=>{const bs=[...document.querySelectorAll('#'+id+' button')];bs.forEach(b=>b.addEventListener('click',()=>{if(b.disabled)return;const ok=b.dataset.k===ans;if(!ok)allRight=false;b.classList.add(ok?'right':'wrong');bs.find(x=>x.dataset.k===ans).classList.add('right');bs.forEach(x=>x.disabled=true);after()}))};
+  wire('dq1',dg.want[0],()=>{$('#dq2').style.display='block'});
+  wire('dq2',dg.want[1],()=>{$('#dwork').style.display='block';P.drill.n=(P.drill.n||0)+1;if(allRight){P.drill.ok=(P.drill.ok||0)+1;streak++;P.drill.best=Math.max(P.drill.best||0,streak)}else streak=0;save();drillScore();renderPath();$('#dnext').addEventListener('click',newDrill)});
+  redraw('mapDrill');}
+mountMap('mapDrill',()=>dg);
+
+/* ---------- router ---------- */
+const VIEWS=['home','language','primary','compensation','gaps','oxygen','alkalosis','acids','cases','drill','formulas'];
+function route(){let h=location.hash.slice(1)||'home';let v=h;
+  if(/^case-\d+$/.test(h)){v='case';}else if(!VIEWS.includes(h))v=h='home';
+  $$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+  $$('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===(v==='case'?'cases':v)));
+  if(v==='case')openCase(+h.split('-')[1]);
+  if(v==='cases')renderCaseList();
+  if(v==='drill'&&!dg)newDrill();
+  if(v==='home')redraw('mapHome');if(v==='drill')redraw('mapDrill');
+  window.scrollTo(0,0);
+  const on=document.querySelector('#nav a.on');if(on)on.scrollIntoView({block:'nearest',inline:'center'});}
+window.addEventListener('hashchange',route);
+$('#resetP').addEventListener('click',()=>{P={done:{},cases:{},drill:{n:0,ok:0,best:0}};streak=0;save();renderNav();renderPath();renderCaseList();drillScore()});
+renderNav();renderPath();runAnalyser();route();
+}
+</script>
+<script>if("serviceWorker" in navigator&&location.protocol==="https:"){addEventListener("load",()=>{try{navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}})}</script>
+</body>
+</html>
