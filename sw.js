@@ -1,6 +1,6 @@
 // ABG Tutor: fully offline. Everything is stored on install; the app never needs the network.
 // Bump VERSION whenever any file changes.
-const VERSION = 'abg-tutor-v4';
+const VERSION = 'abg-tutor-v5';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-1024.png', './icons/icon.svg', './icons/logo.png', './fonts/IBMPlexMono-400-latin-ext.woff2','./fonts/IBMPlexMono-400-latin.woff2','./fonts/IBMPlexMono-600-latin-ext.woff2','./fonts/IBMPlexMono-600-latin.woff2','./fonts/IBMPlexSans-400-greek.woff2','./fonts/IBMPlexSans-400-latin-ext.woff2','./fonts/IBMPlexSans-400-latin.woff2','./fonts/IBMPlexSans-500-greek.woff2','./fonts/IBMPlexSans-500-latin-ext.woff2','./fonts/IBMPlexSans-500-latin.woff2','./fonts/IBMPlexSans-600-greek.woff2','./fonts/IBMPlexSans-600-latin-ext.woff2','./fonts/IBMPlexSans-600-latin.woff2','./fonts/IBMPlexSansCondensed-600-latin-ext.woff2','./fonts/IBMPlexSansCondensed-600-latin.woff2','./fonts/IBMPlexSansCondensed-700-latin-ext.woff2','./fonts/IBMPlexSansCondensed-700-latin.woff2'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
