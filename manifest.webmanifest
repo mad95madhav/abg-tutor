@@ -1,7 +1,7 @@
 {
   "name": "ABG Tutor",
   "short_name": "ABG Tutor",
-  "description": "In-depth blood gas and acid-base course for surgical GI and liver transplant work, with real ward cases and photo reading.",
+  "description": "In-depth blood gas and acid-base course for surgical GI and liver transplant work, with real ward cases, an offline case generator and photo reading. Works with no internet.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
