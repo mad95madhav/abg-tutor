@@ -1,7 +1,7 @@
 {
-  "name": "ABG Tutor",
-  "short_name": "ABG Tutor",
-  "description": "In-depth blood gas and acid-base course for surgical GI and liver transplant work, with real ward cases, an offline case generator and photo reading. Works with no internet.",
+  "name": "ICU Tutor",
+  "short_name": "ICU Tutor",
+  "description": "Offline ICU learning for surgical GI and liver transplant teams: blood gases, ventilator simulator, fluids, shock, kidney, sedation and nutrition, with a case generator.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
@@ -9,9 +9,26 @@
   "background_color": "#9b0c26",
   "theme_color": "#9b0c26",
   "icons": [
-    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
-    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
-    {"src": "icons/icon-1024.png", "sizes": "1024x1024", "type": "image/png", "purpose": "any"},
-    {"src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml"}
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-1024.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
   ]
 }

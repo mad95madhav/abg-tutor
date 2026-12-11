@@ -1,4 +1,4 @@
-# ABG Tutor, iPhone app (web app / PWA)
+# ICU Tutor (formerly ABG Tutor), iPhone app (web app / PWA)
 
 This folder is a complete installable web app: index.html, manifest.webmanifest,
 sw.js (stores every file on the phone at install), fonts/ (IBM Plex, bundled so
