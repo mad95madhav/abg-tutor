@@ -1,5 +1,5 @@
 // ABG Tutor offline cache. Bump VERSION when index.html changes.
-const VERSION = 'abg-tutor-v1';
+const VERSION = 'abg-tutor-v2';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png', './icons/icon.svg'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));

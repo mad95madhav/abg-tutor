@@ -1,7 +1,7 @@
 {
   "name": "ABG Tutor",
   "short_name": "ABG Tutor",
-  "description": "Arterial blood gas and acid-base interpretation, from basics to ICU cases.",
+  "description": "In-depth blood gas and acid-base course for surgical GI and liver transplant work, with real ward cases and photo reading.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

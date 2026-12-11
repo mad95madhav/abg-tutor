@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" sizes="167x167" href="icons/icon-167.png">
 <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
 <title>ABG Tutor course</title>
-<meta name="claude:search" content="An interactive course on arterial blood gas and acid-base interpretation, from pH basics to mixed disorders in ICU patients. Learners read short modules, solve step-by-step clinical cases, practise on randomly generated blood gases, and plug any gas into a live analyser that plots it on an acid-base map. Styled like a blood gas analyser printout in arterial red and cobalt.">
+<meta name="claude:search" content="An in-depth course on arterial blood gas and acid-base interpretation for surgical and liver-transplant ICU work: thirteen modules from pH basics to lactate, base excess, Stewart, liver physiology and reading analyser slips. Learners solve stepwise cases, many built from real ward gases, practise on generated gases, and photograph a slip to have it read and challenged. Styled like an analyser printout in arterial red and cobalt.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -148,30 +148,68 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 body{padding-bottom:env(safe-area-inset-bottom)}
 .brand{display:inline-flex;align-items:center;gap:9px;flex:none}.brand svg{width:28px;height:28px;flex:none;border-radius:7px}
 @media (display-mode:standalone){html{scroll-padding-top:calc(72px + env(safe-area-inset-top))}}
+.devil{margin-top:14px;font-family:"IBM Plex Sans",sans-serif}
+.devil h3{font:700 18px "IBM Plex Sans Condensed",sans-serif;margin:0 0 8px;color:var(--red)}
+.devil ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.devil li{border-left:4px solid var(--warn);background:var(--warnbg);padding:8px 10px;border-radius:0 8px 8px 0;font-size:15px}
+.devil li.bad{border-color:var(--red);background:var(--redbg)}
+.devil li b{display:block;font-size:14px}
+.snapgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px;margin-top:14px}
+.snapin{font-family:"IBM Plex Sans",sans-serif}
+.camera{display:block;width:100%;padding:16px;font-size:17px}
+#snapPrev{display:block;max-width:100%;max-height:420px;margin:12px auto;border-radius:10px;border:1px solid var(--line)}
+#snapPrev[hidden]{display:none}
+.ctx{display:flex;flex-direction:column;font-size:14px;color:var(--mut);margin:12px 0 4px;gap:4px}
+.ctx input{font:16px "IBM Plex Sans",sans-serif;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
+.tagline{font-size:15px;color:var(--mut);margin:6px 0}
+.small{font-size:13px}.mut{color:var(--mut)}
+.claude{margin-top:10px}
+.claude h3{font:700 18px "IBM Plex Sans Condensed",sans-serif;margin:16px 0 6px}
+.claude p{font-size:15px}
+.dlist{padding-left:1.2em;font-size:15px}.dlist li{margin-bottom:8px}.dlist b{display:block}
+details{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:6px 0;background:var(--bg)}
+summary{cursor:pointer;font-weight:600;min-height:28px}
+.inputs select{font:15px "IBM Plex Sans",sans-serif}
+.step .printout.inline{margin:6px 0 12px}
+.step .gl{font:600 14px "IBM Plex Sans",sans-serif;color:var(--blue);margin:0 0 4px}
+.navsep{flex:none;width:1px;background:rgba(255,255,255,.35);margin:6px 4px}
+@media(max-width:900px){.snapgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-size:13px}.stack td:empty{display:none}}
 </style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <header class="top"><div class="in">
 <a class="brand" href="#home"><svg viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" fill="#c3142f"/><path fill="#fff" d="M512 132C604 268 790 428 790 612A278 278 0 1 1 234 612C234 428 420 268 512 132Z"/><g transform="rotate(-7 512 664)"><rect x="322" y="652" width="380" height="24" rx="12" fill="#17151b"/><circle cx="384" cy="596" r="56" fill="#b0102b"/><circle cx="640" cy="596" r="56" fill="#2350c8"/></g><path d="M512 668L566 776H458Z" fill="#17151b"/></svg>ABG Tutor</a>
 <nav class="nav" id="nav">
 <a href="#home" data-v="home">Start</a>
-<a href="#language" data-v="language">Language of pH</a>
-<a href="#primary" data-v="primary">Primary disorder</a>
-<a href="#compensation" data-v="compensation">Compensation</a>
-<a href="#gaps" data-v="gaps">The gaps</a>
-<a href="#oxygen" data-v="oxygen">Oxygenation</a>
-<a href="#alkalosis" data-v="alkalosis">Metabolic alkalosis</a>
-<a href="#acids" data-v="acids">Lactate, ketones, Stewart</a>
-<a href="#cases" data-v="cases">Case rounds</a>
+<a href="#snap" data-v="snap">Snap a gas</a>
+<a href="#ward" data-v="ward">From your floors</a>
+<span class="navsep"></span>
+<a href="#language" data-v="language">1 pH</a>
+<a href="#primary" data-v="primary">2 Primary</a>
+<a href="#compensation" data-v="compensation">3 Compensation</a>
+<a href="#gaps" data-v="gaps">4 Gaps</a>
+<a href="#oxygen" data-v="oxygen">5 Oxygen</a>
+<a href="#alkalosis" data-v="alkalosis">6 Alkalosis</a>
+<a href="#acids" data-v="acids">7 Ketones, bicarbonate</a>
+<a href="#lactate" data-v="lactate">8 Lactate</a>
+<a href="#base" data-v="base">9 Base excess</a>
+<a href="#stewart" data-v="stewart">10 Stewart</a>
+<a href="#liver" data-v="liver">11 Liver, transplant</a>
+<a href="#gut" data-v="gut">12 The gut</a>
+<a href="#slip" data-v="slip">13 The slip</a>
+<span class="navsep"></span>
+<a href="#cases" data-v="cases">Classic cases</a>
 <a href="#drill" data-v="drill">Drill</a>
-<a href="#formulas" data-v="formulas">Formula sheet</a>
+<a href="#formulas" data-v="formulas">Formulas</a>
 </nav></div></header>
 
 <main>
 <!-- ============ HOME ============ -->
 <section class="view" id="v-home"><div class="band"><div class="wrap">
 <h1>Read any blood gas in seven questions</h1>
-<p class="lede">A course built from Marino's <i>The ICU Book</i>, Irwin &amp; Rippe and <i>ICU Protocols</i>. Seven short modules give you the 20% that does 80% of the work, then twelve ward cases make you use it. Below, a live analyser: change any value and watch the gas move on the acid-base map.</p>
+<p class="lede">An in-depth course for surgical gastroenterology and liver transplant work, built from Marino's <i>The ICU Book</i>, Irwin &amp; Rippe and <i>ICU Protocols</i>. Thirteen modules go from the language of pH to lactate, base excess, Stewart, the transplanted liver and the analyser slip itself. Twelve classic cases and twelve real gases from our own floors make you use it, and <a href="#snap">Snap a gas</a> reads any slip you photograph and argues with you about it. Below, a live analyser: change any value and watch the gas move.</p>
 <div class="hero">
 <div>
 <div class="fig" id="mapHome"><svg role="img" aria-label="Acid-base map with the current blood gas plotted"></svg></div>
@@ -190,6 +228,9 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 <label>PaO₂ mmHg<input id="a-pao2" inputmode="decimal" value="68"></label>
 <label>FiO₂<input id="a-fio2" inputmode="decimal" value="0.21"></label>
 <label>Age<input id="a-age" inputmode="decimal" value="52"></label>
+<label>K<input id="a-k" inputmode="decimal" value="2.8"></label>
+<label>Lactate<input id="a-lac" inputmode="decimal" value=""></label>
+<label>BE (ecf)<input id="a-be" inputmode="decimal" value=""></label>
 </div>
 <div class="read" id="anOut"></div>
 </div>
@@ -474,10 +515,313 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 <div class="q" data-a="0"><p class="qq">Why does 6 L of 0.9% saline cause acidosis in Stewart's terms?</p><div class="opts"><button>Its SID of zero dilutes the plasma SID of about 40</button><button>It contains hidden lactic acid</button><button>It dilutes PaCO₂</button></div><p class="why">Na and Cl are equal in saline. Adding it pulls plasma Na − Cl down, and a lower SID forces more water to dissociate into H⁺.</p></div>
 </div></div></section>
 
+<!-- ============ M8 LACTATE ============ -->
+<section class="view" id="v-lactate"><div class="band"><div class="wrap article">
+<h2>Module 8. Lactate, properly</h2>
+<div class="hook"><p><b>The bedside trap:</b> "Lactate 4, give fluid." On our floors a lactate of 4 has meant a hypoperfused gut, a struggling liver remnant, adrenaline, citrate-driven alkalosis and a slow analyser, all on different days. The number is a question, not an answer.</p></div>
+<h3>Where it comes from and where it goes</h3>
+<ul>
+<li>About <b>1,500 mmol</b> a day is made even at rest: skeletal muscle 25%, skin 25%, red cells 20%, brain 20%, gut 10%. Activated neutrophils add more in inflammation (Marino ch. 32).</li>
+<li>It is cleared by the <b>liver (about 60%)</b>, kidneys (30%) and heart (10%). The liver turns it back into glucose (Cori cycle) or burns it. So a blood lactate is always <b>production minus clearance</b>.</li>
+<li>For our patients that second half matters most. A small hepatectomy remnant, a new graft that has not woken up, or a cirrhotic liver with low flow cannot clear a load that a normal liver would hide. The same insult gives a higher number.</li>
+<li>The gut drains into the portal vein. Lactate from early mesenteric ischaemia passes the liver first and can be cleared on its way, which is why a normal lactate never excludes ischaemic bowel. By the time it is high, bowel is often already dead.</li>
+</ul>
+<h3>Type A and type B</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Group</th><th>Mechanism</th><th>What it looks like on a surgical floor</th></tr></thead><tbody>
+<tr><td>A: oxygen delivery fails</td><td>Hypovolaemic, cardiogenic or septic shock with hypoperfusion; regional ischaemia; profound anaemia; CO poisoning</td><td>Bleeding after hepatectomy or Whipple, mesenteric ischaemia, abdominal compartment syndrome, anastomotic leak with septic shock</td></tr>
+<tr><td>B1: disease, oxygen adequate</td><td>Liver failure (poor clearance), sepsis with blocked pyruvate dehydrogenase, thiamine deficiency, malignancy, seizures</td><td>Acute or acute-on-chronic liver failure, post-hepatectomy liver failure, graft dysfunction, malnourished patients on long TPN without thiamine</td></tr>
+<tr><td>B2: drugs and toxins</td><td>Adrenaline (β₂-driven aerobic glycolysis), metformin with renal failure, linezolid, nucleoside antiretrovirals, propylene glycol (lorazepam, diazepam, esmolol, nitroglycerin, phenytoin), nitroprusside, salbutamol</td><td>A lactate that climbs within hours of starting adrenaline while urine output and capillary refill improve</td></tr>
+<tr><td>Alkalosis</td><td>pH-sensitive glycolytic enzymes speed up</td><td>Normally visible only above pH 7.6, but with a poor liver it appears at milder alkalaemia (Marino)</td></tr>
+</tbody></table></div>
+<h3>D-lactate: the short-bowel patient who is confused</h3>
+<p>After a massive small-bowel resection or a bypass, colonic bacteria ferment carbohydrate into D-lactate. Confusion, ataxia, slurred speech, a high anion gap, and a <b>normal routine lactate</b>, because analysers and labs measure only L-lactate. You have to ask for D-lactate specifically.</p>
+<h3>Reading lactate against the rest of the gas</h3>
+<p>Lactic acid is a strong acid. Every mmol of lactate added uses up roughly one mmol of buffer base. So when lactate rises from 1 to 9, you expect the HCO₃ to fall by about 8 and the base excess to fall by about 8. Hold the two numbers next to each other:</p>
+<ul>
+<li><b>They match</b> (lactate up 8, BE down 8): lactate is the acid.</li>
+<li><b>BE far more negative than lactate explains</b>: there is a second acid. Chloride from saline, ketones, renal failure, bicarbonate lost from a fistula or stoma, D-lactate.</li>
+<li><b>Lactate high but BE near zero or positive</b>: something alkaline is hiding it. Nasogastric losses, diuretics, citrate from transfused products, or sodium bicarbonate given. On one of our floor slips, lactate rose from 10.0 to 11.4 while BE "improved" from −9.1 to −1.8 and sodium rose 141 to 147. That was bicarbonate, not recovery.</li>
+</ul>
+<div class="pearl"><p><b>The anion gap is a poor lactate screen.</b> Marino points out the many reports of normal-gap lactic acidosis. In a hypoalbuminaemic patient it is worse. Measure lactate directly.</p></div>
+<h3>Lactate as a monitor</h3>
+<div class="formula">Lactate clearance (%) = (L₀ − L₁) / L₀ × 100</div>
+<ul>
+<li>An initial lactate <b>≥ 4 mmol/L</b> marks high early mortality in shock. <b>Clearance</b> predicts better than the first value: normal within 24 h carries the lowest mortality, and a clearance above <b>10% in the first 6 h</b> is associated with survival in sepsis (Marino ch. 10).</li>
+<li>After liver transplant, <b>clearance of lactate is one of the signs that the graft works</b>, together with waking up, correcting INR, resolving hypoglycaemia and bile production (Irwin ch. 58). A lactate that stays high or climbs, with hypoglycaemia, coagulopathy and worsening acidosis, is primary non-function or hepatic artery thrombosis until shown otherwise.</li>
+<li>Ringer's lactate carries 28 mmol/L of lactate. In a patient without a working liver, large volumes can nudge the measured lactate up. That is not hypoperfusion, but it is also not reassurance.</li>
+</ul>
+<h3>Measurement traps</h3>
+<ul>
+<li>Arterial, venous and capillary lactate are close enough to be used interchangeably (Marino).</li>
+<li>A sample left at room temperature keeps making lactate in the syringe. Analyse at once or put it on ice.</li>
+<li>The ABL800 prints <b>"0476: Measurement unstable"</b> beside lactate on some of our slips. That value is not reliable; repeat it before acting.</li>
+</ul>
+<h3>Treatment, briefly</h3>
+<p>Treat the source, not the number. Restore perfusion when it is low; stop or swap adrenaline when it is the driver; give thiamine in the malnourished; dialyse metformin toxicity; relook surgically when the story says leak or ischaemia. Bicarbonate does not fix lactic acidosis and can raise lactate further (Marino ch. 32).</p>
+<p class="src">Marino ch. 10 pp. 184–188, ch. 32 pp. 601–608; Irwin ch. 58 (graft function, primary non-function), ch. 207 (King's College lactate criteria).</p>
+<div class="q" data-a="1"><p class="qq">POD 1 after right hepatectomy: lactate 7, BE −6, glucose 62, INR rising. The most important reading?</p><div class="opts"><button>Ringer's lactate effect; reduce fluids</button><button>The remnant is not clearing lactate or making glucose: think bleeding, poor inflow or outflow, and liver failure</button><button>Stress hyperlactataemia; recheck tomorrow</button></div><p class="why">Lactate and glucose are both liver jobs. Failing at both, with a rising INR, is the remnant telling you it is in trouble. Check Hb and drains for bleeding, Doppler the inflow and outflow, and give glucose.</p></div>
+<div class="q" data-a="2"><p class="qq">Lactate 5.2 and base excess +3. Which explanation fits?</p><div class="opts"><button>The analyser is wrong</button><button>Lactate does not change base excess</button><button>A metabolic alkalosis (NG losses, diuretics, citrate or bicarbonate) is hiding a lactic acidosis</button></div><p class="why">Without the alkalosis the BE would sit near −1 to −2. Two disorders are present, and the lactate one is the dangerous one.</p></div>
+<div class="q" data-a="0"><p class="qq">After 3 L of fluid the lactate goes from 4.0 to 3.7 in four hours. What do you conclude?</p><div class="opts"><button>Clearance under 10%: the cause has not been fixed; look again for it</button><button>Improving, carry on</button><button>Lactate is meaningless after fluids</button></div><p class="why">(4.0 − 3.7)/4.0 = 7.5%. Ask what is driving it: bleeding, a leak, ischaemic bowel, adrenaline, or a liver that cannot clear.</p></div>
+</div></div></section>
+
+<!-- ============ M9 BASE EXCESS ============ -->
+<section class="view" id="v-base"><div class="band"><div class="wrap article">
+<h2>Module 9. Base excess and base deficit</h2>
+<div class="hook"><p><b>One number, two jobs.</b> Base excess was invented to strip the CO₂ out of the gas and leave only the metabolic part. It does that job well. It is then used as a shock marker, a job it does less well, because chloride, albumin and lactate all move it.</p></div>
+<h3>Definition</h3>
+<p>Base excess is the amount of strong acid (in mmol) needed to bring one litre of blood back to pH 7.40 at a PaCO₂ of 40 mmHg and 37 °C. A negative value is a <b>base deficit</b>. Normal is <b>−2 to +2</b>. Marino grades a deficit as mild 2 to 5, moderate 6 to 14, severe 15 or more.</p>
+<h3>Which BE is on the slip?</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Printed as</th><th>Meaning</th><th>Use it for</th></tr></thead><tbody>
+<tr><td>BE(B), cBase(B), ABE</td><td>Whole blood at the patient's own haemoglobin</td><td>What happens in the syringe</td></tr>
+<tr><td>BEecf, cBase(Ecf), SBE</td><td>Calculated for extracellular fluid (Hb about 5 g/dL), because haemoglobin buffers CO₂ in blood but not in the interstitium</td><td>The patient. It stays steady when only PaCO₂ changes acutely. Use this one.</td></tr>
+<tr><td>cBase(B,ox)</td><td>Whole-blood BE as if the haemoglobin were fully oxygenated</td><td>Rarely needed at the bedside</td></tr>
+</tbody></table></div>
+<p>The GEM 3500 on E-block prints BEecf and BE(B); the ABL800 and 835 print all of them. They usually differ by less than 1.</p>
+<h3>The Copenhagen rules: the same compensation, said with BE</h3>
+<p>If you think in SBE, the compensation rules become very easy to remember:</p>
+<div class="scroll"><table><thead><tr><th>Disorder</th><th>Expected</th></tr></thead><tbody>
+<tr><td>Metabolic acidosis</td><td class="mono">ΔPaCO₂ ≈ SBE (PaCO₂ ≈ 40 + SBE)</td></tr>
+<tr><td>Metabolic alkalosis</td><td class="mono">ΔPaCO₂ ≈ 0.6 × SBE</td></tr>
+<tr><td>Acute respiratory</td><td class="mono">SBE stays about 0</td></tr>
+<tr><td>Chronic respiratory</td><td class="mono">SBE ≈ 0.4 × ΔPaCO₂</td></tr>
+</tbody></table></div>
+<p>These match Winter's and the Boston rules you learnt in Module 3; use whichever you can do in your head at 3 am.</p>
+<h3>Partitioning the base excess (Stewart's view made simple)</h3>
+<p>Story and colleagues showed that three bedside numbers explain most of an ICU base deficit:</p>
+<div class="formula">BE(Na−Cl) = Na − Cl − 38<br>BE(albumin) = 0.25 × (42 − albumin g/L)<br>BE(unmeasured anions) = SBE − BE(Na−Cl) − BE(albumin)</div>
+<ul>
+<li>A negative Na−Cl effect is a <b>hyperchloraemic (or dilutional) acidosis</b>: saline, bicarbonate loss from fistula or stoma, renal tubular acidosis.</li>
+<li>The albumin effect is almost always <b>positive</b> in our patients: low albumin is alkalinising. In a cirrhotic with albumin 2.2 g/dL it adds about +5.</li>
+<li>What is left over is <b>unmeasured anions</b>: lactate (subtract it to see the rest), ketones, uraemic acids, toxins.</li>
+<li>If the leftover comes out strongly <b>positive</b>, something is wrong with a measurement. Usually the chloride.</li>
+</ul>
+<div class="pearl"><p><b>Worked from a floor slip:</b> a transplant recipient with pH 7.41, PaCO₂ 25, HCO₃ 15.8 and SBE −8.8. The pH looks normal. The SBE says a large metabolic acidosis is there, hidden by hyperventilation. Expected for a chronic respiratory alkalosis alone: 0.4 × (25 − 40) = −6. The extra −3 is a real, small metabolic acidosis on top.</p></div>
+<h3>Base deficit as a shock marker</h3>
+<ul>
+<li>In trauma and haemorrhage it tracks blood loss, and normalising it within hours is a resuscitation end point (Marino).</li>
+<li>But it is non-specific. After 6 L of saline the deficit may be all chloride, and chasing it with more fluid makes it worse. Marino concludes that base deficit offers no advantage over lactate when both are measured serially.</li>
+<li>In a cirrhotic, low albumin pushes BE up. A "normal" BE can hide a lactate of 5.</li>
+</ul>
+<p class="src">Marino ch. 10 pp. 187–188, ch. 31; Story DA et al., Br J Anaesth 2004 (simplified Fencl–Stewart partition); Berend K et al., N Engl J Med 2014 (Copenhagen rules).</p>
+<div class="q" data-a="1"><p class="qq">After 5 L of 0.9% saline in theatre: SBE −7, lactate 1.4, Na 140, Cl 116. The base deficit is mostly…</p><div class="opts"><button>Hidden hypoperfusion: give more fluid</button><button>Chloride: Na − Cl − 38 = −14 accounts for all of it</button><button>Ketones</button></div><p class="why">The Na−Cl effect is −14, more than the whole SBE; albumin (likely low) is offsetting some. Switch to a balanced crystalloid. More saline would deepen it.</p></div>
+<div class="q" data-a="0"><p class="qq">Metabolic acidosis with SBE −12. Using the Copenhagen rule, expected PaCO₂?</p><div class="opts"><button>About 28</button><button>About 40</button><button>About 52</button></div><p class="why">PaCO₂ ≈ 40 + SBE = 28. Winter's gives a similar answer when HCO₃ is about 13.</p></div>
+</div></div></section>
+
+<!-- ============ M10 STEWART ============ -->
+<section class="view" id="v-stewart"><div class="band"><div class="wrap article">
+<h2>Module 10. Stewart at the bedside</h2>
+<div class="hook"><p><b>Why bother?</b> Because every bag you hang changes the patient's pH, and the Henderson view cannot tell you why. Stewart can, in three variables.</p></div>
+<h3>Three things set the pH, and HCO₃ follows</h3>
+<ol>
+<li><b>PaCO₂</b>, set by ventilation.</li>
+<li><b>Strong ion difference (SID)</b>: fully dissociated cations minus anions. Apparent SID ≈ Na + K + Ca + Mg − Cl − lactate, normally about <b>40</b>. A lower SID is acidifying; a higher SID is alkalinising.</li>
+<li><b>Total weak acids (A<sub>tot</sub>)</b>: mostly albumin, some phosphate. Less albumin is alkalinising.</li>
+</ol>
+<p>HCO₃ is a dependent variable. It moves because one of these moved. That is why "giving bicarbonate" works through its sodium (it raises the SID), and why you can produce the same effect with sodium acetate or lactate once they are metabolised.</p>
+<h3>Every fluid has an SID</h3>
+<div class="scroll"><table><thead><tr><th>Fluid</th><th class="n">Effective SID</th><th>Effect of large volumes</th></tr></thead><tbody>
+<tr><td>Plasma</td><td class="n">≈ 40</td><td>Reference</td></tr>
+<tr><td>0.9% saline</td><td class="n">0</td><td>Hyperchloraemic acidosis (pH 7.41 → 7.28 in 2 h at 30 mL/kg/h, Marino ch. 12)</td></tr>
+<tr><td>Ringer's lactate</td><td class="n">≈ 28 once lactate is burnt</td><td>Near neutral when the liver works; with no liver, the lactate stays and the SID is lower</td></tr>
+<tr><td>Balanced acetate/gluconate solutions</td><td class="n">≈ 50</td><td>Neutral to mildly alkalinising</td></tr>
+<tr><td>5% dextrose, free water</td><td class="n">0</td><td>Dilutes everything: dilutional acidosis and hyponatraemia</td></tr>
+<tr><td>8.4% NaHCO₃</td><td class="n">1000</td><td>Raises SID sharply; also a CO₂ and sodium load</td></tr>
+<tr><td>Citrate in blood products and CRRT</td><td class="n">rises once citrate is metabolised</td><td>A working liver turns each citrate into bicarbonate: post-transfusion metabolic alkalosis</td></tr>
+</tbody></table></div>
+<h3>What this explains in liver patients</h3>
+<p>A decompensated cirrhotic can have, all at once:</p>
+<ul>
+<li>respiratory alkalosis (ammonia, hormones and hypoxaemia drive ventilation),</li>
+<li>hypoalbuminaemic alkalosis (A<sub>tot</sub> down),</li>
+<li>dilutional acidosis (free water retention, sodium 120s),</li>
+<li>hyperchloraemic acidosis (saline, lactulose diarrhoea, renal acidification defects),</li>
+<li>lactic acidosis (poor clearance, sepsis).</li>
+</ul>
+<p>The pH can be 7.40 with all five present. The individual pieces are what tell you what to treat.</p>
+<h3>A bedside shortcut</h3>
+<div class="formula">Na − Cl below about 32: hyperchloraemic component<br>Na − Cl above about 40: chloride depletion (vomiting, NG, diuretics)</div>
+<p>It is crude, but it needs only two numbers that are on most slips.</p>
+<div class="pearl"><p><b>Devil's advocate:</b> Stewart is only as good as the chloride. Several ABL800 slips from our floors show an anion gap below zero (Na 122, Cl 101, HCO₃ 22.6 gives −1.6), which cannot happen in real plasma. Before calling a hyperchloraemic acidosis from a blood-gas chloride, compare it with the laboratory chloride.</p></div>
+<p class="src">Marino ch. 12 pp. 220–223, ch. 32 pp. 603–604; Irwin ch. 198; Story DA et al., Br J Anaesth 2004.</p>
+<div class="q" data-a="2"><p class="qq">A patient after liver transplant has received 14 units of products. On day 3: pH 7.55, HCO₃ 36, K 3.0. The leading explanation?</p><div class="opts"><button>Respiratory alkalosis</button><button>Saline</button><button>Citrate from products, metabolised to bicarbonate by a working graft, plus diuretics and NG losses</button></div><p class="why">Each citrate becomes three bicarbonates in the liver. A new graft that makes alkalosis is, oddly, a graft that works. Replace KCl and chloride, review diuretics, consider acetazolamide.</p></div>
+<div class="q" data-a="0"><p class="qq">Albumin falls from 4.0 to 2.0 g/dL. In Stewart's terms that is…</p><div class="opts"><button>Alkalinising: a weak acid has been removed</button><button>Acidifying</button><button>Neutral</button></div><p class="why">About +5 mEq/L to the BE by Story's formula, and enough to hide a moderate lactic acidosis behind a normal pH.</p></div>
+</div></div></section>
+
+<!-- ============ M11 LIVER & TRANSPLANT ============ -->
+<section class="view" id="v-liver"><div class="band"><div class="wrap article">
+<h2>Module 11. The liver and the transplant</h2>
+<div class="hook"><p><b>The liver is an acid-base organ.</b> It burns lactate, makes urea (which consumes bicarbonate), converts citrate to bicarbonate, makes albumin and glucose. Take it away, or give someone a new one, and every one of those moves.</p></div>
+<h3>Chronic liver disease: the baseline gas</h3>
+<ul>
+<li><b>Chronic respiratory alkalosis</b> is the commonest finding. Ammonia, oestrogen and progesterone, hypoxaemia, tense ascites and anaemia all drive ventilation. Hyperventilation is a consistent sign of hepatic encephalopathy (Irwin).</li>
+<li>So a <b>normal or rising PaCO₂ in an encephalopathic cirrhotic is a warning</b>: drive or airway is failing (grade 3–4 HE, sedatives, aspiration, tense ascites or hydrothorax). That patient needs airway protection, not reassurance.</li>
+<li><b>Hypokalaemia and alkalosis worsen encephalopathy</b>: the kidney makes more ammonia in hypokalaemia, and alkalosis shifts NH₄⁺ to NH₃, which crosses into the brain. Diuretics, vomiting and lactulose diarrhoea are the usual causes.</li>
+<li><b>Hyponatraemia</b> is dilutional and chronic. Correct no faster than <b>8 mmol/L in 24 h</b>: these patients (malnourished, hypokalaemic, often heading for transplant) are the highest risk for osmotic demyelination.</li>
+<li>Low albumin hides acidosis; always correct the anion gap for it.</li>
+</ul>
+<h3>Acute liver failure</h3>
+<ul>
+<li>Lactate is a prognostic marker. In paracetamol ALF, King's College criteria: <b>lactate above 3.5</b> after early resuscitation, or <b>pH below 7.3 or lactate above 3</b> after adequate fluid, point to listing (Irwin ch. 207).</li>
+<li>Hypoglycaemia, rising lactate and worsening coagulopathy are the triad of a liver that cannot do its work.</li>
+</ul>
+<h3>Through the transplant, phase by phase</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Phase</th><th>What happens to the gas</th><th>What to watch</th></tr></thead><tbody>
+<tr><td>Recipient hepatectomy</td><td>Bleeding and product transfusion; citrate is cleared slowly by the failing native liver, so ionised calcium falls</td><td>iCa, Hb, K</td></tr>
+<tr><td>Anhepatic phase</td><td>No liver: lactate climbs steadily, citrate accumulates, iCa falls further, glucose can fall</td><td>Lactate trend, iCa, glucose</td></tr>
+<tr><td>Reperfusion</td><td>Cold, acidic, potassium-rich effluent from the graft: sudden acidosis, hyperkalaemia, hypotension (post-reperfusion syndrome), arrhythmias</td><td>K, pH, calcium given, rhythm</td></tr>
+<tr><td>Day 0–1 in ICU</td><td>A working graft clears lactate, corrects glucose and INR, normalises iCa as it metabolises citrate</td><td>Lactate falling, glucose, INR, bile, mentation (Irwin)</td></tr>
+<tr><td>Day 2–5</td><td>Metabolic alkalosis is common: citrate converted to bicarbonate, loop diuretics, NG losses, hypokalaemia. Compensatory hypoventilation can delay weaning</td><td>HCO₃, K, Cl, urine Cl, PaCO₂ at weaning</td></tr>
+</tbody></table></div>
+<h3>Red flags after transplant</h3>
+<ul>
+<li><b>Primary non-function</b>: persistent instability, worsening acidosis, rising lactate, persistent coagulopathy, hypoglycaemia, poor bile, worsening renal function, persistent coma. Mortality about 80% without retransplant (Irwin).</li>
+<li><b>Hepatic artery thrombosis</b>: rising transaminases and lactate, sepsis or bile leak. Doppler now.</li>
+<li><b>Tacrolimus</b>: hyperkalaemia with a normal-gap acidosis (type 4 RTA pattern), hypomagnesaemia (keep Mg above 2 mg/dL to lower seizure risk, Irwin), hyperglycaemia.</li>
+<li><b>Citrate anticoagulation on CRRT</b> in a poorly working liver: falling iCa, rising total calcium, a widening anion gap and worsening acidosis mean citrate is accumulating.</li>
+<li><b>Haemolysis of transfused and recycled blood</b> raises bilirubin, and on the co-oximeter raises carboxyhaemoglobin (heme breakdown makes CO). A COHb of 3% in a non-smoker on our transplant floor is a haemolysis clue, not CO poisoning.</li>
+</ul>
+<p class="src">Irwin ch. 58 (liver transplantation: phases, postoperative care, graft function, PNF, Table 58.3), ch. 207 (acute liver failure, King's criteria), hepatic encephalopathy chapter; Marino ch. 39 (pancreatitis and liver failure), ch. 33 (metabolic alkalosis).</p>
+<div class="q" data-a="1"><p class="qq">A grade 3 HE patient's PaCO₂ goes 28, 34, then 44 over a day, pH falling. Best reading?</p><div class="opts"><button>Improving: the PaCO₂ is normalising</button><button>Failing drive or airway: assess for intubation</button><button>Metabolic compensation</button></div><p class="why">Cirrhotics live at a low PaCO₂. A "normal" 44 in someone whose baseline is 28 is a respiratory acidosis relative to their own state.</p></div>
+<div class="q" data-a="2"><p class="qq">Eight hours after transplant, lactate has gone 6.0 → 3.1, glucose stable without dextrose, INR 2.1 → 1.7. The graft is…</p><div class="opts"><button>Failing</button><button>Impossible to judge without a biopsy</button><button>Working: lactate clearance, glucose and INR are all liver jobs being done</button></div><p class="why">Clearance of about 48% in 8 h, with glucose and INR improving, is exactly what Irwin lists as signs of good early function.</p></div>
+</div></div></section>
+
+<!-- ============ M12 THE GUT ============ -->
+<section class="view" id="v-gut"><div class="band"><div class="wrap article">
+<h2>Module 12. The gut as an acid-base organ</h2>
+<div class="hook"><p><b>Rule of thumb:</b> above the pylorus you lose acid, below it you lose alkali. Every drain bag on a surgical floor is a bag of electrolytes with an acid-base sign.</p></div>
+<h3>What the bags contain (typical values, mmol/L; they vary widely)</h3>
+<div class="scroll"><table><thead><tr><th>Fluid</th><th class="n">Na</th><th class="n">K</th><th class="n">Cl</th><th class="n">HCO₃</th><th>Net effect of loss</th></tr></thead><tbody>
+<tr><td>Gastric (NG, vomiting)</td><td class="n">60</td><td class="n">10–15</td><td class="n">120–160</td><td class="n">0 (H⁺ 50–100)</td><td>Metabolic alkalosis, hypokalaemia</td></tr>
+<tr><td>Pancreatic fistula</td><td class="n">140</td><td class="n">5</td><td class="n">75</td><td class="n">≈ 100</td><td>Normal-gap acidosis</td></tr>
+<tr><td>Bile (T-tube, PTBD)</td><td class="n">145</td><td class="n">5</td><td class="n">100</td><td class="n">≈ 35</td><td>Normal-gap acidosis, hyponatraemia</td></tr>
+<tr><td>Small bowel, high ileostomy</td><td class="n">110–140</td><td class="n">5</td><td class="n">≈ 105</td><td class="n">≈ 30</td><td>Normal-gap acidosis, volume and Mg loss</td></tr>
+<tr><td>Secretory diarrhoea</td><td class="n">≈ 50–130</td><td class="n">15–40</td><td class="n">≈ 90</td><td class="n">≈ 30–45</td><td>Normal-gap acidosis, hypokalaemia</td></tr>
+</tbody></table></div>
+<p class="src">Gastric values from Marino ch. 33; the others are standard surgical-physiology values, useful for direction rather than exact replacement.</p>
+<h3>Above the pylorus: gastric outlet obstruction and NG suction</h3>
+<ul>
+<li>Loss of H⁺ starts the alkalosis; loss of chloride and potassium keeps it going (Marino ch. 33).</li>
+<li>Urine Cl below 15–20 mEq/L confirms chloride depletion. The urine may be acid despite alkalaemia (<b>paradoxical aciduria</b>): the kidney defends volume first.</li>
+<li>Treat with 0.9% saline and KCl. Chloride deficit (mEq) = 0.2 × weight × (100 − Cl); divide by 154 for litres of saline.</li>
+<li>A PPI reduces the acid content of what the NG removes.</li>
+</ul>
+<h3>Below the pylorus: fistulae, drains and stomas</h3>
+<ul>
+<li>Bicarbonate-rich losses give a <b>normal anion gap (hyperchloraemic) acidosis</b> with a <b>negative urine anion gap</b> (the kidney is excreting NH₄Cl correctly).</li>
+<li>Replace like with like: a balanced or bicarbonate-containing fluid, not saline, which adds the chloride you are trying to avoid.</li>
+<li>High-output stomas also lose magnesium; hypomagnesaemia makes hypokalaemia refractory.</li>
+</ul>
+<h3>The abdominal emergencies and their gases</h3>
+<ul>
+<li><b>Acute mesenteric ischaemia</b>: lactate may be normal early (portal lactate is cleared by the liver). A metabolic acidosis with pain out of proportion is the classic late picture. Do not wait for the lactate.</li>
+<li><b>Severe acute pancreatitis</b>: low ionised calcium (saponification), lactic acidosis in shock, normal-gap acidosis after saline resuscitation, and hypoxaemia as ARDS develops.</li>
+<li><b>Anastomotic leak and sepsis</b>: rising lactate, falling PaCO₂ as the patient compensates, then a rising PaCO₂ as they tire.</li>
+<li><b>Abdominal compartment syndrome</b>: rising airway pressures and PaCO₂, oliguria, rising lactate. Measure bladder pressure.</li>
+<li><b>Short bowel</b>: D-lactic acidosis (Module 8), bicarbonate loss, magnesium loss.</li>
+<li><b>Ureterosigmoidostomy or an ileal conduit with stasis</b>: urine chloride absorbed in exchange for bicarbonate, giving a hyperchloraemic acidosis.</li>
+</ul>
+<div class="q" data-a="0"><p class="qq">A PTBD drain puts out 1.2 L of bile a day for a week. Expected gas?</p><div class="opts"><button>Normal-gap metabolic acidosis with hyponatraemia</button><button>Metabolic alkalosis</button><button>High-gap acidosis</button></div><p class="why">Bile is sodium bicarbonate-rich. Refeed the bile through a nasojejunal tube where possible, or replace with a balanced fluid.</p></div>
+<div class="q" data-a="1"><p class="qq">Gastric outlet obstruction, Cl 78, HCO₃ 40, urine pH 5.5, urine Cl 6. The urine pH is acid because…</p><div class="opts"><button>Distal RTA</button><button>Volume and chloride depletion make the kidney swap sodium for H⁺ and K⁺</button><button>A sample error</button></div><p class="why">Paradoxical aciduria. It reverses only when chloride and potassium are replaced.</p></div>
+</div></div></section>
+
+<!-- ============ M13 READING THE SLIP ============ -->
+<section class="view" id="v-slip"><div class="band"><div class="wrap article">
+<h2>Module 13. Reading the analyser slip before the patient</h2>
+<div class="hook"><p><b>Twenty-two slips from our floors, and in more than half of them</b> something on the slip itself was wrong or misleading: FiO₂ printed as 21% while the patient was on 50 to 100%, "venous" samples that were 99% saturated, anion gaps below zero, lactates flagged unstable. Read the paper before you read the pH.</p></div>
+<h3>Measured versus calculated</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Analyser</th><th>Measures</th><th>Calculates</th><th>Missing</th></tr></thead><tbody>
+<tr><td>GEM 3500 (E-block 3rd floor)</td><td>pH, pCO₂, pO₂, Na, K, iCa, glucose, lactate, Hct</td><td>HCO₃, BE, SO₂ (from pO₂), tHb (from Hct), iCa at 7.4</td><td>No chloride: you cannot get an anion gap from this slip. No co-oximetry.</td></tr>
+<tr><td>ABL800/835 (ICUs)</td><td>The above plus Cl, true co-oximetry (ctHb, sO₂, COHb, MetHb, HHb)</td><td>HCO₃, anion gap, BE, mOsm, p50</td><td>Albumin: the printed anion gap is not albumin-corrected</td></tr>
+</tbody></table></div>
+<ul>
+<li>The GEM haemoglobin is <b>Hct divided by about 3</b>. After transfusion, haemodilution or with abnormal plasma proteins it can mislead. Check a laboratory Hb before transfusing on it.</li>
+<li>GEM "SO₂c" is calculated from pO₂ on a standard curve. It cannot detect carbon monoxide or methaemoglobin.</li>
+</ul>
+<h3>Five checks before interpretation</h3>
+<ol>
+<li><b>Whose and when?</b> Name, time, and the analyser. On one slip the patient name was edited after the run (the ABL "Change Log" shows it).</li>
+<li><b>Sample type.</b> "Not specified" is the default. A sample with pO₂ under 45 and sO₂ under 75% on oxygen is almost certainly venous. A "venous" sample with sO₂ 99% is almost certainly arterial.</li>
+<li><b>FiO₂.</b> The slip uses whatever was typed, and the default is 21%. If the handwriting says "VC-AC FiO₂ 60%" and the slip says 21%, every printed P/F, A-a or pO₂(A) is wrong. Quick test: PaO₂ can never exceed the alveolar PO₂. On air at PaCO₂ 50 that ceiling is 150 − 50/0.8 ≈ 88.</li>
+<li><b>Is it internally consistent?</b> 24 × PaCO₂ / HCO₃ should equal [H⁺] from the pH (Module 1). And Na − (Cl + HCO₃) must be positive.</li>
+<li><b>Flags.</b> "0493 Bilirubin detected and compensated for": in jaundiced patients, co-oximetry and some electrolytes may be affected; derived values may be withheld ("1035"). "0476 Measurement unstable": do not trust that analyte.</li>
+</ol>
+<h3>The negative anion gap</h3>
+<p>Real plasma cannot have Na &lt; Cl + HCO₃. When a slip prints a negative gap, the cause is almost always analytical: chloride overestimated (bromide, iodide, severe lipaemia, interference), sodium underestimated (lipaemia or hyperproteinaemia with indirect methods), or rarely unmeasured cations (lithium, IgG paraprotein, severe hypercalcaemia or hypermagnesaemia). On our floors the negative gaps cluster on jaundiced patients on the ABL800. Compare with the laboratory electrolytes before calling a hyperchloraemic acidosis.</p>
+<h3>Pre-analytical errors</h3>
+<ul>
+<li><b>Air bubble</b>: pO₂ drifts toward 150, pCO₂ falls (Marino).</li>
+<li><b>Too much liquid heparin</b>: dilutes the sample; pCO₂ and HCO₃ fall, iCa falls (heparin binds calcium).</li>
+<li><b>Delay</b>: leucocytes and platelets consume oxygen (falsely low pO₂ with high counts) and keep making lactate.</li>
+<li><b>Haemolysis</b>: falsely high potassium.</li>
+<li><b>Line contamination</b>: saline or dextrose from the arterial line drags Na, Cl, glucose and Hb toward the infusate.</li>
+</ul>
+<h3>Venous gas: what it can and cannot do</h3>
+<p>pH is about 0.03 to 0.04 lower than arterial, PCO₂ about 4 to 6 higher, and HCO₃, lactate, Na, K and glucose are close enough to use. The venous pO₂ tells you nothing about the lungs. In shock the arterio-venous gap widens, so use an arterial sample when it matters.</p>
+<p class="src">Marino ch. 31 (validity check, sampling), ch. 20 (alveolar gas equation); Radiometer ABL800 and Werfen GEM 3500 slip conventions as seen on SGRH slips, Nov–Dec 2026.</p>
+<div class="q" data-a="2"><p class="qq">The slip reads FiO₂ 21%, pO₂ 235, pCO₂ 52, with "FiO₂ 100%" handwritten. Which P/F do you document?</p><div class="opts"><button>1119, as printed</button><button>Cannot be calculated</button><button>235, using the real FiO₂</button></div><p class="why">235/1.0 = 235. And 235 on air would be physically impossible (ceiling about 85), which is how you spot the error even without the handwriting.</p></div>
+<div class="q" data-a="1"><p class="qq">A slip labelled "Venous" shows pO₂ 93, sO₂ 98.9%. You conclude…</p><div class="opts"><button>Excellent venous saturation</button><button>It is almost certainly arterial and mislabelled</button><button>CO poisoning</button></div><p class="why">Mixed or central venous blood sits around 65–80%. Interpret it as arterial, and fix the label so the next reader is not misled.</p></div>
+</div></div></section>
+
+<!-- ============ WARD GASES ============ -->
+<section class="view" id="v-ward"><div class="band"><div class="wrap">
+<h2>From your floors</h2>
+<p>Twelve cases built from real blood gases posted in the LTxHB, Unit 1, SGLT 1 and SGLT II floor groups between 27 November and 11 December 2026. Names, IDs and exact dates are removed; ages are approximate; the numbers are exactly as printed. Several cases follow one patient through two to four gases, because the trend is where the teaching is. Expect to be argued with.</p>
+<div class="caselist" id="wardCards"></div>
+</div></div></section>
+
+<!-- ============ SNAP A GAS ============ -->
+<section class="view" id="v-snap"><div class="band"><div class="wrap">
+<h2>Snap a gas</h2>
+<p class="lede">Photograph an analyser slip and Claude reads it, interprets it step by step, and then argues with the obvious conclusion. The values land in the form, where the app runs its own checks too, so you can correct a misread digit and watch the reading change.</p>
+<p class="tagline" id="snapMode">Checking whether photo reading is available…</p>
+<p id="snapAlt" hidden><a href="https://claude.ai/artifact/77wHVeAUUuFKvaJioMjnvU#snap">Open the Claude version to read photos</a></p>
+<div class="snapgrid">
+<div class="slip snapin">
+<label class="btn pri camera" for="snapFile">Take or choose a photo</label>
+<input type="file" id="snapFile" accept="image/*" capture="environment" hidden>
+<img id="snapPrev" alt="Your photo of the slip" hidden>
+<label class="ctx">Context, one line (optional)<input id="snapCtx" placeholder="e.g. POD 2 Whipple, on NRBM, NG 1.2 L/day"></label>
+<p><button class="btn pri" id="snapBtn">Read and teach me</button></p>
+<p class="tagline" id="snapStatus" aria-live="polite"></p>
+<p class="small mut">Crop out the name and ID if you prefer: the photo goes to Claude for reading and is not saved by this app.</p>
+<div id="snapClaude" class="claude"></div>
+</div>
+<div>
+<div class="slip">
+<h3>Values</h3>
+<div class="inputs" id="snapForm">
+<label>pH<input id="s-ph" inputmode="decimal"></label>
+<label>PaCO₂<input id="s-pco2" inputmode="decimal"></label>
+<label>PaO₂<input id="s-pao2" inputmode="decimal"></label>
+<label>FiO₂ (real)<input id="s-fio2" inputmode="decimal" placeholder="0.21"></label>
+<label>HCO₃<input id="s-hco3" inputmode="decimal"></label>
+<label>BE (ecf)<input id="s-be" inputmode="decimal"></label>
+<label>Na<input id="s-na" inputmode="decimal"></label>
+<label>K<input id="s-k" inputmode="decimal"></label>
+<label>Cl<input id="s-cl" inputmode="decimal"></label>
+<label>iCa<input id="s-ica" inputmode="decimal"></label>
+<label>Lactate<input id="s-lac" inputmode="decimal"></label>
+<label>Glucose mg/dL<input id="s-glu" inputmode="decimal"></label>
+<label>Hb<input id="s-hb" inputmode="decimal"></label>
+<label>sO₂ %<input id="s-so2" inputmode="decimal"></label>
+<label>Albumin g/dL<input id="s-alb" inputmode="decimal"></label>
+<label>COHb %<input id="s-cohb" inputmode="decimal"></label>
+<label>Age<input id="s-age" inputmode="decimal"></label>
+<label>Sample<select id="s-type"><option value="">Not specified</option><option value="arterial">Arterial</option><option value="venous">Venous</option></select></label>
+<label>Analyser<select id="s-an"><option value="">Other</option><option value="GEM">GEM 3500</option><option value="ABL">ABL800/835/90</option></select></label>
+</div>
+<p><button class="btn ghost" id="snapClear">Clear</button></p>
+<div id="snapOut"></div>
+</div>
+<div class="fig small" id="mapSnap" style="margin-top:14px"><svg role="img" aria-label="The entered gas on the acid-base map"></svg></div>
+</div>
+</div>
+</div></div></section>
+
 <!-- ============ CASES LIST ============ -->
 <section class="view" id="v-cases"><div class="band"><div class="wrap">
-<h2>Case rounds</h2>
-<p>Twelve patients, ordered from the commonest to the cleverest. Each is a series of questions asked one at a time, the way a good teacher would at the bedside, followed by a debrief on the concept underneath. Numeric answers accept a sensible margin.</p>
+<h2>Classic cases</h2>
+<p>Twelve textbook patients, ordered from the commonest to the cleverest. For gases from our own floors, see <a href="#ward">From your floors</a>. Each is a series of questions asked one at a time, the way a good teacher would at the bedside, followed by a debrief on the concept underneath. Numeric answers accept a sensible margin.</p>
 <div class="caselist" id="caseCards"></div>
 </div></div></section>
 
@@ -520,6 +864,15 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 <tr><td>Bicarbonate deficit</td><td class="mono">0.6 × wt × (15 − HCO₃)</td><td>Give half, only for pH &lt; 7.0 and worsening</td><td>Marino 32.5</td></tr>
 <tr><td>Sodium in hyperglycaemia</td><td class="mono">Na + 1.6 × (glucose − 100)/100</td><td>Marino 1.6–2; ICU Prot. 2.4 per 100 above 200</td><td>Marino ch. 32; ICU Prot. ch. 59</td></tr>
 <tr><td>Strong ion difference</td><td class="mono">≈ Na − Cl</td><td>Normal about 40; 0.9% saline 0, Ringer's lactate 28</td><td>Marino ch. 12</td></tr>
+<tr><td>Lactate clearance</td><td class="mono">(L₀ − L₁)/L₀ × 100</td><td>Aim for more than 10% in 6 h; normal within 24 h</td><td>Marino ch. 10</td></tr>
+<tr><td>Lactate against base</td><td class="mono">ΔBE ≈ −(lactate − 1)</td><td>BE much more negative: another acid. BE near 0 with high lactate: hidden alkalosis or bicarbonate given</td><td>Module 8</td></tr>
+<tr><td>BE partition (Story)</td><td class="mono">Na − Cl − 38; 0.25 × (42 − alb g/L); rest = unmeasured anions</td><td>Chloride effect, albumin effect, unmeasured anions</td><td>Br J Anaesth 2004</td></tr>
+<tr><td>Copenhagen rules</td><td class="mono">Met acid: PaCO₂ ≈ 40 + SBE; met alk: ΔPaCO₂ ≈ 0.6 × SBE; chronic resp: SBE ≈ 0.4 × ΔPaCO₂</td><td>Same answers as Winter and the Boston rules, in BE</td><td>NEJM 2014</td></tr>
+<tr><td>Highest possible PaO₂</td><td class="mono">FiO₂ × 713 − PaCO₂/0.8</td><td>A PaO₂ above this means the FiO₂ on the slip is wrong, or an air bubble</td><td>Marino ch. 20</td></tr>
+<tr><td>Minute ventilation for a target PaCO₂</td><td class="mono">MV new ≈ MV × PaCO₂ now / PaCO₂ target</td><td>Assumes stable CO₂ production and dead space</td><td>Physiology</td></tr>
+<tr><td>Venous to arterial</td><td class="mono">pH +0.03 to 0.04; PCO₂ −4 to 6</td><td>HCO₃, lactate, Na, K usable; pO₂ not</td><td>Module 13</td></tr>
+<tr><td>Hyponatraemia, high ODS risk</td><td class="mono">≤ 8 mmol/L per 24 h</td><td>Cirrhosis, malnutrition, hypokalaemia</td><td>Module 11</td></tr>
+
 </tbody></table></div>
 </div></div></section>
 </main>
@@ -630,8 +983,8 @@ const legendHTML=`<span><i style="background:color-mix(in srgb,var(--red) 40%,tr
 $('#legHome').innerHTML=legendHTML+' <span>A dot outside every band means a mixed disorder.</span>';
 
 /* ---------- cases data ---------- */
-const NORM={ph:[7.35,7.45],pco2:[35,45],pao2:[80,100],hco3:[22,26],na:[135,145],k:[3.5,5],cl:[98,106],alb:[3.5,5],lac:[0,2],glu:[70,140]};
-const LAB={ph:['pH',''],pco2:['PaCO₂','mmHg'],pao2:['PaO₂','mmHg'],fio2:['FiO₂',''],hco3:['HCO₃','mEq/L'],na:['Na','mEq/L'],k:['K','mEq/L'],cl:['Cl','mEq/L'],alb:['Albumin','g/dL'],lac:['Lactate','mmol/L'],glu:['Glucose','mg/dL']};
+const NORM={ph:[7.35,7.45],pco2:[35,45],pao2:[80,100],so2:[95,100],hco3:[22,26],be:[-2,2],na:[135,145],k:[3.5,5],cl:[98,106],ica:[1.15,1.29],alb:[3.5,5],lac:[0,2],glu:[70,140],hb:[12,16]};
+const LAB={ph:['pH',''],pco2:['PaCO₂','mmHg'],pao2:['PaO₂','mmHg'],fio2:['FiO₂',''],so2:['sO₂','%'],hco3:['HCO₃','mEq/L'],be:['BE (ecf)','mEq/L'],na:['Na','mEq/L'],k:['K','mEq/L'],cl:['Cl','mEq/L'],ica:['iCa','mmol/L'],alb:['Albumin','g/dL'],lac:['Lactate','mmol/L'],glu:['Glucose','mg/dL'],hb:['Hb','g/dL']};
 const C=[
 {id:1,t:'The vomiting man with a splash',lvl:'Foundation',tag:'Metabolic alkalosis, urine Cl, paradoxical aciduria',
  story:'A 52-year-old man, 60 kg, has had three weeks of projectile, non-bilious vomiting of food eaten the day before, and has lost 8 kg. Years of "acidity" treated with antacids. Visible gastric peristalsis, succussion splash, dry tongue, pulse 112. Room air sample.',
@@ -744,47 +1097,182 @@ function printout(g,head,extra){const rows=Object.keys(LAB).filter(k=>g[k]!=null
   const val=k==='ph'?g[k].toFixed(2):k==='fio2'?g[k].toFixed(2):g[k];return`<div class="row ${cls}"><span>${LAB[k][0]}</span><span class="v">${val}${f?' '+f:''}</span><span class="f">${LAB[k][1]}</span></div>`}).join('');
   return`<div class="hd"><span>${head}</span><span>37.0 °C</span></div>${rows}${extra?`<div class="tag">${extra}</div>`:''}`;}
 
+/* ---------- ward cases: real floor gases, Nov–Dec 2026, de-identified ---------- */
+const WARD=[
+{id:13,t:'A normal pH in a new liver',tag:'Chronic respiratory alkalosis + metabolic acidosis, iCa, derived Hb, A-a on oxygen',
+ story:'A man in his forties, about four weeks after liver transplant, on the transplant floor. On nasal prongs at 2 L/min (FiO₂ about 0.28). Comfortable, talking, RR 24. Arterial sample on the GEM 3500, which prints no chloride.',
+ g:{ph:7.41,pco2:25,pao2:100,fio2:0.28,hco3:15.8,be:-8.8,na:126,k:3.1,ica:0.77,lac:1.2,glu:94,hb:6.8},gl:'Arterial · GEM 3500 · NP 2 L',age:43,
+ s:[{q:'The resident says "pH 7.41, normal gas". Your reply?',o:['Agreed, normal','Two disorders are cancelling: PaCO₂ and HCO₃ are both far from normal','The machine is wrong'],a:1,w:'A normal pH with PaCO₂ 25 and HCO₃ 15.8 is never "normal". Either two opposing disorders, or a chronic respiratory alkalosis that has been fully compensated (the one disorder that can come back to a normal pH).'},
+  {q:'If this were a primary metabolic acidosis, what PaCO₂ would Winter predict?',n:1,a:31.7,tol:1.5,u:'mmHg',w:'1.5 × 15.8 + 8 = 31.7 ± 2. He is at 25, well below: he is breathing off more CO₂ than an acidosis needs.'},
+  {q:'Devil\'s advocate: cirrhotics hyperventilate for months. Is this simply a chronic respiratory alkalosis?',o:['Yes, nothing else','Mostly, with a small metabolic acidosis on top that you cannot type without a chloride','No, it is primarily a metabolic acidosis'],a:1,w:'Chronic respiratory alkalosis at PaCO₂ 25 predicts HCO₃ 24 − 0.4 × 15 = 18 (SBE about −6). He has 15.8 and SBE −8.8, about 2 to 3 more. A small extra metabolic acidosis is there. Lactate is 1.2, so it is not lactate. Ask for Na, Cl and albumin from the lab: tacrolimus (type 4 RTA pattern), saline or bicarbonate loss are the usual suspects. Both readings are defensible; the time course decides.'},
+  {q:'He is on about 28% oxygen. Estimate the A-a gradient (PAO₂ = FiO₂ × 713 − PaCO₂/0.8).',n:1,a:68,tol:6,u:'mmHg',w:'0.28 × 713 − 25/0.8 = 199.6 − 31.3 = 168; 168 − 100 = 68. Far too wide for a 43-year-old even allowing for oxygen. Look for a right pleural effusion, basal atelectasis, pneumonia, and remember hepatopulmonary syndrome can take months to resolve after transplant. Hypoxaemia may itself be driving the hyperventilation.'},
+  {q:'iCa is 0.77 mmol/L. What do you do?',o:['Ignore: total calcium will be normal','Replace IV calcium and look for the cause: citrate from products, low Mg, pancreatitis; alkalosis lowers iCa further','Give bicarbonate'],a:1,w:'0.77 is low enough to cause arrhythmia, hypotension and tetany. Respiratory alkalosis makes more calcium protein-bound. Check Mg, give calcium, and find out why.'},
+  {q:'The slip says tHb 6.8 g/dL. Transfuse now?',o:['Yes, Hb under 7','Check a laboratory Hb first: the GEM tHb is calculated from Hct','No, Hb never matters after transplant'],a:1,w:'The GEM measures Hct by conductivity and divides by about 3. Haemodilution, abnormal proteins and electrolytes can mislead it. Decide on a laboratory Hb and the clinical picture.'}],
+ d:'Liver patients live at a low PaCO₂, and a low albumin pushes the pH up further, so a normal pH hides a lot. Three habits: never accept a normal pH without checking PaCO₂ and HCO₃; on a GEM slip, ask for a chloride before naming the acidosis; and do the alveolar gas equation whenever oxygen is running.',src:'Real floor gas, LTxHB, 28 Nov 2026 (de-identified). Marino ch. 20, ch. 31; Irwin ch. 58.'},
+
+{id:14,t:'Three days on the ventilator: a trend, not a gas',tag:'Mixed acidosis, wrong FiO₂, impossible gap, mislabelled sample, an 11 mEq/L jump in 4 hours',
+ story:'The same transplant recipient, now intubated for respiratory failure. Volume control, FiO₂ 100% handwritten on the slip, but the ABL800 printed FiO₂ 21%. The slip also prints an anion gap of −2.8 and a bilirubin warning.',
+ g:{ph:7.234,pco2:51.8,pao2:235,fio2:1,hco3:21.1,be:-5.2,na:130,k:5.0,cl:112,ica:1.25,lac:2.4,glu:91,hb:8.5},gl:'Day 1, 16:17 · ABL800 · FiO₂ 1.0 (slip says 0.21)',age:43,
+ s:[{q:'Name the disorder.',o:['Acute respiratory acidosis alone','Respiratory acidosis plus a metabolic acidosis','Compensated metabolic acidosis'],a:1,w:'pH and PaCO₂ move in opposite directions: respiratory acidosis. Acutely, PaCO₂ 51.8 should raise HCO₃ to about 25.2; it is 21.1 with SBE −5.2, so a metabolic acidosis is there as well.'},
+  {q:'The ABL printed an anion gap of −2.8. What does it tell you?',o:['A very low gap from hypoalbuminaemia','Nothing about the patient: a negative gap is impossible in real plasma, so a measurement (usually chloride) is off','Lithium toxicity'],a:1,w:'130 − (112 + 21.1) = −3.1. Low albumin lowers the gap, but never below zero. With a bilirubin flag on a jaundiced patient, check the laboratory chloride before building anything on it.'},
+  {q:'What is the real P/F ratio?',n:1,a:235,tol:3,u:'',w:'235 / 1.0 = 235. With the printed 21% it would read 1119, which is nonsense. Always type the real FiO₂ into the analyser.'},
+  {q:'Next day, about 05:00. pO₂ 150 with FiO₂ printed as 21% and PaCO₂ 51. What is the highest PaO₂ possible on room air at this PaCO₂?',g:{ph:7.199,pco2:51,pao2:150,fio2:0.21,so2:98.9,hco3:19.1,be:-7.6,na:129,k:4.1,cl:110,ica:1.15,lac:1.2,glu:202,hb:8.1},gl:'Day 2, ~05:00 · ABL800 · FiO₂ printed 0.21',n:1,a:86,tol:2,u:'mmHg',w:'PAO₂ = 150 − 51/0.8 = 86. A PaO₂ of 150 cannot happen on air: either he is on oxygen and the FiO₂ was not entered, or there is an air bubble. The printed oxygen indices are invalid.'},
+  {q:'HCO₃ 19.1, lactate 1.2, Na − Cl = 19. What kind of metabolic acidosis?',o:['Lactic','Hyperchloraemic (normal-gap): Na − Cl is far below 32','Ketoacidosis'],a:1,w:'Lactate is normal and Na − Cl is tiny. Saline, bicarbonate loss and tacrolimus-related RTA are the usual causes. Devil\'s advocate: this analyser\'s chloride has been suspect on jaundiced patients, so confirm with a laboratory chloride before changing fluids.'},
+  {q:'Four hours later, a sample labelled "Venous". Do you accept the label?',g:{ph:7.327,pco2:57.2,pao2:93.5,fio2:0.5,so2:98.9,hco3:29.1,be:3.6,na:128,k:3.7,cl:109,ica:1.16,lac:1.5,glu:106,hb:7.8},gl:'Day 2, 09:12 · labelled "Venous" · AC-VC FiO₂ 0.5, TV 420, RR 16',o:['Yes, use it as venous','No: venous blood is not 98.9% saturated with a pO₂ of 93. Read it as arterial and correct the label','It does not matter'],a:1,w:'Mislabelled samples are common when someone else draws the line. It matters: venous pH runs about 0.03 lower and PCO₂ about 5 higher.'},
+  {q:'In four hours the base excess went from −7.6 to +3.6. Explanation?',o:['Renal compensation for the high CO₂','Too fast for the kidneys (they need days): bicarbonate was given, or this sample is contaminated or from someone else. Verify before acting','The lactate cleared'],a:1,w:'An 11 mEq/L jump in 4 hours is not physiology. The kidney takes 3 to 5 days to compensate fully, and lactate fell only 0.3. Check the drug chart for bicarbonate, the line for infusate, and the label. If it is real, the high CO₂ now sits on top of a metabolic alkalosis.'},
+  {q:'Day 3 evening: pH 7.34, PaCO₂ 40, HCO₃ 21.6, K 5.0, lactate 0.7. On tacrolimus. The likeliest pattern?',g:{ph:7.34,pco2:40,pao2:161,hco3:21.6,be:-4.2,na:130,k:5.0,ica:1.04,lac:0.7,glu:77,hb:6.8},gl:'Day 3, 21:43 · GEM 3500 · arterial',o:['Lactic acidosis','A mild normal-gap acidosis with high-normal K: consistent with a tacrolimus (type 4 RTA-like) effect; check the level, Mg and a lab chloride','Respiratory alkalosis'],a:1,w:'CO₂ is now normal and the remaining acidosis is mild and non-lactic. Calcineurin inhibitors cause hyperkalaemia with a hyperchloraemic acidosis and low magnesium (Irwin).'}],
+ d:'One gas is a photograph; four gases are a film. In three days this patient went through a mixed acidosis, a hyperchloraemic acidosis, an impossible 4-hour swing, and a mild tacrolimus-pattern acidosis. Three of the four slips carried an error on the paper (FiO₂ twice, the sample label once, an impossible gap). Check the slip, then trend BE, lactate and Na − Cl together, and refuse changes faster than physiology allows.',src:'Real floor gases, LTxHB, 6–8 Dec 2026 (de-identified). Marino ch. 31, ch. 33; Irwin ch. 58.'},
+
+{id:15,t:'Encephalopathy and a rising CO₂',tag:'Respiratory + metabolic acidosis in HE, hyponatraemia limits, P/F, residual acidosis',
+ story:'A man on the liver unit in hepatic encephalopathy. The floor note reads: "altered breathing pattern, in HE, severe acidosis, urine output 20 mL/h for 2 hours, intubating the patient." First gas on the GEM 3500 before intubation.',
+ g:{ph:7.15,pco2:60,pao2:98,hco3:20.9,be:-8.0,na:117,k:4.8,ica:0.79,lac:1.9,glu:73},gl:'Pre-intubation · GEM 3500 · arterial',age:50,
+ s:[{q:'What is the main problem?',o:['Metabolic acidosis with appropriate compensation','Respiratory acidosis plus metabolic acidosis','Chronic respiratory acidosis'],a:1,w:'Winter would expect PaCO₂ 1.5 × 20.9 + 8 = 39.4 for this HCO₃. He is at 60: the lungs are adding acid, not removing it.'},
+  {q:'For an acute respiratory acidosis at PaCO₂ 60, what HCO₃ would you expect?',n:1,a:26,tol:0.6,u:'mEq/L',w:'24 + 0.1 × 20 = 26. His is 20.9 and SBE −8: a metabolic acidosis is present too.'},
+  {q:'Devil\'s advocate: liver patients usually blow off CO₂. Why is this one retaining it?',o:['Ammonia stimulates breathing, so this is fine','Grade 3–4 encephalopathy has taken away drive or airway protection (or sedation, aspiration, tense ascites): an ominous sign','It is compensation for an alkalosis'],a:1,w:'In a cirrhotic, a PaCO₂ of 60 is a long way from his usual low-30s. The team intubated, which is right.'},
+  {q:'Na is 117. In a patient at high risk of osmotic demyelination, what is the highest sodium you would accept at 24 hours?',n:1,a:125,tol:0.5,u:'mmol/L',w:'117 + 8 = 125. Cirrhosis, malnutrition and hypokalaemia all raise the risk. The next morning\'s slip showed 124: within the limit.'},
+  {q:'Evening, ventilated on VC-AC with FiO₂ 60% handwritten (slip says 21%). PaCO₂ is now 74. First thing to check?',g:{ph:7.134,pco2:74.1,pao2:77.8,fio2:0.6,hco3:23.8,be:-4.2,na:123,k:4.6,cl:92,ica:1.06,lac:3.5,glu:72,hb:6.7},gl:'Evening · ABL800 · VC-AC FiO₂ 0.6 (slip 0.21) · lactate flagged unstable',o:['Give sodium bicarbonate','The ventilator and the airway: set minute ventilation, tube position, secretions, auto-PEEP, dead space','Increase FiO₂ to 100%'],a:1,w:'On a ventilator, PaCO₂ is a setting you chose plus the patient\'s dead space. A rising CO₂ means too little alveolar ventilation. Bicarbonate would add CO₂.'},
+  {q:'What is his real P/F ratio?',n:1,a:130,tol:5,u:'',w:'77.8 / 0.6 = 130: moderate to severe hypoxaemia (ARDS range if the chest fits). The slip, using 21%, would say 370.'},
+  {q:'Next morning PaCO₂ is 44 and pH still 7.23, lactate 3.9 (unstable flag yesterday, now accepted). What is left?',g:{ph:7.23,pco2:44,pao2:104,fio2:0.5,hco3:18.4,be:-9.2,na:124,k:4.3,ica:0.82,lac:3.9,glu:80,hb:7.4},gl:'Next day 05:04 · GEM 3500 · FiO₂ 0.5',o:['A metabolic acidosis (SBE −9) that lactate explains only partly; with oliguria, renal failure is the likely rest','Nothing: the CO₂ is fixed','A respiratory alkalosis'],a:0,w:'Lactate 3.9 accounts for about 3 of the 9. The rest needs a chloride and a creatinine; the team noted 20 mL/h of urine, and nephrology advised CRRT. Glucose 72–80 in a liver patient also deserves a dextrose infusion.'}],
+ d:'In hepatic encephalopathy the gas changes direction as the brain fails: hyperventilation first, then a rising CO₂ when drive and airway go. Once ventilated, the CO₂ is yours to set. Meanwhile, correct sodium slowly and look for the acid that lactate does not explain.',src:'Real floor gases, LTxHB, 10–11 Dec 2026 (de-identified). Irwin (hepatic encephalopathy, hyperventilation); Marino ch. 20, 31.'},
+
+{id:16,t:'pH 7.62, then a lactate of 11.9',tag:'Impossible anion gap, venous-looking sample, citrate alkalosis, COHb in haemolysis, graft failure',
+ story:'A man in his late forties after liver transplant. Morning gas on the ABL800 with FiO₂ 21%, sample type "not specified", and the warning "0493 Bilirubin detected" printed.',
+ g:{ph:7.623,pco2:47.7,pao2:49.5,fio2:0.21,so2:69.6,hco3:49.9,be:24.9,na:127,k:3.3,cl:114,ica:1.25,lac:3.2,glu:161,hb:7.1},gl:'Day 1 · ABL800 · type not specified · FiO₂ 0.21',extra:'COHb 3.3%, printed anion gap −36.6',age:48,
+ s:[{q:'Check the paper first. Na 127, Cl 114, HCO₃ 49.9. Anion gap?',n:1,a:-37,tol:1,u:'mEq/L',w:'127 − (114 + 49.9) = −36.9. Impossible. pH and PaCO₂ agree with HCO₃ (24 × 47.7 / 49.9 = 23 nEq/L, pH 7.64), so the acid-base part is internally consistent; the chloride is the suspect.'},
+  {q:'pO₂ 49.5 and sO₂ 69.6% on "room air". Is he severely hypoxaemic?',o:['Yes, intubate','Possibly not: this looks like a venous or mixed sample; check SpO₂ and repeat an arterial gas','The co-oximeter is broken'],a:1,w:'An sO₂ of 70% with pO₂ 50 is a venous pattern. Look at the patient and the pulse oximeter before acting on it.'},
+  {q:'Assume the pH of 7.62 and HCO₃ of about 50 are real. The most likely cause after liver transplant?',o:['Vomiting alone','Citrate from massive transfusion turned into bicarbonate by the graft, plus loop diuretics, NG losses and hypokalaemia','Hyperventilation'],a:1,w:'PaCO₂ is high (47.7), so this is metabolic. A graft that metabolises citrate is a graft that works, but this degree of alkalaemia lowers iCa, shifts K into cells and depresses breathing. Replace KCl and chloride, stop unnecessary diuretics, consider acetazolamide.'},
+  {q:'COHb 3.3% in a non-smoker on the transplant floor. Why?',o:['Carbon monoxide poisoning','Haemolysis: breaking down heme produces CO, and transfused or salvaged blood haemolyses','Analyser error'],a:1,w:'Irwin notes haemolysis of transfused and recycled blood after transplant. The same process raises bilirubin. A modest COHb rise is a clue to haemolysis.'},
+  {q:'22 hours later, intubated on FiO₂ 80% and PEEP 8. How far did the base excess move (from +24.9)?',g:{ph:7.27,pco2:36,pao2:60,fio2:0.8,hco3:16.5,be:-10.4,na:138,k:2.9,ica:1.42,lac:11.9,glu:85,hb:9.9},gl:'Day 2, 06:51 · GEM 3500 · VC-AC FiO₂ 0.8, PEEP 8, RR 24, TV 480',n:1,a:35,tol:2,u:'mEq/L',w:'From +24.9 to −10.4 is a 35 mEq/L swing toward acid in under a day. Lactate rose about 9 of it. Even if yesterday\'s gas was partly venous or wrong, today\'s gas on its own is grave.'},
+  {q:'What is the P/F ratio now?',n:1,a:75,tol:3,u:'',w:'60 / 0.8 = 75: severe hypoxaemia.'},
+  {q:'Post-transplant lactate 11.9, rising, with a new acidosis. What must you exclude first?',o:['A Ringer\'s lactate effect','Graft failure: hepatic artery thrombosis or primary non-function (urgent Doppler, transaminases, INR, glucose), and septic shock','Adrenaline alone'],a:1,w:'Irwin lists worsening acidosis, rising lactate, coagulopathy and hypoglycaemia as the signs of primary non-function; hepatic artery thrombosis needs an urgent Doppler. Septic shock is the other big cause. A lactate of 11.9 is not explained by Ringer\'s lactate.'},
+  {q:'K 2.9 and iCa 1.42 on the same slip. Your comment?',o:['Both fine','Replace potassium now; an iCa at the top of the range suggests a calcium infusion that can be turned down','Give bicarbonate'],a:1,w:'Hypokalaemia with an unstable heart is dangerous, and correcting the acidosis or giving insulin will drop K further. iCa of 1.42 on a calcium infusion means the infusion is now more than enough.'}],
+ d:'Two lessons sit in this pair of gases. First, the paper: an impossible anion gap and a venous-looking oxygen should stop you before you interpret. Second, the trend: alkalosis from citrate is a sign the graft is metabolising, but a swing to severe lactic acidosis the next day is a graft or sepsis emergency until proven otherwise.',src:'Real floor gases, LTxHB, 10–11 Dec 2026 (de-identified). Irwin ch. 58 (graft function, PNF, haemolysis); Marino ch. 32, 33.'},
+
+{id:17,t:'The hepatectomy with a lactate of 10',tag:'Post-hepatectomy lactate and glucose, lactate vs BE, the bicarbonate illusion',
+ story:'A patient on the GI surgery floor after a major liver resection. Night gas on the GEM 3500, arterial.',
+ g:{ph:7.21,pco2:47,pao2:170,hco3:18.8,be:-9.1,na:141,k:3.5,ica:0.78,lac:10.0,glu:59},gl:'02:13 · GEM 3500 · arterial',age:55,
+ s:[{q:'Winter\'s expected PaCO₂?',n:1,a:36.2,tol:1.5,u:'mmHg',w:'1.5 × 18.8 + 8 = 36.2. He is at 47: a respiratory acidosis too (pain, opioids, splinting, or ventilator settings if still ventilated).'},
+  {q:'Lactate 10 and glucose 59 after a hepatectomy. Together they suggest…',o:['Stress response only','A remnant that cannot clear lactate or make glucose: post-hepatectomy liver failure, bleeding or poor inflow/outflow until proven otherwise','Adrenaline effect'],a:1,w:'Both are liver jobs. Give glucose now, check Hb and drains, INR and bilirubin trend, and Doppler the hepatic artery, portal vein and hepatic veins.'},
+  {q:'How much of the base deficit of 9.1 does a lactate of 10 explain?',o:['None','About all of it: lactate is the acid','Twice the deficit'],a:1,w:'A rise of about 9 in lactate (from 1) uses about 9 of buffer base. Here lactate fully explains the base deficit.'},
+  {q:'Ten hours later: lactate 11.4, BE −1.8, HCO₃ 24.9, and Na up from 141 to 147. Explain.',g:{ph:7.28,pco2:53,pao2:137,hco3:24.9,be:-1.8,na:147,k:3.3,ica:0.90,lac:11.4,glu:160,hb:10.5},gl:'12:18 · GEM 3500 · arterial',o:['The lactic acidosis is resolving','Sodium bicarbonate (and dextrose) were given: the base deficit improved while the lactate kept rising','Laboratory drift'],a:1,w:'Bicarbonate raises Na and HCO₃ and hides the base deficit, but the lactate, the true marker of the problem, went up. Glucose 59 → 160 shows dextrose was given too.'},
+  {q:'Did the bicarbonate help the patient?',o:['Yes, the acidosis is gone','It improved the numbers, not the patient: Na +6, PaCO₂ 47 → 53 (CO₂ generated from bicarbonate), K and iCa still low, lactate still rising','It caused the lactate'],a:1,w:'Marino: bicarbonate is a CO₂ load, can raise lactate, and lowers iCa. The treatment is the cause: bleeding, perfusion, the remnant. Note also Hb about 12 → 10.5.'},
+  {q:'Which single trend would most reassure you over the next 6 hours?',o:['HCO₃ rising','Lactate falling by more than 10% with glucose holding without dextrose','PaO₂ rising'],a:1,w:'Lactate clearance plus the liver holding its own glucose is the remnant working. HCO₃ can be bought with bicarbonate; lactate clearance cannot.'}],
+ d:'After a liver resection, lactate and glucose are a window into the remnant. Compare the lactate with the base deficit every time: if the base excess improves while lactate rises, someone has given bicarbonate and the patient is no better.',src:'Real floor gases, GI surgery floor, 5 Dec 2026 (de-identified). Marino ch. 32 (alkali therapy), ch. 10 (lactate clearance).'},
+
+{id:18,t:'Post-op ICU: the lactate behind a positive BE',tag:'Respiratory acidosis + metabolic alkalosis, hidden lactate, ventilating an alkalosis, clearance',
+ story:'A patient in the post-operative ICU after major GI surgery, on CMV with FiO₂ 50% (the ABL835 printed 21%). The slip shows an anion gap of −7.2.',
+ g:{ph:7.343,pco2:56.4,pao2:213,fio2:0.5,hco3:29.8,be:4.5,na:134,k:3.6,cl:112,ica:1.07,lac:4.0,glu:130,hb:11.7},gl:'20:49 · ABL835 · CMV FiO₂ 0.5 (slip 0.21)',age:60,
+ s:[{q:'For an acute respiratory acidosis at PaCO₂ 56.4, expected HCO₃?',n:1,a:25.6,tol:0.6,u:'mEq/L',w:'24 + 0.1 × 16.4 = 25.6. He has 29.8 and SBE +4.5: a metabolic alkalosis is also present (or the CO₂ has been high for days).'},
+  {q:'Lactate 4.0 with BE +4.5. Contradiction?',o:['Yes, one of them is wrong','No: a metabolic alkalosis is hiding a lactic acidosis. Without the lactate the BE would be about +7.5','Lactate does not affect BE'],a:1,w:'Two metabolic processes are pulling opposite ways. NG losses, diuretics and citrate are the usual alkalinising sources after GI surgery.'},
+  {q:'Someone suggests increasing the rate to bring PaCO₂ to 40. What would the pH be, with HCO₃ 29.8?',n:1,a:7.5,tol:0.02,u:'',w:'6.1 + log(29.8 / (0.03 × 40)) = 7.50. You would turn a near-normal pH into an alkalaemia. Hypoventilation is partly compensation here. Treat the alkalosis (chloride, KCl), then let the CO₂ come down; alkalosis also delays weaning.'},
+  {q:'3.5 hours later on FiO₂ 40%, lactate 3.7. Lactate clearance?',g:{ph:7.384,pco2:44.6,pao2:165,fio2:0.4,hco3:26.0,be:1.5,na:134,k:3.3,cl:112,ica:1.02,lac:3.7,glu:135,hb:10.7},gl:'00:17 next day · ABL835 · CMV FiO₂ 0.4',n:1,a:7.5,tol:1,u:'%',w:'(4.0 − 3.7)/4.0 = 7.5%. Below the 10% mark: whatever drives it has not been fixed. Look at drains, the abdomen, adrenaline, and the liver.'},
+  {q:'K has fallen to 3.3. How do you replace it?',o:['As potassium chloride','As potassium bicarbonate or citrate','Wait for it to correct'],a:0,w:'Always KCl in a metabolic alkalosis: the chloride corrects the alkalosis as much as the potassium does (Marino ch. 33).'}],
+ d:'A positive base excess does not exclude a lactic acidosis. Read lactate and BE together, and before you ventilate a high PaCO₂ down to 40, ask whether it is compensating for a metabolic alkalosis.',src:'Real floor gases, SGLT II POICU, 3–4 Dec 2026 (de-identified). Marino ch. 33, ch. 10.'},
+
+{id:19,t:'The ventilator was the problem',tag:'Metabolic acidosis with inadequate ventilation, minute ventilation arithmetic, ketones',
+ story:'A ventilated patient on the GI surgery floor. Handwritten on the slip: FiO₂ 60%, TV 300, RR 14, PEEP 5. GEM 3500, arterial.',
+ g:{ph:7.13,pco2:52,pao2:206,fio2:0.6,hco3:17.3,be:-11.9,na:131,k:4.0,ica:1.19,lac:3.4,glu:252,hb:13},gl:'18:20 · GEM 3500 · VC FiO₂ 0.6',age:58,
+ s:[{q:'Winter\'s expected PaCO₂?',n:1,a:34,tol:1.5,u:'mmHg',w:'1.5 × 17.3 + 8 = 34. He is at 52: a severe respiratory acidosis on top of the metabolic acidosis, and it is iatrogenic.'},
+  {q:'What minute ventilation is set? (L/min)',n:1,a:4.2,tol:0.1,u:'L/min',w:'0.3 × 14 = 4.2 L/min. Far too low for an adult with a metabolic acidosis, who may need 10 or more.'},
+  {q:'Roughly what minute ventilation would bring PaCO₂ to 34, if CO₂ production and dead space stay the same?',n:1,a:6.4,tol:0.4,u:'L/min',w:'New MV ≈ 4.2 × 52/34 ≈ 6.4 L/min (more if dead space is high). Raise the rate first, keeping tidal volume lung-protective (6–8 mL/kg predicted body weight).'},
+  {q:'BE −11.9 but lactate only 3.4, and glucose 252. What else must you look for?',o:['Nothing','Ketones (diabetic or euglycaemic ketoacidosis), chloride, creatinine','D-lactate first'],a:1,w:'Lactate explains about 2.4 of the 11.9. Check blood ketones (especially if the patient takes an SGLT2 inhibitor), the laboratory chloride and renal function.'},
+  {q:'P/F ratio?',n:1,a:343,tol:5,u:'',w:'206 / 0.6 = 343. Oxygenation is fine: turn the FiO₂ down while you fix the ventilation.'}],
+ d:'On a ventilator the respiratory response to a metabolic acidosis is whatever you set. Calculate minute ventilation every time you see a high PaCO₂ with a low HCO₃.',src:'Real floor gas, Unit 1 floor, 27 Nov 2026 (de-identified). Marino ch. 31.'},
+
+{id:20,t:'Bicarbonate on the drug chart',tag:'Appropriate compensation, when not to give bicarbonate, K shift, unexplained base deficit',
+ story:'A ventilated patient on the GI surgery floor, VC-AC FiO₂ 50%. The drug chart beside the slip shows sodium bicarbonate prescribed.',
+ g:{ph:7.29,pco2:34,pao2:168,fio2:0.5,hco3:16.3,be:-10.3,na:133,k:3.1,ica:1.08,lac:2.4,glu:192,hb:11.2},gl:'21:00 · GEM 3500 · VC-AC FiO₂ 0.5',age:55,
+ s:[{q:'Winter\'s expected PaCO₂?',n:1,a:32.5,tol:1.5,u:'mmHg',w:'1.5 × 16.3 + 8 = 32.5 ± 2. He is at 34: appropriate.'},
+  {q:'pH 7.29 and bicarbonate on the chart. Your call?',o:['Continue until HCO₃ is 24','Stop it: pH 7.29 is no indication; find the acid','Double the dose'],a:1,w:'Marino reserves bicarbonate for pH below 7.0 and deteriorating; Irwin, below 7.15–7.20. Exceptions: bicarbonate loss from a fistula or stoma, hyperkalaemia.'},
+  {q:'How much of the base deficit is not explained by lactate (taking normal lactate as 1)?',n:1,a:8.9,tol:1,u:'mEq/L',w:'10.3 − (2.4 − 1) = 8.9. Most of this acidosis is not lactate: chloride, renal failure, ketones (glucose 192), or bicarbonate lost from a drain or stoma.'},
+  {q:'K is 3.1. What happens to it if the acidosis is corrected with bicarbonate?',o:['It rises','It falls further: replace potassium first','No change'],a:1,w:'Correcting acidosis moves potassium into cells. Starting from 3.1, that risks arrhythmia.'}],
+ d:'Bicarbonate treats a number. Before prescribing it, ask what the acid is, whether the patient is compensating, and what it will do to K, Na, iCa and CO₂.',src:'Real floor gas, Unit 1 floor, 27 Nov 2026 (de-identified). Marino ch. 32 (alkali therapy); Irwin ch. 198.'},
+
+{id:21,t:'Ventilated, pH normal, lactate 4.3',tag:'Metabolic alkalosis + respiratory acidosis, hidden lactate, P/F',
+ story:'A post-operative patient on the SGLT 1 floor, VC-AC FiO₂ 50%, TV 480. GEM 3500, arterial.',
+ g:{ph:7.41,pco2:51,pao2:114,fio2:0.5,hco3:32.3,be:7.7,na:141,k:3.6,ica:1.03,lac:4.3,glu:146,hb:11.2},gl:'21:57 · GEM 3500 · VC-AC FiO₂ 0.5',age:50,
+ s:[{q:'pH 7.41. What is going on?',o:['Normal','Metabolic alkalosis with a PaCO₂ a little higher than compensation needs, plus a hidden lactic acidosis','Compensated respiratory acidosis only'],a:1,w:'HCO₃ 32 and SBE +7.7 are a metabolic alkalosis. Lactate 4.3 is a lactic acidosis sitting underneath.'},
+  {q:'Expected PaCO₂ for a metabolic alkalosis with HCO₃ 32.3?',n:1,a:45.8,tol:1.5,u:'mmHg',w:'40 + 0.7 × (32.3 − 24) = 45.8. He is at 51: slightly more than compensation, so a small respiratory acidosis from the settings.'},
+  {q:'If the lactate fell from 4.3 to 1, roughly what would the BE become?',n:1,a:11,tol:1.5,u:'mEq/L',w:'7.7 + 3.3 ≈ 11. The alkalosis is bigger than it looks. Look for NG losses, diuretics, citrate from transfusion.'},
+  {q:'P/F ratio?',n:1,a:228,tol:5,u:'',w:'114 / 0.5 = 228: moderate impairment. Examine the chest.'},
+  {q:'Should the lactate be chased with fluid boluses?',o:['Yes, until it is normal','First ask why: signs of hypoperfusion? adrenaline? alkalosis-driven? liver clearance? Then trend it in 2–6 hours','Ignore it'],a:1,w:'Fluid treats hypovolaemia, not lactate. With a metabolic alkalosis and a modest lactate, adrenaline and alkalosis-driven glycolysis are on the list as well.'}],
+ d:'A normal pH on a ventilator often means two or three disorders. Write each one down: here a metabolic alkalosis, a lactic acidosis, and a ventilator-set respiratory acidosis.',src:'Real floor gas, SGLT 1 floor, Dec 2026 (de-identified). Marino ch. 32, 33.'},
+
+{id:22,t:'Acute-on-chronic liver failure and a chloride that cannot be right',tag:'Respiratory + metabolic acidosis in ACLF, impossible gap, A-a on air',
+ story:'A man on the liver unit with acute-on-chronic liver failure: INR 3.17, creatinine 3.63 mg/dL, urea nitrogen 54, platelets 49,000, WBC 16,000. On room air. ABL800 with a bilirubin warning.',
+ g:{ph:7.282,pco2:49.5,pao2:61.7,fio2:0.21,so2:91.9,hco3:22.6,be:-3.1,na:122,k:4.8,cl:101,ica:1.29,lac:0.8,glu:83,hb:8.0},gl:'19:48 · ABL800 · room air',extra:'Printed anion gap −1.9; lactate flagged unstable',age:45,
+ s:[{q:'Expected HCO₃ for an acute respiratory acidosis at PaCO₂ 49.5?',n:1,a:25,tol:0.6,u:'mEq/L',w:'24 + 0.1 × 9.5 ≈ 25. He has 22.6: a metabolic acidosis as well.'},
+  {q:'Creatinine 3.6 and urea nitrogen 54 should raise the anion gap. The slip says −1.9. What do you do?',o:['Accept it: hypoalbuminaemia','Do not use it: a negative gap is impossible; get a laboratory chloride and albumin','Diagnose a paraprotein'],a:1,w:'Uraemic acids raise the gap and low albumin lowers it, but not below zero. Repeat the electrolytes in the laboratory before you name the acidosis.'},
+  {q:'A cirrhotic is usually hypocapnic. Why might this one have a PaCO₂ of 49.5?',o:['Normal for ACLF','Fatigue, sepsis, encephalopathy, sedatives, or restriction from tense ascites or a hepatic hydrothorax','Compensation for alkalosis'],a:1,w:'Examine for ascites tension, effusion and conscious level. A rising PaCO₂ here is an early warning.'},
+  {q:'A-a gradient on room air?',n:1,a:26,tol:3,u:'mmHg',w:'150 − 49.5/0.8 − 61.7 = 150 − 61.9 − 61.7 = 26.4. Raised: effusion, atelectasis, pneumonia, hepatopulmonary syndrome.'}],
+ d:'In acute-on-chronic liver failure, expect a low PaCO₂; when it is normal or high, find out why. And when the slip prints an impossible number, the slip is the problem.',src:'Real floor gas and labs, LTxHB, 10 Dec 2026 (de-identified). Marino ch. 20, 31, 39.'},
+
+{id:23,t:'The perfectly normal gas',tag:'Stewart: hyperchloraemia hidden by low albumin, steroid hyperglycaemia',
+ story:'A man in his early forties after liver transplant, on the transplant floor, room air. ABL800.',
+ g:{ph:7.408,pco2:35.1,pao2:85.4,fio2:0.21,so2:96.7,hco3:21.7,be:-2.2,na:134,k:4.2,cl:111,ica:1.04,lac:0.7,glu:222,hb:8.6},gl:'19:58 · ABL800 · room air',extra:'Printed anion gap 1.9',age:43,
+ s:[{q:'Is this gas normal?',o:['Yes','Not quite: HCO₃ 21.7 and Na − Cl of 23 point to a hyperchloraemic acidosis, and low albumin is probably offsetting it','Respiratory alkalosis only'],a:1,w:'pH, PaCO₂ and BE are near normal, but the electrolytes are not.'},
+  {q:'Na − Cl?',n:1,a:23,tol:0.5,u:'mEq/L',w:'134 − 111 = 23, well below about 32: a strong-ion acidosis.'},
+  {q:'Story\'s Na−Cl effect on the BE (Na − Cl − 38)?',n:1,a:-15,tol:0.5,u:'mEq/L',w:'23 − 38 = −15. If this were true he would need about +13 of alkalinising effect to end up at −2.2. Low albumin can supply 4 or 5 at most. Devil\'s advocate: either there is another alkali (citrate, bicarbonate), or the chloride is overestimated. This analyser\'s gaps have been suspiciously low on jaundiced patients.'},
+  {q:'Glucose 222 soon after transplant. Most likely cause?',o:['Graft failure','Steroids and tacrolimus: treat with insulin','Laboratory error'],a:1,w:'Hyperglycaemia after transplant is usually steroids and calcineurin inhibitors. It is hypoglycaemia that suggests poor graft function (Irwin).'}],
+ d:'"Normal" is a verdict you earn by checking Na − Cl and albumin as well as pH and PaCO₂. When the arithmetic needs an alkali that is not there, suspect the measurement.',src:'Real floor gas, LTxHB, 30 Nov 2026 (de-identified). Marino ch. 12, 31; Story DA, Br J Anaesth 2004.'},
+
+{id:24,t:'Was that arterial?',tag:'Recognising venous gases, what a venous gas is good for, severe low iCa',
+ story:'A new patient in casualty, referred to the liver team. The slip from the ABL90 says sample type "not specified".',
+ g:{ph:7.398,pco2:35.8,pao2:30.6,fio2:0.21,so2:55.1,hco3:21.8,be:-2.8,na:132,k:3.6,cl:97,ica:0.64,lac:1.2,glu:95,hb:8.4},gl:'00:17 · ABL90 · type not specified',extra:'COHb 1.1%, MetHb 0%',age:40,
+ s:[{q:'pO₂ 30.6 and sO₂ 55%. Intubate?',o:['Yes','Almost certainly a venous sample: look at the patient and the SpO₂ before anything','CO poisoning'],a:1,w:'An sO₂ of 55% with pO₂ 31 is classic venous blood. COHb is 1.1%, so it is not carbon monoxide.'},
+  {q:'What can you still use from a venous gas?',o:['Nothing','pH (about 0.03–0.04 lower than arterial), HCO₃, lactate, Na, K, glucose; PCO₂ runs about 4–6 higher; nothing about oxygenation','Only the oxygen values'],a:1,w:'For a quick acid-base and electrolyte screen a venous gas is fine. For oxygenation and precise CO₂, get an arterial sample.'},
+  {q:'iCa 0.64 mmol/L. What next?',o:['Nothing until total calcium returns','Treat as severe hypocalcaemia: ECG, IV calcium gluconate, check Mg, albumin, lipase and transfusion history','Give bicarbonate'],a:1,w:'0.64 is dangerously low. In a liver patient think pancreatitis, citrate from products, hypomagnesaemia. Heparin in the syringe can lower iCa a little, but not this much.'},
+  {q:'A different patient\'s venous gas shows pH 7.477, HCO₃ 29.2. Estimate the arterial pH.',g:{ph:7.477,pco2:40,pao2:39,so2:69,hco3:29.2,be:5.6,na:125,k:3.9,cl:103,ica:1.07,lac:2.4,glu:174,hb:7.6},gl:'Another patient · ABL800 · labelled Venous',n:1,a:7.51,tol:0.02,u:'',w:'About 7.51. A metabolic alkalosis, which in a cirrhotic with Na 125 and K 3.9 can tip them into encephalopathy. Also, lactate 2.4 in alkalaemia: think alkalosis-driven glycolysis or poor clearance.'}],
+ d:'The first question of every gas is "what is this sample?". Venous gases are useful, but only for what they can tell you.',src:'Real floor gases, LTxHB, Nov–Dec 2026 (de-identified). Marino ch. 31.'}
+].map(c=>Object.assign(c,{lvl:'From your floors',ward:true}));
+C.push(...WARD);
+
 /* ---------- analyser ---------- */
-const ids=['ph','pco2','hco3','na','cl','alb','pao2','fio2','age'];
+const ids=['ph','pco2','hco3','na','cl','alb','pao2','fio2','age','k','lac','be'];
 let anPt={ph:7.5,pco2:50,hco3:38};
 function runAnalyser(){const v={};ids.forEach(k=>{const x=parseFloat($('#a-'+k).value);v[k]=isNaN(x)?null:x});
   const R=interp(v);anPt={ph:v.ph,pco2:v.pco2,hco3:v.hco3};
-  $('#anOut').innerHTML=`<div class="bigph"><strong>${v.ph!=null?v.ph.toFixed(2):'–'}</strong><span>${R.verdict?'':''}</span></div><ol>${R.S.map(s=>`<li class="${s.c}"><b>${s.k}</b>${s.t}</li>`).join('')}</ol>${R.verdict?`<p class="verdict">${R.verdict.charAt(0).toUpperCase()+R.verdict.slice(1)}</p>`:''}`;
+  $('#anOut').innerHTML=`<div class="bigph"><strong>${v.ph!=null?v.ph.toFixed(2):'–'}</strong><span>${R.verdict?'':''}</span></div><ol>${R.S.map(s=>`<li class="${s.c}"><b>${s.k}</b>${s.t}</li>`).join('')}</ol>${R.verdict?`<p class="verdict">${R.verdict.charAt(0).toUpperCase()+R.verdict.slice(1)}</p>`:''}`+devilHTML(devil(v));
   redraw('mapHome');}
-$('#preset').innerHTML='<option value="">Choose a case gas…</option>'+C.map(c=>`<option value="${c.id}">Case ${c.id}: ${c.t}</option>`).join('');
+$('#preset').innerHTML='<option value="">Choose a case gas…</option>'+C.map(c=>`<option value="${c.id}">${c.ward?'Floor':'Case '+c.id}: ${c.t}</option>`).join('');
 $('#preset').addEventListener('change',e=>{const c=C.find(x=>x.id==e.target.value);if(!c)return;ids.forEach(k=>{$('#a-'+k).value=k==='age'?c.age:(c.g[k]!=null?c.g[k]:(k==='fio2'?'':''))});runAnalyser();});
 $('#anIn').addEventListener('input',runAnalyser);
 mountMap('mapHome',()=>anPt);
 
 /* ---------- module quizzes ---------- */
 const modules=[['language','Module 1. The language of pH','pH as hydrogen ion, the Henderson equation, validity checks, sampling errors.','15 min'],['primary','Module 2. The primary disorder','Marino\'s direction rules: same way metabolic, opposite way respiratory.','10 min'],['compensation','Module 3. Compensation','Winter\'s formula, the 0.7 rule, acute vs chronic respiratory disorders.','20 min'],['gaps','Module 4. The gaps','Anion gap with albumin, MUDPILERS and HARDUP, delta ratio, urine and osmolar gaps.','25 min'],['oxygen','Module 5. Oxygenation','Alveolar gas equation, A-a gradient by age, P/F, three causes of hypoxaemia.','15 min'],['alkalosis','Module 6. Metabolic alkalosis','Chloride, potassium and aldosterone; urine Cl; saline, KCl, acetazolamide, HCl.','15 min'],['acids','Module 7. Lactate, ketones, Stewart','Causes of hyperlactataemia, ketone testing traps, when bicarbonate helps, SID.','20 min']];
+modules.push(['lactate','Module 8. Lactate, properly','Production and clearance, type A and B, D-lactate, lactate against base excess, clearance, graft function.','25 min'],['base','Module 9. Base excess and base deficit','Which BE is on the slip, Copenhagen rules, partitioning BE into chloride, albumin and unmeasured anions.','20 min'],['stewart','Module 10. Stewart at the bedside','SID, weak acids, the SID of every fluid you hang, and why cirrhotics can have five disorders at pH 7.40.','20 min'],['liver','Module 11. The liver and the transplant','Cirrhosis, HE and CO₂, ALF lactate criteria, the transplant phase by phase, red flags after transplant.','25 min'],['gut','Module 12. The gut as an acid-base organ','What NG, fistula, bile, stoma and diarrhoea fluids do; mesenteric ischaemia, pancreatitis, short bowel.','15 min'],['slip','Module 13. Reading the slip','GEM vs ABL, measured vs calculated, FiO₂ and sample-type errors, negative anion gaps, pre-analytical traps.','15 min']);
 $$('.view .q').forEach(q=>{const btns=[...q.querySelectorAll('.opts button')];btns.forEach((b,i)=>b.addEventListener('click',()=>{if(q.classList.contains('done'))return;const a=+q.dataset.a;b.classList.add(i===a?'right':'wrong');btns[a].classList.add('right');btns.forEach(x=>x.disabled=true);q.classList.add('done');
   const v=q.closest('.view').id.slice(2),all=$$('#v-'+v+' .q'),fin=all.every(x=>x.classList.contains('done'));if(fin){P.done[v]=1;save();renderNav();renderPath();}}))});
-function renderPath(){const caseDone=Object.keys(P.cases).length;
+function renderPath(){const caseDone=Object.keys(P.cases).filter(id=>!C.find(c=>c.id==id&&c.ward)).length;
   $('#pathCards').innerHTML=modules.map(m=>`<a class="card" href="#${m[0]}"><h3>${m[1]}</h3><p>${m[2]}</p><div class="meta"><span>${m[3]}</span>${P.done[m[0]]?'<span class="done">Done</span>':''}</div></a>`).join('')+
-  `<a class="card" href="#cases" style="border-color:var(--red)"><h3>Case rounds</h3><p>Twelve bedside cases, from pyloric obstruction to methanol, each with a debrief.</p><div class="meta"><span>12 cases</span><span class="${caseDone?'done':''}">${caseDone} completed</span></div></a>`+
+  `<a class="card" href="#cases" style="border-color:var(--red)"><h3>Classic cases</h3><p>Twelve textbook cases, from pyloric obstruction to methanol, each with a debrief.</p><div class="meta"><span>12 cases</span><span class="${caseDone?'done':''}">${caseDone} completed</span></div></a>`+
+  `<a class="card" href="#ward" style="border-color:var(--red)"><h3>From your floors</h3><p>Twelve cases built from real gases on the LTxHB, Unit 1, SGLT 1 and SGLT II floors, with a devil's advocate in every one.</p><div class="meta"><span>12 cases</span><span class="${C.filter(c=>c.ward&&P.cases[c.id]).length?'done':''}">${C.filter(c=>c.ward&&P.cases[c.id]).length} completed</span></div></a>`+`<a class="card" href="#snap"><h3>Snap a gas</h3><p>Photograph any slip: Claude reads it, teaches it and argues with the obvious answer.</p><div class="meta"><span>Camera</span></div></a>`+
   `<a class="card" href="#drill"><h3>Drill</h3><p>Unlimited generated gases. Classify, check the response, get the working.</p><div class="meta"><span>5 min a day</span><span>Best streak ${P.drill.best||0}</span></div></a>`;}
 function renderNav(){$$('#nav a').forEach(a=>{const v=a.dataset.v;a.querySelector('.tick')?.remove();if(P.done[v])a.insertAdjacentHTML('beforeend','<span class="tick">✓</span>')})}
 
 /* ---------- cases ---------- */
-function renderCaseList(){$('#caseCards').innerHTML=C.map(c=>{const s=P.cases[c.id];return`<a class="card" href="#case-${c.id}"><h3>${c.id}. ${c.t}</h3><p>${c.tag}</p><div class="meta"><span class="lvl">${c.lvl}</span>${s?`<span class="done">${s.ok}/${s.of} first try</span>`:''}</div></a>`}).join('')}
+function renderCaseList(){$('#caseCards').innerHTML=C.filter(c=>!c.ward).map(c=>{const s=P.cases[c.id];return`<a class="card" href="#case-${c.id}"><h3>${c.id}. ${c.t}</h3><p>${c.tag}</p><div class="meta"><span class="lvl">${c.lvl}</span>${s?`<span class="done">${s.ok}/${s.of} first try</span>`:''}</div></a>`}).join('')}
 let cs=null;
-function openCase(id){const c=C.find(x=>x.id==id);if(!c)return;cs={c,i:0,ok:0};
-  $('#caseView').innerHTML=`<p><a href="#cases">← All cases</a></p><h2>Case ${c.id}. ${c.t}</h2><div class="case-top"><div><p>${c.story}</p><div class="printout">${printout(c.g,'Arterial sample',c.extra)}</div></div><div><div class="fig small" id="mapCase"><svg role="img" aria-label="This case plotted on the acid-base map"></svg></div><div class="legend">${legendHTML}</div></div></div>
-  <div class="steps">${c.s.map((s,i)=>`<div class="q step" data-i="${i}"><p class="qq">${i+1}. ${s.q}</p>${s.n?`<div class="numrow"><input type="text" inputmode="decimal" id="cs-${c.id}-${i}" aria-label="Your answer"> <span>${s.u||''}</span><button class="btn pri" data-k="chk">Check</button><button class="btn ghost" data-k="show">Show answer</button></div><p class="fb"></p>`:`<div class="opts">${s.o.map(o=>`<button>${o}</button>`).join('')}</div>`}<p class="why">${s.w}</p></div>`).join('')}</div>
-  <div class="debrief" id="deb"><h3 style="margin-top:0">Professor's debrief</h3><p>${c.d}</p><p class="src">${c.src}</p><p><button class="btn pri" id="nextCase">${c.id<C.length?'Next case →':'Back to all cases'}</button></p></div>`;
-  mountMap('mapCase',()=>c.g);
-  const steps=$$('#caseView .step');steps[0].classList.add('show');
+function openCase(id){const c=C.find(x=>x.id==id);if(!c)return;cs={c,i:0,ok:0};let cur=c.g;
+  const grp=C.filter(x=>!!x.ward===!!c.ward),k=grp.indexOf(c),nxt=grp[k+1],back=c.ward?'#ward':'#cases';
+  $('#caseView').innerHTML=`<p><a href="${back}">← All ${c.ward?'floor':'classic'} cases</a></p><h2>${c.ward?'':'Case '+c.id+'. '}${c.t}</h2><div class="case-top"><div><p>${c.story}</p><div class="printout">${printout(c.g,c.gl||'Arterial sample',c.extra)}</div></div><div><div class="fig small" id="mapCase"><svg role="img" aria-label="This case plotted on the acid-base map"></svg></div><div class="legend">${legendHTML}</div></div></div>
+  <div class="steps">${c.s.map((s,i)=>`<div class="q step" data-i="${i}">${s.g?`<p class="gl">New gas</p><div class="printout inline">${printout(s.g,s.gl||'Next sample')}</div>`:''}<p class="qq">${i+1}. ${s.q}</p>${s.n?`<div class="numrow"><input type="text" inputmode="decimal" id="cs-${c.id}-${i}" aria-label="Your answer"> <span>${s.u||''}</span><button class="btn pri" data-k="chk">Check</button><button class="btn ghost" data-k="show">Show answer</button></div><p class="fb"></p>`:`<div class="opts">${s.o.map(o=>`<button>${o}</button>`).join('')}</div>`}<p class="why">${s.w}</p></div>`).join('')}</div>
+  <div class="debrief" id="deb"><h3 style="margin-top:0">Professor's debrief</h3><p>${c.d}</p><div id="debDevil"></div><p class="src">${c.src}</p><p><button class="btn pri" id="nextCase">${nxt?'Next case →':'Back to all cases'}</button></p></div>`;
+  mountMap('mapCase',()=>cur);
+  const steps=$$('#caseView .step');
+  const showStep=n=>{steps[n].classList.add('show');const sg=c.s[n].g;if(sg){cur=sg;redraw('mapCase')}};
+  showStep(0);
   const adv=(el,first)=>{if(el.classList.contains('done'))return;el.classList.add('done');if(first)cs.ok++;cs.i++;
-    if(cs.i<steps.length){steps[cs.i].classList.add('show');}else{$('#deb').classList.add('show');const prev=P.cases[c.id];if(!prev||cs.ok>prev.ok){P.cases[c.id]={ok:cs.ok,of:steps.length};save();}renderPath();}};
+    if(cs.i<steps.length){showStep(cs.i);}else{const dv=Object.assign({},cur,{type:'arterial'});$('#debDevil').innerHTML=c.ward?devilHTML(devil(dv)):'';$('#deb').classList.add('show');const prev=P.cases[c.id];if(!prev||cs.ok>prev.ok){P.cases[c.id]={ok:cs.ok,of:steps.length};save();}renderPath();}};
   steps.forEach((el,i)=>{const s=c.s[i];let tries=0;
     if(s.n){const inp=el.querySelector('input'),fb=el.querySelector('.fb');
-      const chk=()=>{if(el.classList.contains('done'))return;const x=parseFloat(inp.value.replace(',','.'));if(isNaN(x)){fb.textContent='Enter a number.';fb.className='fb no';return}tries++;
+      const chk=()=>{if(el.classList.contains('done'))return;const x=parseFloat(inp.value.replace(',','.').replace('−','-'));if(isNaN(x)){fb.textContent='Enter a number.';fb.className='fb no';return}tries++;
         if(Math.abs(x-s.a)<=s.tol){fb.textContent='Correct.';fb.className='fb ok';adv(el,tries===1)}else{fb.textContent=tries<2?'Not quite. Try again, or show the answer.':'Not quite.';fb.className='fb no'}};
       el.querySelector('[data-k=chk]').addEventListener('click',chk);inp.addEventListener('keydown',e=>{if(e.key==='Enter')chk()});
       el.querySelector('[data-k=show]').addEventListener('click',()=>{if(el.classList.contains('done'))return;fb.textContent='Answer: '+s.a+(s.u?' '+s.u:'');fb.className='fb no';adv(el,false)});}
     else{const b=[...el.querySelectorAll('.opts button')];b.forEach((bt,j)=>bt.addEventListener('click',()=>{if(el.classList.contains('done'))return;bt.classList.add(j===s.a?'right':'wrong');b[s.a].classList.add('right');b.forEach(x=>x.disabled=true);adv(el,j===s.a)}));}});
-  $('#nextCase').addEventListener('click',()=>{location.hash=c.id<C.length?'case-'+(c.id+1):'cases'});}
+  $('#nextCase').addEventListener('click',()=>{location.hash=nxt?'case-'+nxt.id:back.slice(1)});}
 
 /* ---------- drill ---------- */
 const rnd=(a,b)=>a+Math.random()*(b-a),ri=(a,b)=>Math.round(rnd(a,b));
@@ -816,14 +1304,132 @@ function newDrill(){dg=genGas();if(!dg)return;drillScore();
   redraw('mapDrill');}
 mountMap('mapDrill',()=>dg);
 
+/* ---------- devil's advocate engine ---------- */
+function devil(v){
+  const D=[],add=(c,h,t)=>D.push({c,h,t});
+  const has=k=>v[k]!=null&&!isNaN(v[k]);
+  const f=has('fio2')?(v.fio2>1?v.fio2/100:v.fio2):null;
+  if(has('ph')&&has('pco2')&&has('hco3')){
+    const Hm=24*v.pco2/v.hco3,Hp=Math.pow(10,9-v.ph),dev=Math.abs(Hm-Hp)/Hp;
+    if(dev>0.1)add('bad','The three numbers disagree',`24 × ${v.pco2}/${v.hco3} gives [H⁺] ${r1(Hm)}, but pH ${v.ph} means ${r1(Hp)}. A typo, a misread digit or a bad sample. Fix this before interpreting anything.`);
+    if(v.ph>=7.35&&v.ph<=7.45&&(v.pco2<35||v.pco2>45||v.hco3<22||v.hco3>26))add('warn','A normal pH is hiding something',`PaCO₂ ${v.pco2} and HCO₃ ${v.hco3} are abnormal while the pH is normal. Two disorders are cancelling, or a long-standing respiratory alkalosis has fully compensated. Do not stop at the pH.`);}
+  // sample type
+  const venLook=(has('so2')&&v.so2<80)||(has('pao2')&&v.pao2<45&&(!has('so2')||v.so2<85));
+  if(v.type==='venous'&&has('so2')&&v.so2>=94&&has('pao2')&&v.pao2>=75)add('warn','Labelled venous, behaves arterial',`sO₂ ${v.so2}% with pO₂ ${v.pao2} is not venous blood. Probably an arterial sample with the wrong label: read it as arterial and correct the label.`);
+  else if(v.type!=='venous'&&venLook)add('bad','Is this really arterial?',`pO₂ ${has('pao2')?v.pao2:'–'} with sO₂ ${has('so2')?v.so2+'%':'–'} looks venous. Look at the patient and the SpO₂ before calling severe hypoxaemia. A venous gas is fine for pH (about 0.03 lower), HCO₃, lactate and electrolytes, not for oxygenation.`);
+  // FiO2 plausibility
+  if(has('pao2')&&has('pco2')){
+    const fi=f||0.21,PA=fi*713-v.pco2/0.8;
+    if(v.pao2>PA+5)add('bad','This PaO₂ is impossible at that FiO₂',`At FiO₂ ${fi.toFixed(2)} and PaCO₂ ${v.pco2} the alveolar PO₂ is at most ${Math.round(PA)}, and PaO₂ cannot exceed it. The FiO₂ typed into the analyser is wrong (the slip defaults to 21%), or there is an air bubble. Every printed P/F and A-a on that slip is invalid.`);
+    else if(!f&&v.pao2>110)add('warn','What was the FiO₂?','A PaO₂ above about 110 needs supplemental oxygen. Find the real FiO₂ before you calculate P/F.');}
+  // anion gap
+  if(has('na')&&has('cl')&&has('hco3')){
+    const ag=v.na-v.cl-v.hco3;
+    if(ag<3)add('bad','An anion gap that cannot exist',`${v.na} − (${v.cl} + ${v.hco3}) = ${r1(ag)}. Real plasma cannot go below about 3, even with very low albumin. Suspect the chloride (bilirubin or lipid interference, bromide) or sodium; compare with laboratory electrolytes before naming any acidosis. Rarely: lithium, IgG paraprotein, severe hypercalcaemia.`);
+    else if(!has('alb'))add('warn','The gap needs an albumin',`AG ${r1(ag)} uncorrected. In a liver or post-operative patient each 1 g/dL drop in albumin hides 2.5 of anion gap; a "normal" 12 can be 17.`);
+    const sid=v.na-v.cl;
+    if(sid<32)add('warn','Strong-ion acidosis',`Na − Cl = ${sid}. Below about 32 means a hyperchloraemic or dilutional component: saline, fistula, stoma or biliary losses, RTA (tacrolimus). Confirm the chloride if the gap looks odd.`);
+    if(sid>42)add('warn','Chloride depletion',`Na − Cl = ${sid}. High: vomiting, NG suction, diuretics. Check urine chloride; replace with saline and KCl.`);}
+  else if(has('na')&&!has('cl')&&has('hco3')&&v.hco3<22)add('warn','No chloride on this slip','You cannot type this metabolic acidosis (high or normal gap) without a chloride. The GEM 3500 does not measure it: send laboratory electrolytes.');
+  // lactate vs buffer
+  if(has('lac')){
+    const dB=has('be')?-v.be:(has('hco3')?24-v.hco3:null),dL=v.lac-1;
+    if(v.lac>=2&&dB!=null){
+      if(dL>3&&dB<dL-4)add('bad','Lactate is higher than the base deficit allows',`Lactate ${v.lac} should have used about ${r1(dL)} of base, but the ${has('be')?'base deficit is only '+r1(dB):'HCO₃ fell only '+r1(dB)}. Something alkaline is hiding it: NG losses, diuretics, citrate from transfusion, or bicarbonate given. The lactic acidosis is real.`);
+      else if(dB>dL+5)add('warn','More acid than lactate explains',`${has('be')?'Base deficit':'HCO₃ fall'} ${r1(dB)} against an excess lactate of ${r1(dL)}. The rest is chloride, ketones, renal acids, bicarbonate loss or D-lactate.`);}
+    if(v.lac>=4)add('bad','Lactate of 4 or more','Associated with high early mortality in shock; clearance matters more than the first value. Repeat in 2 to 6 hours and aim for more than 10% fall. After hepatectomy or transplant, think of the liver: bleeding, inflow or outflow, graft function.');
+    if(v.lac>=2&&has('ph')&&v.ph>7.45)add('warn','Lactate in alkalaemia','Adrenaline, alkalosis-driven glycolysis (earlier with a poor liver) or reduced clearance. Not automatically hypoperfusion.');}
+  // respiratory response
+  if(has('ph')&&has('pco2')&&has('hco3')&&v.ph<7.4&&v.hco3<22){
+    const e=1.5*v.hco3+8;
+    if(v.pco2>e+2)add('bad','The lungs are not keeping up',`Winter expects PaCO₂ ${r1(e)}; it is ${v.pco2}. Ventilated: minute ventilation too low or dead space high. Breathing spontaneously: tiring, sedated, worsening encephalopathy, tense abdomen. Consider the airway.`);}
+  if(has('ph')&&has('pco2')&&has('hco3')&&v.hco3>28&&v.pco2>45)add('warn','Before you ventilate the CO₂ down','A high PaCO₂ with a high HCO₃ may be compensation for a metabolic alkalosis. Lowering the CO₂ to 40 would give pH '+r2(phOf(v.hco3,40))+'. Treat the alkalosis (chloride, KCl) first.');
+  // electrolytes
+  if(has('ica')&&v.ica<0.9)add('bad','Low ionised calcium',`iCa ${v.ica}. Citrate (transfusion, CRRT), pancreatitis, low Mg, alkalosis. After transplant a persistently low iCa suggests citrate is not being cleared. Replace, and check Mg.`);
+  if(has('k')&&v.k<3.5)add('warn','Hypokalaemia',`K ${v.k}. It maintains metabolic alkalosis and in cirrhosis increases renal ammonia, worsening encephalopathy. Correcting acidosis or giving insulin will lower it further. Replace as KCl.`);
+  if(has('k')&&v.k>5.5)add('bad','Hyperkalaemia',`K ${v.k}. Haemolysed sample? Acidosis, renal failure, reperfusion, tacrolimus. ECG.`);
+  if(has('na')&&v.na<125)add('warn','Severe hyponatraemia',`Na ${v.na}. If chronic (cirrhosis, malnutrition, low K), correct no faster than 8 mmol/L in 24 h.`);
+  if(has('glu')&&v.glu<70)add('bad','Hypoglycaemia','In a liver patient, failing gluconeogenesis: remnant or graft function, ALF. Give dextrose and look at lactate and INR.');
+  if(has('hb')&&v.analyser==='GEM')add('warn','Haemoglobin is calculated','The GEM tHb is Hct ÷ about 3. Confirm with a laboratory Hb before transfusing.');
+  if(has('cohb')&&v.cohb>=2.5)add('warn','Raised carboxyhaemoglobin',`COHb ${v.cohb}% in a non-smoker on the ward suggests haemolysis (heme breakdown makes CO), common after massive transfusion.`);
+  if(has('pao2')&&f&&f>0.21){const pf=v.pao2/f;if(pf<300)add(pf<200?'bad':'warn','P/F '+Math.round(pf),pf<100?'Severe hypoxaemia.':pf<200?'Moderate hypoxaemia.':'Mild impairment.')}
+  return D;}
+const devilHTML=D=>D.length?`<div class="devil"><h3>Devil's advocate</h3><ol>${D.map(d=>`<li class="${d.c}"><b>${esc(d.h)}</b>${esc(d.t)}</li>`).join('')}</ol></div>`:'<div class="devil"><h3>Devil\'s advocate</h3><p>Nothing on these numbers contradicts itself. Now ask whether the story fits.</p></div>';
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c])}
+
+/* ---------- ward list ---------- */
+function renderWardList(){$('#wardCards').innerHTML=C.filter(c=>c.ward).map(c=>{const s=P.cases[c.id];return`<a class="card" href="#case-${c.id}"><h3>${c.t}</h3><p>${c.tag}</p><div class="meta"><span class="lvl">${c.s.filter(x=>x.g).length+1} gas${c.s.some(x=>x.g)?'es':''}</span>${s?`<span class="done">${s.ok}/${s.of} first try</span>`:''}</div></a>`}).join('')}
+
+/* ---------- snap a gas ---------- */
+const SF=['ph','pco2','pao2','fio2','hco3','be','na','k','cl','ica','lac','glu','hb','so2','alb','cohb','age'];
+let snapPt=null,snapImg=null,sampleFn=null;
+function snapRead(){const v={};SF.forEach(k=>{const x=parseFloat(($('#s-'+k).value||'').replace(',','.'));v[k]=isNaN(x)?null:x});v.type=$('#s-type').value;v.analyser=$('#s-an').value;return v}
+function runSnap(){const v=snapRead();
+  if(v.ph==null||v.pco2==null){$('#snapOut').innerHTML='<p class="mut">Enter at least pH and PaCO₂, or read a photo.</p>';snapPt=null;redraw('mapSnap');return}
+  if(v.hco3==null)v.hco3=r1(0.03*v.pco2*Math.pow(10,v.ph-6.1));
+  const R=interp(v);snapPt={ph:v.ph,pco2:v.pco2,hco3:v.hco3};
+  $('#snapOut').innerHTML=`<div class="read"><ol>${R.S.map(s=>`<li class="${s.c}"><b>${s.k}</b>${s.t}</li>`).join('')}</ol>${R.verdict?`<p class="verdict">${R.verdict.charAt(0).toUpperCase()+R.verdict.slice(1)}</p>`:''}</div>${devilHTML(devil(v))}`;
+  redraw('mapSnap');}
+const PROMPT=`You are a senior ICU and hepatobiliary-surgery teacher. The image is a photo of a blood gas analyser printout from a surgical gastroenterology and liver transplant unit (often a GEM 3500 or Radiometer ABL800/835/90), sometimes with handwritten ventilator settings or FiO2 beside it.
+Context from the doctor (may be empty): "<<CTX>>"
+Do this:
+1. Read every value you can. Do not guess unreadable digits: list them in "unreadable". Keep units as printed; glucose in mg/dL.
+2. Note the analyser, the printed FiO2, any handwritten FiO2 or settings, the sample type, and any warnings (e.g. bilirubin detected, measurement unstable, derived parameters not calculated).
+3. Teach: interpret step by step (validity, pH, primary disorder, compensation, anion gap with albumin caveat, delta, lactate versus base excess, oxygenation with the REAL FiO2). Name the most likely clinical causes in a GI-surgery or liver-transplant patient.
+4. Be a devil's advocate: give 3 to 5 items where a busy resident would reach a conclusion and you challenge it (sample type, wrong FiO2, impossible anion gap, lactate hidden by alkalosis, bicarbonate given, calculated Hb, normal pH hiding two disorders, etc.). Only challenges this slip supports.
+5. Ask 3 Socratic questions with short answers.
+Never write patient names, ID numbers or dates of birth in your answer, even if visible.
+Reply with JSON only, no prose outside it:
+{"values":{"ph":null,"pco2":null,"pao2":null,"fio2_printed":null,"fio2_handwritten":null,"hco3":null,"be_ecf":null,"na":null,"k":null,"cl":null,"ica":null,"lac":null,"glu_mgdl":null,"hb":null,"so2":null,"cohb":null,"methb":null,"albumin":null,"sample_type":"arterial|venous|not specified","analyser":"GEM|ABL|other","flags":[]},
+"unreadable":[],
+"reading":"stepwise interpretation, 120 to 220 words",
+"devil":[{"claim":"","challenge":""}],
+"questions":[{"q":"","a":""}],
+"teach":"one key concept in 60 to 100 words"}
+If the image is not a blood gas printout, set every value to null and say so in "reading".`;
+async function shrink(file){const bmp=await createImageBitmap(file);const m=1600,s=Math.min(1,m/Math.max(bmp.width,bmp.height));const c=document.createElement('canvas');c.width=Math.round(bmp.width*s);c.height=Math.round(bmp.height*s);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(r,'image/jpeg',0.85))}
+function fillFromClaude(j){const V=j.values||{},set=(k,x)=>{if(x!=null&&x!==''&&!isNaN(+x))$('#s-'+k).value=+x};
+  set('ph',V.ph);set('pco2',V.pco2);set('pao2',V.pao2);set('hco3',V.hco3);set('be',V.be_ecf);set('na',V.na);set('k',V.k);set('cl',V.cl);set('ica',V.ica);set('lac',V.lac);set('glu',V.glu_mgdl);set('hb',V.hb);set('so2',V.so2);set('alb',V.albumin);set('cohb',V.cohb);
+  const fi=V.fio2_handwritten!=null?V.fio2_handwritten:V.fio2_printed;if(fi!=null&&!isNaN(+fi))$('#s-fio2').value=+fi>1?(+fi/100).toFixed(2):(+fi).toFixed(2);
+  const st=String(V.sample_type||'').toLowerCase();$('#s-type').value=st.startsWith('art')?'arterial':st.startsWith('ven')?'venous':'';
+  const an=String(V.analyser||'').toUpperCase();$('#s-an').value=an.includes('GEM')?'GEM':an.includes('ABL')?'ABL':'';}
+function showClaude(j){const box=$('#snapClaude');box.innerHTML='';const h=(tag,txt,cls)=>{const e=document.createElement(tag);e.textContent=txt;if(cls)e.className=cls;box.appendChild(e);return e};
+  h('h3','Claude reads the slip');
+  const V=j.values||{};const notes=[];if(V.fio2_printed!=null&&V.fio2_handwritten!=null&&+V.fio2_printed!==+V.fio2_handwritten)notes.push(`FiO₂ printed ${V.fio2_printed}, handwritten ${V.fio2_handwritten}: the handwritten one is used below.`);
+  if(Array.isArray(V.flags)&&V.flags.length)notes.push('Flags on the slip: '+V.flags.join('; '));
+  if(Array.isArray(j.unreadable)&&j.unreadable.length)notes.push('Could not read: '+j.unreadable.join(', ')+'. Check these fields.');
+  notes.forEach(n=>h('p',n,'tagline'));
+  if(j.reading)h('p',j.reading);
+  if(Array.isArray(j.devil)&&j.devil.length){h('h3',"Devil's advocate");const ol=document.createElement('ol');ol.className='dlist';j.devil.forEach(d=>{const li=document.createElement('li');const b=document.createElement('b');b.textContent=d.claim||'';li.appendChild(b);li.appendChild(document.createTextNode(d.challenge||''));ol.appendChild(li)});box.appendChild(ol)}
+  if(Array.isArray(j.questions)&&j.questions.length){h('h3','Questions for you');j.questions.forEach(q=>{const d=document.createElement('details');const s=document.createElement('summary');s.textContent=q.q||'';d.appendChild(s);const p=document.createElement('p');p.textContent=q.a||'';d.appendChild(p);box.appendChild(d)})}
+  if(j.teach){h('h3','The concept underneath');h('p',j.teach)}}
+async function snapGo(){const st=$('#snapStatus');if(!snapImg){st.textContent='Take or choose a photo first.';return}
+  if(!sampleFn){st.textContent='Photo reading works only in the Claude version of this app. Enter the values on the right instead.';return}
+  const btn=$('#snapBtn');btn.disabled=true;st.textContent='Reading the slip…';$('#snapClaude').innerHTML='';
+  try{const prompt=PROMPT.replace('<<CTX>>',($('#snapCtx').value||'').replace(/"/g,"'").slice(0,400));
+    let j=null;
+    try{j=await sampleFn.json(prompt,{images:[snapImg],modelTier:'complex'})}catch(e){if(e&&e.code==='not_granted')throw e;const r=await sampleFn(prompt,{images:[snapImg],modelTier:'complex'});const m=(r.text||'').match(/\{[\s\S]*\}/);j=m?JSON.parse(m[0]):null}
+    if(!j||typeof j!=='object')throw{message:'No readable answer came back.'};
+    fillFromClaude(j);showClaude(j);runSnap();st.textContent='Done. Check the values on the right against the slip; edit any that were misread.';}
+  catch(e){st.textContent=e&&e.code==='not_granted'?'Photo reading was not allowed. You can still type the values.':e&&e.code==='rate_limited'?'Too many requests just now. Try again in a minute.':'Could not read the photo'+(e&&e.message?': '+e.message:'.')}
+  finally{btn.disabled=false}}
+$('#snapFile').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;$('#snapStatus').textContent='Preparing photo…';
+  try{snapImg=await shrink(f);const u=URL.createObjectURL(snapImg);const im=$('#snapPrev');im.src=u;im.hidden=false;$('#snapStatus').textContent=sampleFn?'Photo ready. Add a line of context if you like, then tap Read.':'Photo ready. Photo reading needs the Claude version; type the values on the right.'}catch(err){$('#snapStatus').textContent='Could not open that image.'}});
+$('#snapBtn').addEventListener('click',snapGo);
+$('#snapForm').addEventListener('input',runSnap);$('#snapForm').addEventListener('change',runSnap);
+$('#snapClear').addEventListener('click',()=>{SF.forEach(k=>$('#s-'+k).value='');$('#s-type').value='';$('#s-an').value='';$('#snapClaude').innerHTML='';runSnap()});
+mountMap('mapSnap',()=>snapPt);runSnap();
+(async()=>{try{if(window.claude&&typeof window.claude.use==='function'){const s=await window.claude.use('sample');if(s){let ok=true;try{const L=await s.limits();ok=!!(L&&L.images)}catch(e){}if(ok){sampleFn=s;$('#snapMode').textContent='Photo reading is on: Claude will read the slip and teach from it.';$('#snapAlt').hidden=true;return}}}}catch(e){}
+  $('#snapMode').textContent='This copy cannot read photos (it runs without Claude). Type the values, or open the Claude version to read a photo.';$('#snapAlt').hidden=false;})();
+
 /* ---------- router ---------- */
-const VIEWS=['home','language','primary','compensation','gaps','oxygen','alkalosis','acids','cases','drill','formulas'];
+const VIEWS=['home','language','primary','compensation','gaps','oxygen','alkalosis','acids','lactate','base','stewart','liver','gut','slip','cases','ward','snap','drill','formulas'];
 function route(){let h=location.hash.slice(1)||'home';let v=h;
   if(/^case-\d+$/.test(h)){v='case';}else if(!VIEWS.includes(h))v=h='home';
   $$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
-  $$('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===(v==='case'?'cases':v)));
+  const cw=v==='case'&&C.find(x=>x.id==+h.split('-')[1]&&x.ward);$$('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===(v==='case'?(cw?'ward':'cases'):v)));
   if(v==='case')openCase(+h.split('-')[1]);
-  if(v==='cases')renderCaseList();
+  if(v==='cases')renderCaseList();if(v==='ward')renderWardList();if(v==='snap')redraw('mapSnap');
   if(v==='drill'&&!dg)newDrill();
   if(v==='home')redraw('mapHome');if(v==='drill')redraw('mapDrill');
   window.scrollTo(0,0);
