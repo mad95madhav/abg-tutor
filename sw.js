@@ -1,7 +1,7 @@
 // ABG Tutor: fully offline. Everything is stored on install; the app never needs the network.
 // Bump VERSION whenever any file changes.
-const VERSION = 'abg-tutor-v6';
-const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-1024.png', './icons/icon.svg', './icons/logo.png', './fonts/IBMPlexMono-400-latin-ext.woff2','./fonts/IBMPlexMono-400-latin.woff2','./fonts/IBMPlexMono-600-latin-ext.woff2','./fonts/IBMPlexMono-600-latin.woff2','./fonts/IBMPlexSans-400-greek.woff2','./fonts/IBMPlexSans-400-latin-ext.woff2','./fonts/IBMPlexSans-400-latin.woff2','./fonts/IBMPlexSans-500-greek.woff2','./fonts/IBMPlexSans-500-latin-ext.woff2','./fonts/IBMPlexSans-500-latin.woff2','./fonts/IBMPlexSans-600-greek.woff2','./fonts/IBMPlexSans-600-latin-ext.woff2','./fonts/IBMPlexSans-600-latin.woff2','./fonts/IBMPlexSansCondensed-600-latin-ext.woff2','./fonts/IBMPlexSansCondensed-600-latin.woff2','./fonts/IBMPlexSansCondensed-700-latin-ext.woff2','./fonts/IBMPlexSansCondensed-700-latin.woff2'];
+const VERSION = 'icu-tutor-v7';
+const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon-180.png", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-1024.png", "./icons/icon.svg", "./icons/icon-32.png", "./icons/logo.png", "./fonts/Caveat-600.woff2", "./fonts/ChakraPetch-500.woff2", "./fonts/ChakraPetch-600.woff2", "./fonts/ChakraPetch-700.woff2", "./fonts/IBMPlexMono-400-latin-ext.woff2", "./fonts/IBMPlexMono-400-latin.woff2", "./fonts/IBMPlexMono-600-latin-ext.woff2", "./fonts/IBMPlexMono-600-latin.woff2", "./fonts/IBMPlexSans-400-greek.woff2", "./fonts/IBMPlexSans-400-latin-ext.woff2", "./fonts/IBMPlexSans-400-latin.woff2", "./fonts/IBMPlexSans-500-greek.woff2", "./fonts/IBMPlexSans-500-latin-ext.woff2", "./fonts/IBMPlexSans-500-latin.woff2", "./fonts/IBMPlexSans-600-greek.woff2", "./fonts/IBMPlexSans-600-latin-ext.woff2", "./fonts/IBMPlexSans-600-latin.woff2", "./fonts/IBMPlexSansCondensed-600-latin-ext.woff2", "./fonts/IBMPlexSansCondensed-600-latin.woff2", "./fonts/IBMPlexSansCondensed-700-latin-ext.woff2", "./fonts/IBMPlexSansCondensed-700-latin.woff2"];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
 });
@@ -13,6 +13,7 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
+  if (url.pathname.includes('/classic/')) return; // the old app has its own worker
   const key = req.mode === 'navigate' ? './index.html' : req;
   // Cache first (works with no signal); refresh quietly in the background for next launch.
   e.respondWith(caches.open(VERSION).then(async c => {

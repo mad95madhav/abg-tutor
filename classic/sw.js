@@ -1,0 +1,23 @@
+// ABG Tutor: fully offline. Everything is stored on install; the app never needs the network.
+// Bump VERSION whenever any file changes.
+const VERSION = 'icu-tutor-classic-v6';
+const CORE = ['./', './index.html', './manifest.webmanifest', '../icons/icon-180.png', '../icons/icon-192.png', '../icons/icon-512.png', '../icons/icon-1024.png', '../icons/icon.svg', '../icons/logo.png', '../fonts/IBMPlexMono-400-latin-ext.woff2','../fonts/IBMPlexMono-400-latin.woff2','../fonts/IBMPlexMono-600-latin-ext.woff2','../fonts/IBMPlexMono-600-latin.woff2','../fonts/IBMPlexSans-400-greek.woff2','../fonts/IBMPlexSans-400-latin-ext.woff2','../fonts/IBMPlexSans-400-latin.woff2','../fonts/IBMPlexSans-500-greek.woff2','../fonts/IBMPlexSans-500-latin-ext.woff2','../fonts/IBMPlexSans-500-latin.woff2','../fonts/IBMPlexSans-600-greek.woff2','../fonts/IBMPlexSans-600-latin-ext.woff2','../fonts/IBMPlexSans-600-latin.woff2','../fonts/IBMPlexSansCondensed-600-latin-ext.woff2','../fonts/IBMPlexSansCondensed-600-latin.woff2','../fonts/IBMPlexSansCondensed-700-latin-ext.woff2','../fonts/IBMPlexSansCondensed-700-latin.woff2'];
+self.addEventListener('install', e => {
+  e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
+});
+self.addEventListener('activate', e => {
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+});
+self.addEventListener('fetch', e => {
+  const req = e.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  if (url.origin !== location.origin) return;
+  const key = req.mode === 'navigate' ? './index.html' : req;
+  // Cache first (works with no signal); refresh quietly in the background for next launch.
+  e.respondWith(caches.open(VERSION).then(async c => {
+    const hit = await c.match(key, { ignoreSearch: true });
+    const net = fetch(req).then(r => { if (r.ok) c.put(key, r.clone()); return r; }).catch(() => hit);
+    return hit || net;
+  }));
+});

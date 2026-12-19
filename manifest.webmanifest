@@ -1,13 +1,13 @@
 {
   "name": "ICU Tutor",
   "short_name": "ICU Tutor",
-  "description": "Offline ICU learning for surgical GI and liver transplant teams: blood gases, ventilator simulator, fluids, shock, kidney, sedation and nutrition, with a case generator.",
+  "description": "Offline ICU learning: a ventilator simulator with guided missions and graded case rounds, blood-gas labs, slip school, and a 13-tier rank ladder.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#9b0c26",
-  "theme_color": "#9b0c26",
+  "background_color": "#05080a",
+  "theme_color": "#05080a",
   "icons": [
     {
       "src": "icons/icon-192.png",
