@@ -15,9 +15,13 @@
 @font-face{font-family:'IBM Plex Mono';font-weight:600;font-display:swap;src:url(fonts/IBMPlexMono-600-latin.woff2) format('woff2')}
 @font-face{font-family:'Caveat';font-weight:600;font-display:swap;src:url(fonts/Caveat-600.woff2) format('woff2')}
 :root{--bg:#070a0c;--panel:#0d1317;--panel2:#0d1619;--line:#1e282d;--line2:#161e23;--ink:#e7edf0;--mut:#94a2a9;--dim:#6d7a80;
- --grn:#3fb79b;--cyn:#5aa9e6;--yel:#d9a94c;--red:#d9564f;--vio:#7f8cc9;--paper:#faf8f3;--pink:#8f1a2c;--hd:'IBM Plex Sans Condensed','IBM Plex Sans',sans-serif;--ser:'Newsreader',Georgia,serif;--lab:'IBM Plex Mono',monospace;--tabh:68px;color-scheme:dark}
+ --grn:#3fb79b;--cyn:#5aa9e6;--yel:#d9a94c;--red:#d9564f;--vio:#7f8cc9;--paper:#faf8f3;--pink:#8f1a2c;--hd:'IBM Plex Sans Condensed','IBM Plex Sans',sans-serif;--ser:'Newsreader',Georgia,serif;--lab:'IBM Plex Mono',monospace;--tabh:68px;
+ --pk:#1c1b18;--line3:#232e33;--prule:#cfcdc8;--track:#19232a;--okbg:#0d2219;--onacc:#04130e;--btny:#9d7a2c;--grn2:#6fcdb4;--btn:#2c8f7b;--onyel:#1a1304;--onred:#1a0605;--yelbg:#171308;--panel3:#101920;--bub:#0e1a18;--onbtny:#fdf7e8;--phi:#f6e3e2;--pbtn:#f1f0ec;--onbtn:#f0faf7;--pseen:#eef4f0;--red3:#e68b85;--red2:#e0736c;--org:#d79a62;--pbtnb:#c9c7c2;--vio2:#b8b2de;--pbtns:#a9a7a2;--cyn2:#8ec6ef;--redline:#6d2f2c;--pinkdk:#6b0a1a;--admline:#45221f;--yelline:#3a3410;--redbg:#2a0e11;--btnline:#283439;--hand:#22306e;--okline:#1b2a24;--admbg:#19100f;--segon:#101b20;--okink:#0a6b4c;--paw:#ddb05a;--flow:#4fc9a6;--vol:#6fb8ef;--mon:#080c0f;--grid:rgba(255,255,255,.07);--grid2:rgba(255,255,255,.12);--mtext:rgba(255,255,255,.45);--sweep:rgba(255,255,255,.5);--hi:#ffffff;--ink2:#cfd8dc;--cyn3:#2f93bb;--grn3:#18744a;--onvio:#0d0a24;--okinkj:#0a6b4c;--navbg:rgba(5,8,10,.96);--scr:#000;--cerbg:radial-gradient(circle at 50% 42%,rgba(24,34,29,1),rgba(3,5,7,1));--body:'IBM Plex Sans',system-ui,sans-serif;--glow:0;--mfont:600 11px "IBM Plex Mono",monospace;
+ color-scheme:dark}
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 'IBM Plex Sans',system-ui,sans-serif;-webkit-text-size-adjust:100%}
+html{background:var(--bg)}
+html,body{margin:0;color:var(--ink);font:16px/1.45 var(--body);-webkit-text-size-adjust:100%}
+body{background:transparent}
 body{padding-bottom:calc(var(--tabh) + env(safe-area-inset-bottom))}
 a{color:var(--cyn)}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -29,28 +33,28 @@ button{font:inherit;color:inherit;cursor:pointer}
 .top .tt{flex:1;min-width:0}.top .tt .hd{color:var(--cyn)}.top .tt b{display:block;font-family:var(--ser);font-size:19px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .brand{display:flex;justify-content:space-between;align-items:center;padding:18px 4px 10px;font-family:var(--hd);color:var(--dim);font-size:13px;letter-spacing:.08em}
 .brand b{color:var(--ink);font-family:var(--ser);font-weight:600;font-size:21px;letter-spacing:.01em;text-transform:none}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 16px;border-radius:8px;border:1px solid #232e33;background:transparent;color:var(--ink);font-weight:500;text-decoration:none}
-.btn.go{background:var(--grn);border-color:var(--grn);color:#04130e;font-weight:600}
-.btn.y{background:var(--yel);border-color:var(--yel);color:#1a1304;font-weight:600}
-.btn.r{background:var(--red);border-color:var(--red);color:#1a0605;font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 16px;border-radius:8px;border:1px solid var(--line3);background:transparent;color:var(--ink);font-weight:500;text-decoration:none}
+.btn.go{background:var(--grn);border-color:var(--grn);color:var(--onacc);font-weight:600}
+.btn.y{background:var(--yel);border-color:var(--yel);color:var(--onyel);font-weight:600}
+.btn.r{background:var(--red);border-color:var(--red);color:var(--onred);font-weight:600}
 .btn.wide{width:100%}
 .card{display:block;border-radius:10px;background:var(--panel);border:1px solid var(--line2);padding:14px;text-decoration:none;color:inherit}
 .start{background:var(--panel2);border-color:var(--line);display:flex;flex-direction:column;gap:10px;padding:16px}
 .start .hd{color:var(--grn)}.start h2{margin:0;font-family:var(--ser);font-weight:600;font-size:26px;line-height:1.15;letter-spacing:-.01em}.start h2 small{display:block;color:var(--mut);font-family:'IBM Plex Sans',sans-serif;font-weight:400;font-size:15px;letter-spacing:0;margin-top:3px}
-.bar{height:6px;background:#161f24;border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--grn);border-radius:3px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.bar{height:6px;background:var(--track);border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--grn);border-radius:3px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
 .chan{display:grid;grid-template-columns:1fr 96px;gap:10px;align-items:center;margin-top:8px}
 .chan .big{font-family:var(--hd);text-align:right}.chan .big b{display:block;font-size:34px;font-weight:600;line-height:1}.chan .big span{font-size:11px;letter-spacing:.08em;color:var(--dim)}
 .chan svg{display:block;width:200px;height:38px}
 .chan p{margin:0;font-size:13px;color:var(--mut)}
 .locked{opacity:.55}
-.adm{background:#19100f;border-color:#45221f;margin-top:12px}
+.adm{background:var(--admbg);border-color:var(--admline);margin-top:12px}
 .adm .hd{color:var(--red);display:flex;align-items:center;gap:8px}.dot{width:8px;height:8px;border-radius:50%;background:var(--red);animation:blink 1.2s infinite}
 @keyframes blink{50%{opacity:.3}}
 .rankchip{display:flex;align-items:center;gap:10px;margin-top:12px;text-decoration:none;color:inherit}
 .rankchip .nm{font-family:var(--hd);font-weight:700;font-size:15px;letter-spacing:.04em}
 .rankchip .sm{font-size:12px;color:var(--mut)}
 /* nav */
-#nav{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(4,1fr);background:rgba(5,8,10,.96);backdrop-filter:blur(8px);border-top:1px solid #161f24;padding:6px 6px calc(10px + env(safe-area-inset-bottom))}
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(4,1fr);background:var(--navbg);backdrop-filter:blur(8px);border-top:1px solid var(--track);padding:6px 6px calc(10px + env(safe-area-inset-bottom))}
 #nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:50px;font-family:var(--hd);font-size:11px;letter-spacing:.08em;color:var(--dim);text-decoration:none}
 #nav a.on{color:var(--grn)}#nav svg{width:22px;height:22px}
 body.guiding #nav{pointer-events:none;opacity:.25}
@@ -58,37 +62,37 @@ body.guiding #nav{pointer-events:none;opacity:.25}
 .sec{margin:18px 0 8px;color:var(--dim)}
 .ml{display:flex;flex-direction:column;gap:8px}
 .mi{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:12px;border-radius:10px;background:var(--panel);border:1px solid var(--line2);text-decoration:none;color:inherit;min-height:64px}
-.mi .ix{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:var(--hd);font-weight:700;background:#101920;border:1px solid #232e33;color:var(--mut)}
-.mi.done .ix{background:#0d2219;border-color:var(--grn);color:var(--grn)}.mi.next{border-color:var(--grn)}.mi.next .ix{background:var(--grn);color:#04130e}
+.mi .ix{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:var(--hd);font-weight:700;background:var(--panel3);border:1px solid var(--line3);color:var(--mut)}
+.mi.done .ix{background:var(--okbg);border-color:var(--grn);color:var(--grn)}.mi.next{border-color:var(--grn)}.mi.next .ix{background:var(--grn);color:var(--onacc)}
 .mi.lock{opacity:.45;pointer-events:none}
 .mi b{display:block;font-size:15.5px;font-weight:600;letter-spacing:-.005em}.mi span{font-size:13px;color:var(--mut)}.mi em{font-style:normal;font-family:var(--hd);font-size:12px;color:var(--dim)}
 /* sim */
-.goals{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px;font-size:12px}.goals span{padding:5px 8px;border-radius:6px;background:#2a0e11;color:#e68b85}.goals span.y{background:#0d2219;color:#6fcdb4}
+.goals{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px;font-size:12px}.goals span{padding:5px 8px;border-radius:6px;background:var(--redbg);color:var(--red3)}.goals span.y{background:var(--okbg);color:var(--grn2)}
 .alarm{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;font-family:var(--hd);font-weight:700;font-size:13px;letter-spacing:.05em}
-.alarm span{padding:7px 10px;border-radius:6px;flex:1 1 auto}.alarm .bad{background:var(--red);color:#1a0605;animation:alm 1s steps(2) infinite}.alarm .warn{background:var(--yel);color:#1a1304}.alarm .okk{background:#0d2219;color:#6fcdb4}
+.alarm span{padding:7px 10px;border-radius:6px;flex:1 1 auto}.alarm .bad{background:var(--red);color:var(--onred);animation:alm 1s steps(2) infinite}.alarm .warn{background:var(--yel);color:var(--onyel)}.alarm .okk{background:var(--okbg);color:var(--grn2)}
 @keyframes alm{50%{filter:brightness(.75)}}
-.scr{display:grid;grid-template-columns:1fr 92px;gap:8px;background:#000;border:1px solid var(--line2);border-radius:10px;padding:8px}
+.scr{display:grid;grid-template-columns:1fr 92px;gap:8px;background:var(--scr);border:1px solid var(--line2);border-radius:10px;padding:8px}
 #sCv{width:100%;height:210px;display:block;border-radius:6px}
 .nums{display:flex;flex-direction:column;gap:2px;font-family:var(--hd);text-align:right}
 .sn span{display:block;font-size:10px;color:var(--dim);letter-spacing:.06em}.sn b{display:block;font-size:21px;font-weight:600;line-height:1.05}.sn i{display:block;font-style:normal;font-size:10px;color:var(--dim)}
-#n-ppeak b{color:var(--yel)}#n-pplat b{color:#d79a62}#n-vte b{color:var(--cyn)}#n-rr b,#n-ve b{color:var(--grn)}#n-peept b{color:#b8b2de}.sn.al b{color:var(--red)!important}
+#n-ppeak b{color:var(--yel)}#n-pplat b{color:var(--org)}#n-vte b{color:var(--cyn)}#n-rr b,#n-ve b{color:var(--grn)}#n-peept b{color:var(--vio2)}.sn.al b{color:var(--red)!important}
 .vitals{display:grid;grid-template-columns:92px 1fr;gap:8px;margin-top:8px}
-#sSpo2{border-radius:8px;background:var(--panel);font-family:var(--hd);text-align:center;padding:6px 0}#sSpo2 span{display:block;font-size:10px;color:var(--dim)}#sSpo2 b{font-size:24px;color:#8ec6ef}#sSpo2 b.al{color:var(--red)}
+#sSpo2{border-radius:8px;background:var(--panel);font-family:var(--hd);text-align:center;padding:6px 0}#sSpo2 span{display:block;font-size:10px;color:var(--dim)}#sSpo2 b{font-size:24px;color:var(--cyn2)}#sSpo2 b.al{color:var(--red)}
 #sGas{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;font-family:var(--hd);text-align:center;border-radius:8px;background:var(--panel);padding:6px 4px;position:relative}
 #sGas .g span{display:block;font-size:10px;color:var(--dim)}#sGas .g b{font-size:17px;font-weight:600}#sGas .g b.al{color:var(--red)}
 #sGas .gempty{grid-column:1/-1;font-family:'IBM Plex Sans';font-size:13px;color:var(--mut);padding:6px}
 #sGas .gold{grid-column:1/-1;font-size:11px;color:var(--yel);letter-spacing:.04em}
 #sGas.flash{animation:flash .9s}@keyframes flash{0%{box-shadow:0 0 0 2px var(--yel)}100%{box-shadow:0 0 0 0 transparent}}
 .seg{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-top:10px}
-.seg button{min-height:42px;border:0;background:transparent;color:var(--mut);font-weight:600;font-size:14px}.seg button.on{background:var(--cyn);color:#04120f}
+.seg button{min-height:42px;border:0;background:transparent;color:var(--mut);font-weight:600;font-size:14px}.seg button.on{background:var(--cyn);color:var(--onacc)}
 .knobs{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
 .knob{padding:10px;border-radius:10px;background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
 .knob.locked{opacity:.4}
 .kl{display:flex;justify-content:space-between;font-size:12px;color:var(--mut)}
 .kr{display:flex;align-items:center;justify-content:space-between}
 .kr output{font-family:var(--hd);font-size:26px;font-weight:600}
-.kb{width:44px;height:44px;border-radius:8px;border:1px solid #232e33;background:#101920;color:var(--ink);font-size:22px;line-height:1;touch-action:manipulation}
-.kb:active{background:#1b2a24}
+.kb{width:44px;height:44px;border-radius:8px;border:1px solid var(--line3);background:var(--panel3);color:var(--ink);font-size:22px;line-height:1;touch-action:manipulation}
+.kb:active{background:var(--okline)}
 .pt{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px;font-size:13px;color:var(--mut)}
 .pt input,.pt select{background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:6px;padding:8px;font:inherit;min-height:40px;width:84px}
 .sbar{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px;margin:12px 0 20px}
@@ -99,20 +103,20 @@ body.guiding #nav{pointer-events:none;opacity:.25}
 @keyframes pulse{50%{box-shadow:0 0 0 3000px rgba(2,4,6,.8),0 0 0 9px rgba(61,220,132,.28)}}
 #gdHand{position:fixed;width:44px;height:52px;pointer-events:none;animation:tap 1s infinite;transition:left .25s,top .25s;filter:drop-shadow(0 2px 4px #000)}
 @keyframes tap{50%{transform:translate(-4px,-7px)}}
-#gdTop{position:fixed;left:0;right:0;top:0;padding:calc(12px + env(safe-area-inset-top)) 16px 10px;background:#070a0c;border-bottom:1px solid #161f24;pointer-events:auto;display:flex;gap:10px;align-items:center}
+#gdTop{position:fixed;left:0;right:0;top:0;padding:calc(12px + env(safe-area-inset-top)) 16px 10px;background:var(--bg);border-bottom:1px solid var(--track);pointer-events:auto;display:flex;gap:10px;align-items:center}
 #gdBar{flex:1}.gdtop{display:flex;justify-content:space-between;font-family:var(--hd);font-size:12px;letter-spacing:.1em;color:var(--grn)}
-.gdprog{display:flex;gap:4px;margin-top:6px}.gdprog i{flex:1;height:4px;border-radius:2px;background:#232e33}.gdprog i.on{background:var(--grn)}
+.gdprog{display:flex;gap:4px;margin-top:6px}.gdprog i{flex:1;height:4px;border-radius:2px;background:var(--line3)}.gdprog i.on{background:var(--grn)}
 #gdQuit{border:0;background:transparent;color:var(--dim);min-height:44px;padding:0 8px;font-size:13px}
-#gdBub{position:fixed;left:14px;right:14px;max-width:520px;margin:0 auto;padding:14px 16px;border-radius:14px;background:#0e1a18;border:1px solid var(--grn);pointer-events:auto;transition:top .25s cubic-bezier(.2,.8,.2,1);font-size:16px;line-height:1.45;animation:pop .3s}
-#gdBub.ok{border-color:var(--yel);background:#171308}
+#gdBub{position:fixed;left:14px;right:14px;max-width:520px;margin:0 auto;padding:14px 16px;border-radius:14px;background:var(--bub);border:1px solid var(--grn);pointer-events:auto;transition:top .25s cubic-bezier(.2,.8,.2,1);font-size:16px;line-height:1.45;animation:pop .3s}
+#gdBub.ok{border-color:var(--yel);background:var(--yelbg)}
 @keyframes pop{from{transform:scale(.94);opacity:0}}
-.gdwho{display:flex;align-items:center;gap:10px;margin-bottom:6px;font-family:var(--hd);font-size:12px;letter-spacing:.1em;color:var(--grn)}.gdwho i{width:30px;height:30px;border-radius:50%;background:var(--grn);color:#04130e;font-style:normal;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:13px;letter-spacing:0}
+.gdwho{display:flex;align-items:center;gap:10px;margin-bottom:6px;font-family:var(--hd);font-size:12px;letter-spacing:.1em;color:var(--grn)}.gdwho i{width:30px;height:30px;border-radius:50%;background:var(--grn);color:var(--onacc);font-style:normal;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:13px;letter-spacing:0}
 #gdArrow{position:absolute;bottom:-11px;width:20px;height:12px}
 #gdBub.up #gdArrow{bottom:auto;top:-11px;transform:rotate(180deg)}
 .gdbtns{display:flex;justify-content:flex-end;margin-top:10px}.gdok{font-family:var(--hd);color:var(--yel);letter-spacing:.1em;font-size:13px;margin-bottom:4px}
 /* toast */
 #toasts{position:fixed;left:0;right:0;top:calc(12px + env(safe-area-inset-top));z-index:200;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
-.toast{max-width:92%;padding:12px 16px;border-radius:10px;background:#0e1a18;border:1px solid var(--line);animation:tin .35s cubic-bezier(.2,.8,.2,1)}
+.toast{max-width:92%;padding:12px 16px;border-radius:10px;background:var(--bub);border:1px solid var(--line);animation:tin .35s cubic-bezier(.2,.8,.2,1)}
 .toast b{display:block;font-family:var(--hd);letter-spacing:.06em}.toast span{font-size:13px;color:var(--mut)}
 .toast.ok{border-color:var(--grn)}.toast.gold{border-color:var(--yel)}.toast.bad{border-color:var(--red)}
 .toast.out{opacity:0;transform:translateY(-10px);transition:.4s}
@@ -126,14 +130,14 @@ body.guiding #nav{pointer-events:none;opacity:.25}
 .rung{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;padding:8px 10px;border-radius:8px;background:var(--panel);font-size:14px}
 .rung i{width:14px;height:14px;transform:rotate(45deg);border-radius:3px;display:block;margin:auto;border:2px solid currentColor}
 .rung.got i{background:currentColor}.rung.me{outline:2px solid currentColor;animation:me 2.4s infinite}.rung em{font-style:normal;font-family:var(--hd);font-size:12px;color:var(--dim)}
-.rung.top{background:linear-gradient(90deg,#2a2208,#0d1317 70%)}
+.rung.top{background:linear-gradient(90deg,var(--yelline),var(--panel) 70%)}
 @keyframes me{50%{outline-offset:2px}}
 .sk{display:grid;grid-template-columns:150px 1fr 30px;gap:8px;align-items:center;font-size:13px;margin-bottom:8px}
 .sk .bar{height:8px}.sk b{font-family:var(--hd);text-align:right;font-weight:600}
 .needs{display:grid;grid-template-columns:20px 1fr;gap:6px 8px;font-size:14px}
-.series{display:flex;gap:6px}.series i{width:22px;height:22px;border-radius:50%;border:2px solid #232e33}.series i.w{background:var(--grn);border-color:var(--grn)}.series i.l{background:var(--red);border-color:var(--red)}
+.series{display:flex;gap:6px}.series i{width:22px;height:22px;border-radius:50%;border:2px solid var(--line3)}.series i.w{background:var(--grn);border-color:var(--grn)}.series i.l{background:var(--red);border-color:var(--red)}
 /* ceremony */
-#cer{position:fixed;inset:0;z-index:300;background-color:#070a0c;background-image:radial-gradient(circle at 50% 42%,rgba(24,34,29,1),rgba(3,5,7,1));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px}
+#cer{position:fixed;inset:0;z-index:300;background-color:var(--bg);background-image:var(--cerbg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px}
 #cer[hidden]{display:none}
 #cer #cerBody{display:flex;flex-direction:column;align-items:center;gap:12px;position:relative;z-index:1}
 #cer .cb{display:flex;justify-content:center;animation:forge 1.4s cubic-bezier(.2,.8,.2,1) both}
@@ -152,7 +156,7 @@ body.guiding #nav{pointer-events:none;opacity:.25}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* labs */
-.brief{padding:10px 12px;border-radius:8px;background:#171308;border:1px solid #3a3410;font-size:14px;line-height:1.45;margin-bottom:8px}
+.brief{padding:10px 12px;border-radius:8px;background:var(--yelbg);border:1px solid var(--yelline);font-size:14px;line-height:1.45;margin-bottom:8px}
 .art{background:#000;border:1px solid var(--line2);border-radius:10px;padding:8px 6px}
 .lnums{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:8px;font-family:var(--hd);text-align:center}
 .lnums .g{background:var(--panel);border-radius:8px;padding:6px 0}.lnums .g span{display:block;font-size:10px;color:var(--dim)}.lnums .g b{font-size:17px;font-weight:600}.lnums .g b.al{color:var(--red)}
@@ -162,53 +166,53 @@ body.guiding #nav{pointer-events:none;opacity:.25}
 .lc input[type=range]{width:100%;accent-color:var(--yel);height:34px}
 .ansbox{display:flex;flex-direction:column;gap:8px;margin-top:12px}.ansbox .btn{justify-content:flex-start;text-align:left;min-height:52px}
 /* slip school */
-.paper{background:var(--paper);color:#1c1b18;font-family:'IBM Plex Mono',monospace;padding:14px 10px 16px;border-radius:2px}
+.paper{background:var(--paper);color:var(--pk);font-family:'IBM Plex Mono',monospace;padding:14px 10px 16px;border-radius:2px}
 .paper .ph{text-align:center;font-family:var(--hd);font-weight:600;font-size:18px;letter-spacing:.06em}
 .paper .pmeta{display:flex;justify-content:space-between;font-size:10px;color:#444;padding:0 6px}
 .paper .psec{display:flex;align-items:center;gap:8px;margin-top:10px;font-weight:600;font-size:13px}
-.paper .psec i{width:20px;height:20px;border-radius:50%;background:#1c1b18;color:var(--paper);font-style:normal;font-size:11px;display:flex;align-items:center;justify-content:center}
-.paper .prow{display:grid;grid-template-columns:1fr 58px 78px;align-items:center;gap:4px;min-height:32px;padding:0 6px;border:0;border-bottom:1px dotted #cfcdc8;background:transparent;text-align:left;font:400 12px 'IBM Plex Mono',monospace;color:#1c1b18;width:100%}
+.paper .psec i{width:20px;height:20px;border-radius:50%;background:var(--pk);color:var(--paper);font-style:normal;font-size:11px;display:flex;align-items:center;justify-content:center}
+.paper .prow{display:grid;grid-template-columns:1fr 58px 78px;align-items:center;gap:4px;min-height:32px;padding:0 6px;border:0;border-bottom:1px dotted var(--prule);background:transparent;text-align:left;font:400 12px 'IBM Plex Mono',monospace;color:var(--pk);width:100%}
 .paper .prow b{text-align:right;font-weight:600}.paper .prow em{font-style:normal;color:#555;font-size:10px;line-height:1.25;padding-left:6px}
-.paper .prow.hi{background:#f6e3e2;color:var(--pink)}.paper .prow.hi b{color:var(--pink)}
-.paper .prow.seen{background:#eef4f0}
-.paper .hand{font-family:'Caveat',cursive;font-size:22px;color:#22306e;display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;padding:8px 6px 0;margin-top:8px;border-top:1px dashed #1c1b18}
+.paper .prow.hi{background:var(--phi);color:var(--pink)}.paper .prow.hi b{color:var(--pink)}
+.paper .prow.seen{background:var(--pseen)}
+.paper .hand{font-family:'Caveat',cursive;font-size:22px;color:var(--hand);display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;padding:8px 6px 0;margin-top:8px;border-top:1px dashed var(--pk)}
 #sheet{position:fixed;inset:0;z-index:150;background:rgba(2,4,6,.72);display:flex;align-items:flex-end}
 #sheet[hidden]{display:none}
-.sh{width:100%;max-width:560px;margin:0 auto;max-height:88vh;overflow:auto;background:var(--paper);color:#1c1b18;border-radius:16px 16px 0 0;padding:10px 18px 24px;animation:up .28s cubic-bezier(.2,.8,.2,1)}
+.sh{width:100%;max-width:560px;margin:0 auto;max-height:88vh;overflow:auto;background:var(--paper);color:var(--pk);border-radius:16px 16px 0 0;padding:10px 18px 24px;animation:up .28s cubic-bezier(.2,.8,.2,1)}
 @keyframes up{from{transform:translateY(40px)}}
-.sh .grip{width:40px;height:4px;border-radius:2px;background:#cfcdc8;margin:0 auto 10px}
+.sh .grip{width:40px;height:4px;border-radius:2px;background:var(--prule);margin:0 auto 10px}
 .sh h3{margin:2px 0 0;font-family:var(--ser);font-weight:600;font-size:27px;line-height:1.15}
 .sh .val{font-family:var(--hd);font-size:28px;font-weight:600;color:var(--pink);text-align:right;line-height:1}
-.sh .tabs{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid #1c1b18;margin:12px 0;font-family:'IBM Plex Mono',monospace;font-size:11px}
-.sh .tabs button{min-height:40px;border:0;border-left:1px solid #1c1b18;background:transparent;color:#1c1b18}
-.sh .tabs button:first-child{border-left:0}.sh .tabs button.on{background:#1c1b18;color:var(--paper)}
+.sh .tabs{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--pk);margin:12px 0;font-family:'IBM Plex Mono',monospace;font-size:11px}
+.sh .tabs button{min-height:40px;border:0;border-left:1px solid var(--pk);background:transparent;color:var(--pk)}
+.sh .tabs button:first-child{border-left:0}.sh .tabs button.on{background:var(--pk);color:var(--paper)}
 .sh .body{font-family:'IBM Plex Sans',sans-serif;font-size:15px;line-height:1.5}
-.sh .body b{color:#1c1b18}
+.sh .body b{color:var(--pk)}
 .sh .trap{border:2px solid var(--pink);padding:10px 12px;margin-top:10px;font-size:14px}
 .sh .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
-.sh .acts .btn{border-color:#c9c7c2;color:#1c1b18;background:#f1f0ec;box-shadow:0 3px 0 #a9a7a2}
-.sh .acts .btn.go{background:var(--pink);border-color:var(--pink);color:#fff;box-shadow:0 3px 0 #6b0a1a}
+.sh .acts .btn{border-color:var(--pbtnb);color:var(--pk);background:var(--pbtn);box-shadow:0 3px 0 var(--pbtns)}
+.sh .acts .btn.go{background:var(--pink);border-color:var(--pink);color:#fff;box-shadow:0 3px 0 var(--pinkdk)}
 
 /* ---------- case rounds ---------- */
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
-.crs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;border-top:1px solid #19232a;padding-top:10px}
+.crs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;border-top:1px solid var(--track);padding-top:10px}
 .crs div{text-align:center}
 .crs b{display:block;font-family:var(--hd);font-size:22px;font-weight:600}
 .crs span{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;color:var(--dim)}
 .qh{display:flex;align-items:center;gap:10px;margin-top:16px}
 .qh span{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.12em;color:var(--dim);white-space:nowrap}
-.qbar{flex:1;height:4px;border-radius:2px;background:#19232a;overflow:hidden}
+.qbar{flex:1;height:4px;border-radius:2px;background:var(--track);overflow:hidden}
 .qbar i{display:block;height:100%;background:var(--yel);transition:width .4s cubic-bezier(.2,.8,.2,1)}
 #dQ h3{font-family:var(--ser);font-weight:600;font-size:23px;margin:8px 0 2px;line-height:1.25}
 .ansbox .btn.ok{border-color:var(--grn);background:rgba(61,220,132,.12)}
 .ansbox .btn.no{border-color:var(--red);background:rgba(255,107,107,.12)}
-.why{margin-top:12px;border-left:2px solid #232e33;padding:2px 0 2px 12px;animation:rise .35s both}
+.why{margin-top:12px;border-left:2px solid var(--line3);padding:2px 0 2px 12px;animation:rise .35s both}
 .why p{margin:4px 0 12px;font-size:15px;color:var(--mut)}
 .why b{color:var(--ink)}
 .cbrief{margin-top:14px;font-size:14px;color:var(--mut);line-height:1.5}
 .cbrief b{display:block;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;margin-top:6px}
-.sh .rl{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dotted #cfcdc8}
-.sh .rl span.y{color:#0a6b4c;font-weight:700}.sh .rl span.n{color:var(--pink);font-weight:700}
+.sh .rl{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dotted var(--prule)}
+.sh .rl span.y{color:var(--okink);font-weight:700}.sh .rl span.n{color:var(--pink);font-weight:700}
 .sh .rl b{display:block;font-size:14px}
 .sh .rl div span{display:block;font-size:13px;color:#555;margin-top:2px}
 
@@ -223,14 +227,14 @@ body.guiding #nav{pointer-events:none;opacity:.25}
 .paper .prow.flag{color:var(--pink)}.paper .prow.flag b{color:var(--pink)}
 
 /* the Legend exam clock */
-#exBar{position:fixed;top:0;left:0;right:0;z-index:140;background:rgba(5,8,10,.96);border-bottom:1px solid #2a2410;padding:calc(env(safe-area-inset-top) + 8px) 14px 0}
+#exBar{position:fixed;top:0;left:0;right:0;z-index:140;background:rgba(5,8,10,.96);border-bottom:1px solid var(--yelline);padding:calc(env(safe-area-inset-top) + 8px) 14px 0}
 #exBar[hidden]{display:none}
 #exBar .exr{display:flex;justify-content:space-between;align-items:center;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;color:var(--yel)}
 #exBar .exr .bad{color:var(--red)}
 #exBar #exT{font-family:var(--hd);font-size:20px;font-weight:600;letter-spacing:0}
 #exBar #exT.low{color:var(--red);animation:blink .6s steps(2) infinite}
 @keyframes blink{50%{opacity:.25}}
-#exBar .exp{height:3px;background:#19232a;margin-top:6px}
+#exBar .exp{height:3px;background:var(--track);margin-top:6px}
 #exBar .exp i{display:block;height:100%;background:var(--yel);transition:width .25s linear}
 #exBar:not([hidden])~.view .wrap,body:has(#exBar:not([hidden])) .view .wrap{padding-top:62px}
 .exst{font-size:15px;color:var(--mut);margin:8px 0 10px}
@@ -255,16 +259,16 @@ h2,h3{letter-spacing:-.01em}
 /* ---------- finish: restraint on fills, hairlines, type scale ---------- */
 .card{border-radius:12px;border-color:var(--line2)}
 .start{border-radius:14px}
-.btn{border-radius:9px;border-color:#283439;font-weight:500;letter-spacing:.01em}
+.btn{border-radius:9px;border-color:var(--btnline);font-weight:500;letter-spacing:.01em}
 .btn:active{transform:translateY(1px)}
-.btn.go{background:#2c8f7b;border-color:#2c8f7b;color:#f0faf7;font-weight:600}
-.btn.y{background:#9d7a2c;border-color:#9d7a2c;color:#fdf7e8;font-weight:600}
-.btn.r{background:transparent;border-color:#6d2f2c;color:#e2857f;font-weight:600}
+.btn.go{background:var(--btn);border-color:var(--btn);color:var(--onbtn);font-weight:600}
+.btn.y{background:var(--btny);border-color:var(--btny);color:var(--onbtny);font-weight:600}
+.btn.r{background:transparent;border-color:var(--redline);color:var(--red2);font-weight:600}
 .ansbox .btn{font-weight:400}
 /* segmented mode control: a quiet underline, not a slab of colour */
 .seg{background:var(--panel);border:1px solid var(--line2);border-radius:10px;overflow:hidden}
 .seg button{background:transparent;color:var(--mut);border:0;border-bottom:2px solid transparent;font-weight:500}
-.seg button.on{background:#101b20;color:var(--ink);border-bottom-color:var(--cyn)}
+.seg button.on{background:var(--segon);color:var(--ink);border-bottom-color:var(--cyn)}
 /* rank name and division */
 .rk .nm,.rankchip .nm{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
 .rk .nm{font-size:25px}
@@ -276,7 +280,275 @@ h2,h3{letter-spacing:-.01em}
 .needs{font-size:14.5px}
 .sk span:first-child{font-size:14.5px}
 #cer .cn{letter-spacing:0}
+
+/* ==========================================================================
+   Five themes. Every colour in the app is a token, so a theme is just tokens
+   plus a little structure. --tiers is the 13-colour rank ladder.
+   ========================================================================== */
+@font-face{font-family:'Fell';font-weight:400;font-display:swap;src:url(fonts/Fell-400.woff2) format('woff2')}
+@font-face{font-family:'Fell';font-style:italic;font-weight:400;font-display:swap;src:url(fonts/Fell-400i.woff2) format('woff2')}
+@font-face{font-family:'Fell SC';font-weight:400;font-display:swap;src:url(fonts/FellSC-400.woff2) format('woff2')}
+@font-face{font-family:'Garamond X';font-weight:400;font-display:swap;src:url(fonts/Garamond-400.woff2) format('woff2')}
+@font-face{font-family:'Garamond X';font-weight:600;font-display:swap;src:url(fonts/Garamond-600.woff2) format('woff2')}
+@font-face{font-family:'Bodoni X';font-weight:500;font-display:swap;src:url(fonts/Bodoni-500.woff2) format('woff2')}
+@font-face{font-family:'Bodoni X';font-weight:700;font-display:swap;src:url(fonts/Bodoni-700.woff2) format('woff2')}
+@font-face{font-family:'Bodoni X';font-style:italic;font-weight:400;font-display:swap;src:url(fonts/Bodoni-400i.woff2) format('woff2')}
+@font-face{font-family:'Cinzel';font-weight:500;font-display:swap;src:url(fonts/Cinzel-500.woff2) format('woff2')}
+@font-face{font-family:'Cinzel';font-weight:700;font-display:swap;src:url(fonts/Cinzel-700.woff2) format('woff2')}
+@font-face{font-family:'Jost';font-weight:300;font-display:swap;src:url(fonts/Jost-300.woff2) format('woff2')}
+@font-face{font-family:'Jost';font-weight:400;font-display:swap;src:url(fonts/Jost-400.woff2) format('woff2')}
+@font-face{font-family:'Jost';font-weight:500;font-display:swap;src:url(fonts/Jost-500.woff2) format('woff2')}
+@font-face{font-family:'VT323';font-weight:400;font-display:swap;src:url(fonts/VT323-400.woff2) format('woff2')}
+@font-face{font-family:'Manrope';font-weight:400;font-display:swap;src:url(fonts/Manrope-400.woff2) format('woff2')}
+@font-face{font-family:'Manrope';font-weight:600;font-display:swap;src:url(fonts/Manrope-600.woff2) format('woff2')}
+@font-face{font-family:'Manrope';font-weight:800;font-display:swap;src:url(fonts/Manrope-800.woff2) format('woff2')}
+@font-face{font-family:'Sora';font-weight:300;font-display:swap;src:url(fonts/Sora-300.woff2) format('woff2')}
+@font-face{font-family:'Sora';font-weight:600;font-display:swap;src:url(fonts/Sora-600.woff2) format('woff2')}
+@font-face{font-family:'Unbounded';font-weight:400;font-display:swap;src:url(fonts/Unbounded-400.woff2) format('woff2')}
+@font-face{font-family:'Unbounded';font-weight:700;font-display:swap;src:url(fonts/Unbounded-700.woff2) format('woff2')}
+@font-face{font-family:'Outfit';font-weight:300;font-display:swap;src:url(fonts/Outfit-300.woff2) format('woff2')}
+@font-face{font-family:'Outfit';font-weight:400;font-display:swap;src:url(fonts/Outfit-400.woff2) format('woff2')}
+@font-face{font-family:'Outfit';font-weight:600;font-display:swap;src:url(fonts/Outfit-600.woff2) format('woff2')}
+
+:root{--tiers:#7a858a,#93a0a6,#6fae92,#4f9e86,#5a93b8,#4b7fae,#6e7fb5,#7f78bd,#9a7bb5,#a9719c,#b5844f,#b85f4a,#c9a227}
+#bgfx{position:fixed;inset:0;z-index:-1;pointer-events:none}
+#scanfx{position:fixed;inset:0;z-index:250;pointer-events:none;display:none}
+
+/* ==========================================================================
+   I · ATLAS — an engraved anatomy atlas. Aged paper, sepia ink, oxblood and
+   Prussian blue. The only light theme: it reads like a book on the desk.
+   ========================================================================== */
+[data-theme=atlas]{color-scheme:light;
+ --bg:#e4d9c2;--panel:#efe6d2;--panel2:#f3ecdb;--panel3:#e7dcc4;--line:#c3b391;--line2:#cfc1a2;--line3:#bba984;
+ --ink:#2b2318;--ink2:#4a3f2d;--mut:#6b5c45;--dim:#8a7a5f;
+ --grn:#2f5d4a;--grn2:#3c7a5f;--grn3:#2f5d4a;--cyn:#1f3f6b;--cyn2:#2d5a84;--cyn3:#4a6e96;
+ --yel:#9a6b1f;--red:#8c2320;--red2:#a33b33;--red3:#8c2320;--vio:#5a4a7a;--vio2:#6f5f8f;--org:#a05a24;
+ --paper:#f6efdd;--pink:#7a1f26;--pk:#2b2318;
+ --onacc:#f6efdd;--onyel:#fdf6e6;--onvio:#f6efdd;--onred:#fdf6e6;
+ --track:#d3c5a6;--hi:#2b2318;
+ --paw:#8c2320;--flow:#2f5d4a;--vol:#1f3f6b;--mon:#f1e8d4;
+ --grid:rgba(43,35,24,.10);--grid2:rgba(43,35,24,.22);--mtext:rgba(43,35,24,.55);--sweep:rgba(43,35,24,.45);
+ --btn:#2f5d4a;--btny:#9a6b1f;--onbtn:#f6efdd;--onbtny:#fdf6e6;
+ --okbg:#dfe8dc;--okline:#9fb39a;--okink:#2f5d4a;--yelbg:#f0e4c6;--yelline:#cdb98a;--redbg:#f0dcd8;--redline:#c08c86;
+ --admbg:#f0dcd8;--admline:#c08c86;--segon:#e2d6bb;--bub:#f6efdd;--hand:#1f3f6b;
+ --prule:#c3b391;--pbtn:#e8dfc9;--pbtns:#bba984;--pbtnb:#c3b391;--pseen:#e6eddf;--phi:#f2dcd6;--pinkdk:#5a151b;
+ --navbg:rgba(228,217,194,.95);--scr:#f1e8d4;
+ --cerbg:radial-gradient(circle at 50% 42%,#f3ead6,#d8caae);
+ --body:'Garamond X',Georgia,serif;--ser:'Fell',Georgia,serif;--hd:'Fell SC','Fell',serif;--lab:'Fell SC',serif;
+ --mfont:400 13px Fell,serif;--glow:0;
+ --tiers:#8a7a5f,#9c8d70,#6f8f6a,#4f7a52,#3f6b84,#30577a,#4a4f8a,#5a4a7a,#7a3f6b,#8c2f52,#a05a24,#8c2320,#9a6b1f}
+[data-theme=atlas] #bgfx{background-image:
+  repeating-linear-gradient(0deg,rgba(120,100,70,.045) 0 1px,transparent 1px 3px),
+  radial-gradient(circle at 20% 10%,rgba(160,130,80,.18),transparent 55%),
+  radial-gradient(circle at 85% 80%,rgba(140,110,70,.16),transparent 50%)}
+[data-theme=atlas] .card,[data-theme=atlas] .mi,[data-theme=atlas] .knob{box-shadow:1px 1px 0 rgba(90,70,40,.18);border-radius:3px}
+[data-theme=atlas] .btn{border-radius:3px;border-width:1.5px}
+[data-theme=atlas] .bar,[data-theme=atlas] .qbar{background:
+  repeating-linear-gradient(45deg,rgba(43,35,24,.22) 0 2px,transparent 2px 5px),var(--track);border:1px solid var(--line)}
+[data-theme=atlas] .bar i,[data-theme=atlas] .qbar i{background:
+  repeating-linear-gradient(45deg,rgba(246,239,221,.55) 0 2px,transparent 2px 5px),var(--grn)}
+[data-theme=atlas] .scr{border:1.5px solid var(--line);box-shadow:inset 0 0 0 4px var(--mon),1px 1px 0 rgba(90,70,40,.2)}
+[data-theme=atlas] .hd{letter-spacing:.06em}
+[data-theme=atlas] .brand b{letter-spacing:.04em}
+[data-theme=atlas] #nav a.on{color:var(--pink)}
+[data-theme=atlas] .rung i{border-radius:0}
+
+
+/* ==========================================================================
+   II · OBSIDIAN — a watch dial at midnight. Guilloché black, gold leaf,
+   engraved capitals, tiers cast in metals.
+   ========================================================================== */
+[data-theme=obsidian]{
+ --bg:#07070a;--panel:#0e0e13;--panel2:#121219;--panel3:#15151c;--line:#2a2a21;--line2:#1b1b22;--line3:#2b2b33;
+ --ink:#ece6d8;--ink2:#cbc2ad;--mut:#9a927f;--dim:#6d6657;
+ --grn:#b9975b;--grn2:#d4b878;--grn3:#8a6f3a;--cyn:#8fa3b8;--cyn2:#b3c3d4;--cyn3:#5e7a96;
+ --yel:#d4af37;--red:#a33a33;--red2:#c25a51;--red3:#c25a51;--vio:#8c7fa8;--vio2:#a99cc2;--org:#c08a4a;
+ --paper:#f3efe4;--pink:#7a2230;--pk:#15130e;
+ --onacc:#12100a;--onyel:#1a1504;--onvio:#12101a;--onred:#1a0605;
+ --track:#1e1e26;--hi:#ece6d8;
+ --paw:#d4af37;--flow:#b9975b;--vol:#8fa3b8;--mon:#07070a;
+ --grid:rgba(212,175,55,.08);--grid2:rgba(212,175,55,.18);--mtext:rgba(236,230,216,.45);--sweep:rgba(212,175,55,.6);
+ --btn:#b9975b;--btny:#d4af37;--onbtn:#14110a;--onbtny:#1a1504;
+ --okbg:#17150c;--okline:#5a4a23;--okink:#8a6f3a;--yelbg:#17150c;--yelline:#4a3d1a;--redbg:#1c0f0e;--redline:#5a2a26;
+ --admbg:#1c0f0e;--admline:#5a2a26;--segon:#19191f;--bub:#111016;--hand:#3a4a7a;
+ --prule:#d6cfbd;--pbtn:#e9e3d4;--pbtns:#b5ae9c;--pbtnb:#cdc6b4;--pseen:#eceadd;--phi:#f0e2dd;--pinkdk:#4a1018;
+ --navbg:rgba(7,7,10,.96);--scr:#030305;
+ --cerbg:radial-gradient(circle at 50% 42%,#1a1608,#040406);
+ --body:'Jost',system-ui,sans-serif;--ser:'Cinzel',Georgia,serif;--hd:'Bodoni X',Georgia,serif;--lab:'Jost',sans-serif;
+ --mfont:500 11px Jost,sans-serif;--glow:6;
+ --tiers:#6d6657,#8a8274,#7f8f7a,#6a8a76,#7d90a3,#6c82a0,#8c7fa8,#9b8cb5,#a98fb0,#b58a9a,#c08a4a,#b9975b,#d4af37}
+[data-theme=obsidian] #bgfx{background:
+  repeating-conic-gradient(from 0deg at 50% 38%,rgba(212,175,55,.045) 0 2deg,transparent 2deg 6deg),
+  radial-gradient(circle at 50% 38%,rgba(212,175,55,.07),transparent 62%)}
+[data-theme=obsidian] .card,[data-theme=obsidian] .mi{border-radius:4px;
+  background-image:repeating-linear-gradient(135deg,rgba(212,175,55,.035) 0 1px,transparent 1px 7px)}
+[data-theme=obsidian] .start,[data-theme=obsidian] .rk{border-color:#4a3d1a;box-shadow:inset 0 0 0 1px rgba(212,175,55,.12)}
+[data-theme=obsidian] .btn{border-radius:2px;letter-spacing:.06em}
+[data-theme=obsidian] .btn.go{box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+[data-theme=obsidian] .hd{letter-spacing:.22em}
+[data-theme=obsidian] .brand b,[data-theme=obsidian] .top .tt b,[data-theme=obsidian] .start h2,
+[data-theme=obsidian] .rk .nm,[data-theme=obsidian] #cer .cn{text-transform:uppercase;letter-spacing:.08em}
+[data-theme=obsidian] .start h2{font-size:21px}
+[data-theme=obsidian] .start h2 small{text-transform:none;letter-spacing:0;font-family:'Jost',sans-serif}
+[data-theme=obsidian] .rk .nm{font-size:19px}
+[data-theme=obsidian] #cer .cn{font-size:28px}
+[data-theme=obsidian] .sn b,[data-theme=obsidian] .kr output,[data-theme=obsidian] .chan .big b{font-weight:700}
+[data-theme=obsidian] .bar i{box-shadow:0 0 10px rgba(212,175,55,.55)}
+[data-theme=obsidian] .rung.top{background:linear-gradient(90deg,rgba(212,175,55,.22),var(--panel) 70%)}
+
+/* ==========================================================================
+   III · PHOSPHOR — the 1985 bedside monitor. Green glass, scanlines, burn-in.
+   ========================================================================== */
+[data-theme=phosphor]{
+ --bg:#030705;--panel:#07120c;--panel2:#091710;--panel3:#0b1d14;--line:#1a4a32;--line2:#133a2a;--line3:#1f5a3c;
+ --ink:#7dffb0;--ink2:#9fffc6;--mut:#3fae76;--dim:#2a7a52;
+ --grn:#39ff88;--grn2:#7dffb0;--grn3:#1f8a4c;--cyn:#39ffd0;--cyn2:#8affe4;--cyn3:#1f8a74;
+ --yel:#ffb000;--red:#ff3b2f;--red2:#ff7a6a;--red3:#ff7a6a;--vio:#7af0ff;--vio2:#aef6ff;--org:#ff8a00;
+ --paper:#e8e4d8;--pink:#8a2a1a;--pk:#1a1a14;
+ --onacc:#021208;--onyel:#1a1000;--onvio:#021208;--onred:#1a0300;
+ --track:#0e2a1c;--hi:#d6ffe6;
+ --paw:#ffb000;--flow:#39ff88;--vol:#39ffd0;--mon:#020805;
+ --grid:rgba(57,255,136,.10);--grid2:rgba(57,255,136,.22);--mtext:rgba(125,255,176,.5);--sweep:rgba(214,255,230,.85);
+ --btn:#0e3a22;--btny:#4a3300;--onbtn:#7dffb0;--onbtny:#ffb000;
+ --okbg:#082415;--okline:#1f8a4c;--okink:#1f8a4c;--yelbg:#1a1200;--yelline:#5a4000;--redbg:#2a0a06;--redline:#8a2a1a;
+ --admbg:#2a0a06;--admline:#8a2a1a;--segon:#0e2a1c;--bub:#07150d;--hand:#1f4a8a;
+ --prule:#b8b4a6;--pbtn:#dcd8ca;--pbtns:#a8a496;--pbtnb:#c0bcae;--pseen:#dfe4d4;--phi:#ead8d0;--pinkdk:#5a1a0e;
+ --navbg:rgba(3,7,5,.96);--scr:#020805;
+ --cerbg:radial-gradient(circle at 50% 42%,#0a2a18,#010403);
+ --body:'VT323',ui-monospace,monospace;--ser:'VT323',monospace;--hd:'VT323',monospace;--lab:'VT323',monospace;
+ --mfont:400 15px VT323,monospace;--glow:9;
+ --tiers:#2a7a52,#3fae76,#39ff88,#7dffb0,#39ffd0,#8affe4,#7af0ff,#aef6ff,#d6ffe6,#ffe08a,#ffb000,#ff8a00,#ff3b2f}
+[data-theme=phosphor] body{font-size:19px;letter-spacing:.01em}
+[data-theme=phosphor] #scanfx{display:block;background:
+  repeating-linear-gradient(0deg,rgba(0,0,0,.34) 0 1px,transparent 1px 3px);mix-blend-mode:multiply}
+[data-theme=phosphor] #bgfx{background:radial-gradient(ellipse at 50% 45%,rgba(57,255,136,.07),transparent 62%);
+  box-shadow:inset 0 0 160px rgba(0,0,0,.95)}
+[data-theme=phosphor] .card,[data-theme=phosphor] .mi,[data-theme=phosphor] .knob,[data-theme=phosphor] .btn,
+[data-theme=phosphor] .seg,[data-theme=phosphor] .scr{border-radius:2px}
+[data-theme=phosphor] h2,[data-theme=phosphor] h3,[data-theme=phosphor] .brand b,[data-theme=phosphor] .nm,
+[data-theme=phosphor] .sn b,[data-theme=phosphor] .kr output,[data-theme=phosphor] #exBar #exT{
+  text-shadow:0 0 8px currentColor;text-transform:uppercase;letter-spacing:.04em}
+[data-theme=phosphor] .start h2{font-size:30px}
+[data-theme=phosphor] .hd{letter-spacing:.2em;font-size:14px}
+[data-theme=phosphor] .mi em,[data-theme=phosphor] #nav a,[data-theme=phosphor] .rung em{font-size:14px}
+[data-theme=phosphor] .toast b,[data-theme=phosphor] .alarm{font-size:15px;letter-spacing:.14em}
+[data-theme=phosphor] .btn{text-transform:uppercase;letter-spacing:.12em}
+[data-theme=phosphor] .paper{filter:grayscale(.25) contrast(1.08)}
+[data-theme=phosphor] .bar i,[data-theme=phosphor] .qbar i{box-shadow:0 0 12px currentColor}
+[data-theme=phosphor] .rung i{border-radius:0;transform:none;width:12px;height:12px}
+
+/* ==========================================================================
+   IV · AURORA — frosted glass over moving northern lights.
+   ========================================================================== */
+[data-theme=aurora]{
+ --bg:#070b16;--panel:rgba(22,30,52,.55);--panel2:rgba(28,38,64,.55);--panel3:rgba(36,48,78,.6);
+ --line:rgba(150,180,255,.20);--line2:rgba(150,180,255,.13);--line3:rgba(150,180,255,.26);
+ --ink:#eef2ff;--ink2:#cdd6f4;--mut:#9aa6cc;--dim:#6f7aa0;
+ --grn:#4ae0c0;--grn2:#8af0dc;--grn3:#2a9a86;--cyn:#6aa8ff;--cyn2:#a8c8ff;--cyn3:#3a6ab8;
+ --yel:#ffc96b;--red:#ff6b8a;--red2:#ff9ab0;--red3:#ff9ab0;--vio:#b98aff;--vio2:#d4b8ff;--org:#ff9f6b;
+ --paper:#f7f6fb;--pink:#b5246b;--pk:#1a1726;
+ --onacc:#04140f;--onyel:#1a1304;--onvio:#120a1a;--onred:#1a0608;
+ --track:rgba(150,180,255,.14);--hi:#ffffff;
+ --paw:#ffc96b;--flow:#4ae0c0;--vol:#6aa8ff;--mon:rgba(8,12,26,.72);
+ --grid:rgba(180,200,255,.10);--grid2:rgba(180,200,255,.2);--mtext:rgba(238,242,255,.5);--sweep:rgba(255,255,255,.65);
+ --btn:#2f8f9b;--btny:#9d7a2c;--onbtn:#eafcff;--onbtny:#fdf7e8;
+ --okbg:rgba(74,224,192,.12);--okline:rgba(74,224,192,.4);--okink:#1f7a68;
+ --yelbg:rgba(255,201,107,.10);--yelline:rgba(255,201,107,.3);
+ --redbg:rgba(255,107,138,.10);--redline:rgba(255,107,138,.32);
+ --admbg:rgba(255,107,138,.10);--admline:rgba(255,107,138,.32);--segon:rgba(106,168,255,.18);
+ --bub:rgba(20,26,46,.82);--hand:#3a56a8;
+ --prule:#d8d5e4;--pbtn:#eeecf5;--pbtns:#b8b4c8;--pbtnb:#cfcbdc;--pseen:#eaf4f0;--phi:#fae6ee;--pinkdk:#7a1246;
+ --navbg:rgba(10,14,28,.72);--scr:rgba(6,10,22,.7);
+ --cerbg:radial-gradient(circle at 50% 42%,rgba(74,224,192,.18),rgba(7,11,22,1));
+ --body:'Manrope',system-ui,sans-serif;--ser:'Sora',system-ui,sans-serif;--hd:'Sora',sans-serif;--lab:'Manrope',sans-serif;
+ --mfont:600 11px Manrope,sans-serif;--glow:10;
+ --tiers:#7a8aa8,#9aa6cc,#4ae0c0,#8af0dc,#6aa8ff,#a8c8ff,#b98aff,#d4b8ff,#ff9ab0,#ff6b8a,#ff9f6b,#ffc96b,#ffe9a8}
+[data-theme=aurora] #bgfx{background:
+  radial-gradient(75% 45% at 12% 6%,rgba(74,224,192,.85),transparent 62%),
+  radial-gradient(65% 42% at 88% 22%,rgba(185,138,255,.80),transparent 64%),
+  radial-gradient(85% 50% at 50% 96%,rgba(106,168,255,.72),transparent 62%),
+  radial-gradient(50% 34% at 74% 62%,rgba(255,107,138,.45),transparent 62%);
+  filter:blur(44px) saturate(1.2);opacity:.55;animation:aur 26s ease-in-out infinite alternate}
+@keyframes aur{0%{transform:translate3d(0,0,0) scale(1.05)}50%{transform:translate3d(-4%,3%,0) scale(1.18)}100%{transform:translate3d(3%,-3%,0) scale(1.08)}}
+[data-theme=aurora] .card,[data-theme=aurora] .mi,[data-theme=aurora] .knob,[data-theme=aurora] .seg,
+[data-theme=aurora] .scr,[data-theme=aurora] .toast,[data-theme=aurora] #nav,[data-theme=aurora] .sh{
+  backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3)}
+[data-theme=aurora] .card,[data-theme=aurora] .mi{border-radius:18px;box-shadow:0 8px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08)}
+[data-theme=aurora] .btn{border-radius:14px}
+[data-theme=aurora] .btn.go{background:linear-gradient(120deg,#4ae0c0,#6aa8ff);border:0;color:#04121a;
+  box-shadow:0 6px 22px rgba(74,224,192,.32)}
+[data-theme=aurora] .btn.y{background:linear-gradient(120deg,#ffc96b,#ff9f6b);border:0;color:#1a1304}
+[data-theme=aurora] .bar i,[data-theme=aurora] .qbar i{background:linear-gradient(90deg,#4ae0c0,#6aa8ff)}
+[data-theme=aurora] .start h2,[data-theme=aurora] .rk .nm{letter-spacing:-.02em}
+[data-theme=aurora] .hd{letter-spacing:.18em;font-weight:600}
+[data-theme=aurora] .badge{filter:drop-shadow(0 6px 18px rgba(106,168,255,.35))}
+
+/* ==========================================================================
+   V · BREATH — a bioluminescent deep sea that breathes at the patient's rate.
+   ========================================================================== */
+[data-theme=breath]{
+ --bg:#02090e;--panel:#07161c;--panel2:#091d25;--panel3:#0c262f;--line:#13404c;--line2:#0f2d36;--line3:#17505e;
+ --ink:#d9f7f3;--ink2:#a8e6e0;--mut:#6fa8a8;--dim:#4a7a7e;
+ --grn:#2ef0c0;--grn2:#7ef7da;--grn3:#1a9a80;--cyn:#38c6ff;--cyn2:#8fdcff;--cyn3:#1a7aa8;
+ --yel:#ffd36b;--red:#ff4d6d;--red2:#ff869b;--red3:#ff869b;--vio:#b06bff;--vio2:#d0a8ff;--org:#ff9a5a;
+ --paper:#f2f7f6;--pink:#a81247;--pk:#13201f;
+ --onacc:#02140f;--onyel:#1a1304;--onvio:#120a1a;--onred:#1a0608;
+ --track:#0d2a32;--hi:#eafffd;
+ --paw:#ffd36b;--flow:#2ef0c0;--vol:#38c6ff;--mon:#01090d;
+ --grid:rgba(46,240,192,.09);--grid2:rgba(46,240,192,.2);--mtext:rgba(217,247,243,.5);--sweep:rgba(234,255,253,.7);
+ --btn:#15907a;--btny:#9d7a2c;--onbtn:#eafffb;--onbtny:#fdf7e8;
+ --okbg:#06251f;--okline:#1a9a80;--okink:#1a9a80;--yelbg:#1c1708;--yelline:#5a4a1a;--redbg:#260a14;--redline:#7a2038;
+ --admbg:#260a14;--admline:#7a2038;--segon:#0d2a32;--bub:#06171d;--hand:#1f5a8a;
+ --prule:#ccd6d4;--pbtn:#e6edeb;--pbtns:#aab4b2;--pbtnb:#c4cecc;--pseen:#e2f0ec;--phi:#f7e0e6;--pinkdk:#6b0a2a;
+ --navbg:rgba(2,9,14,.9);--scr:#01090d;
+ --cerbg:radial-gradient(circle at 50% 42%,rgba(46,240,192,.16),#01060a);
+ --body:'Outfit',system-ui,sans-serif;--ser:'Unbounded',system-ui,sans-serif;--hd:'Outfit',sans-serif;--lab:'Outfit',sans-serif;
+ --mfont:600 11px Outfit,sans-serif;--glow:12;--breath:4.3s;
+ --tiers:#4a7a7e,#6fa8a8,#2ef0c0,#7ef7da,#38c6ff,#8fdcff,#b06bff,#d0a8ff,#ff869b,#ff4d6d,#ff9a5a,#ffd36b,#fff0b8}
+[data-theme=breath] #bgfx{background:
+  radial-gradient(60% 45% at 50% 8%,rgba(46,240,192,.20),transparent 62%),
+  radial-gradient(70% 50% at 50% 100%,rgba(56,198,255,.18),transparent 60%),
+  radial-gradient(40% 30% at 15% 60%,rgba(176,107,255,.12),transparent 60%);
+  animation:breathe var(--breath,4.3s) ease-in-out infinite}
+@keyframes breathe{0%,100%{opacity:.55;transform:scale(1)}45%{opacity:1;transform:scale(1.1)}}
+[data-theme=breath].alarming #bgfx{background:
+  radial-gradient(70% 50% at 50% 10%,rgba(255,77,109,.30),transparent 62%),
+  radial-gradient(70% 50% at 50% 100%,rgba(255,77,109,.20),transparent 60%);
+  animation-duration:1.1s}
+[data-theme=breath] .card,[data-theme=breath] .mi{border-radius:16px;
+  box-shadow:0 0 0 1px rgba(46,240,192,.05),0 10px 34px rgba(0,0,0,.5)}
+[data-theme=breath] .start{animation:cardbreathe var(--breath,4.3s) ease-in-out infinite}
+@keyframes cardbreathe{0%,100%{box-shadow:0 0 0 1px rgba(46,240,192,.10),0 0 0 rgba(46,240,192,0)}
+ 45%{box-shadow:0 0 0 1px rgba(46,240,192,.35),0 0 34px rgba(46,240,192,.18)}}
+[data-theme=breath] .btn{border-radius:999px}
+[data-theme=breath] .btn.go{background:linear-gradient(120deg,#15907a,#2ef0c0);border:0;color:#02140f;
+  box-shadow:0 0 26px rgba(46,240,192,.30)}
+[data-theme=breath] .start h2,[data-theme=breath] #cer .cn{letter-spacing:-.02em}
+[data-theme=breath] .rk .nm{font-size:19px;letter-spacing:-.02em}
+[data-theme=breath] .brand b{font-size:17px;letter-spacing:.02em}
+[data-theme=breath] .hd{letter-spacing:.2em;font-weight:600}
+[data-theme=breath] .bar i,[data-theme=breath] .qbar i{box-shadow:0 0 14px var(--grn)}
+[data-theme=breath] #nav a.on{text-shadow:0 0 12px var(--grn)}
+[data-theme=breath] .badge{filter:drop-shadow(0 0 14px rgba(46,240,192,.35))}
+[data-theme=breath] .sn b{text-shadow:0 0 10px currentColor}
+
+/* ---------- the picker ---------- */
+.thl{display:flex;flex-direction:column;gap:10px}
+.th{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;padding:16px;border-radius:12px;
+ background:var(--bg);color:var(--ink);font-family:var(--body);border:1px solid var(--line);text-align:left;width:100%;
+ background-image:linear-gradient(135deg,var(--panel),var(--bg) 70%);overflow:hidden}
+.th .rn{font-family:var(--ser)}
+.th .rn{font-family:var(--ser);font-size:20px;color:var(--mut);text-align:center}
+.th b{display:block;font-family:var(--ser);font-size:18px;font-weight:600}
+.th span{display:block;font-size:13.5px;color:var(--mut);margin-top:3px;line-height:1.45}
+.th .sw{display:flex;gap:4px;margin-top:8px}
+.th .sw i{width:16px;height:16px;border-radius:4px;display:block;border:1px solid rgba(255,255,255,.14)}
+.th.on{box-shadow:inset 0 0 0 2px var(--grn)}
+.th b{color:var(--ink)}
+.th .rn{color:var(--yel)}
+.th em{font-style:normal;font-family:var(--lab);font-size:10.5px;letter-spacing:.14em;color:var(--dim);text-transform:uppercase}
 </style></head><body>
+<div id="bgfx"></div><div id="scanfx"></div>
 <div id="toasts" aria-live="polite"></div>
 
 <section class="view" id="v-home" hidden><div class="wrap">
@@ -360,6 +632,8 @@ h2,h3{letter-spacing:-.01em}
 
 <div id="exBar" hidden></div>
 
+<section class="view" id="v-theme" hidden><div class="wrap" id="thBody"></div></section>
+
 <div id="sheet" hidden><div class="sh" id="shBody"></div></div>
 
 <section class="view" id="v-rank" hidden><div class="wrap" id="rkBody"></div></section>
@@ -438,16 +712,16 @@ class VMon{constructor(cv,getSrc,opt){this.cv=cv;this.get=getSrc;this.o=opt||{};
       const tr=this.cur.trace,k=Math.min(tr.t.length-1,this.ci);this.buf.p[this.x]=tr.p[k];this.buf.f[this.x]=tr.f[k];this.buf.v[this.x]=tr.v[k];
       this.ci+=Math.max(1,Math.round(1/pxs/this.cur.dt));this.x=(this.x+1)%this.W;}
     const s=src.sim.m;this.sc={p:Math.max(30,Math.ceil((Math.max(s.ppeak,src.S.peep+5)+6)/10)*10),f:Math.max(60,Math.ceil(Math.max(...src.sim.trace.f.map(Math.abs))/30)*30+15),v:Math.max(400,Math.ceil((Math.max(...src.sim.trace.v)+100)/100)*100)};}
-  draw(){const c=this.ctx,W=this.W,H=this.H,ch=this.o.mini?[['p','Paw','cmH₂O','#ddb05a']]:[['p','Paw','cmH₂O','#ddb05a'],['f','Flow','L/min','#4fc9a6'],['v','Volume','mL','#6fb8ef']];
-    c.fillStyle='#080c0f';c.fillRect(0,0,W,H);const h=H/ch.length;c.font='600 11px "IBM Plex Mono",monospace';
+  draw(){const c=this.ctx,W=this.W,H=this.H,ch=this.o.mini?[['p','Paw','cmH₂O',K.paw]]:[['p','Paw','cmH₂O',K.paw],['f','Flow','L/min',K.flow],['v','Volume','mL',K.vol]];
+    c.fillStyle=K.mon;c.fillRect(0,0,W,H);const h=H/ch.length;c.font=K.mfont||'600 11px "IBM Plex Mono",monospace';
     ch.forEach(([k,lab,u,col],j)=>{const y0=j*h,sc=this.sc[k],bi=k==='f',ymap=v=>bi?y0+h/2-(v/sc)*(h/2-8):y0+h-6-(v/sc)*(h-16);
-      c.strokeStyle='rgba(255,255,255,.07)';c.lineWidth=1;for(let g=0;g<=4;g++){const yy=y0+6+g*(h-12)/4;c.beginPath();c.moveTo(0,yy);c.lineTo(W,yy);c.stroke()}
-      if(bi){c.strokeStyle='rgba(255,255,255,.22)';c.beginPath();c.moveTo(0,y0+h/2);c.lineTo(W,y0+h/2);c.stroke()}
-      c.fillStyle=col;c.fillText(lab+' '+u,8,y0+15);c.fillStyle='rgba(255,255,255,.45)';c.fillText(String(sc),W-30,y0+15);
-      c.strokeStyle=col;c.lineWidth=2;c.lineJoin='round';c.beginPath();let pen=false;const b=this.buf[k];
+      c.shadowBlur=0;c.strokeStyle=K.grid;c.lineWidth=1;for(let g=0;g<=4;g++){const yy=y0+6+g*(h-12)/4;c.beginPath();c.moveTo(0,yy);c.lineTo(W,yy);c.stroke()}
+      if(bi){c.strokeStyle=K.grid2;c.beginPath();c.moveTo(0,y0+h/2);c.lineTo(W,y0+h/2);c.stroke()}
+      c.fillStyle=col;c.fillText(lab+' '+u,8,y0+15);c.fillStyle=K.mtext;c.fillText(String(sc),W-30,y0+15);
+      c.strokeStyle=col;c.lineWidth=2;c.shadowColor=col;c.shadowBlur=K.glow||0;c.lineJoin='round';c.beginPath();let pen=false;const b=this.buf[k];
       for(let x=0;x<W;x++){const gap=(x-this.x+W)%W;if(gap<14||isNaN(b[x])){pen=false;continue}const y=ymap(b[x]);if(!pen){c.moveTo(x,y);pen=true}else c.lineTo(x,y)}c.stroke();
-      if(j<ch.length-1){c.strokeStyle='rgba(255,255,255,.12)';c.beginPath();c.moveTo(0,y0+h);c.lineTo(W,y0+h);c.stroke()}});
-    c.fillStyle='rgba(255,255,255,.5)';c.fillRect(this.x,0,2,H);}}
+      if(j<ch.length-1){c.strokeStyle=K.grid2;c.beginPath();c.moveTo(0,y0+h);c.lineTo(W,y0+h);c.stroke()}});
+    c.shadowBlur=0;c.fillStyle=K.sweep;c.fillRect(this.x,0,2,H);}}
 
 
 /* ---------- core: helpers, store, router, rank ---------- */
@@ -480,6 +754,26 @@ const TIERS=[
  {n:'Master Intensivist',r:2950,c:'#b85f4a',need:{skill:88,cases:600,hard:[100,0.9]}},
  {n:'Legend',r:3200,c:'#c9a227',need:{skill:92,cases:800,hard:[100,0.95],exam:1}}];
 const HARD=2400;
+TIERS.forEach(t=>t.c0=t.c);
+
+/* ---------- themes: every colour lives in CSS; JS reads it into K ---------- */
+const K={};
+const KKEYS=['bg','panel','panel2','panel3','line','line2','line3','ink','ink2','mut','dim','grn','grn2','grn3','cyn','cyn2','cyn3',
+ 'yel','red','red2','red3','vio','vio2','org','paper','pink','pk','onacc','onyel','onvio','onred','track','hi','paw','flow','vol','mon',
+ 'grid','grid2','mtext','sweep','mfont'];
+const THEMES=[
+ {id:'atlas',n:'Atlas',k:'I',s:'An engraved anatomy atlas. Aged paper, sepia ink, oxblood and Prussian blue, hatched bars, and a monitor drawn like a kymograph drum.'},
+ {id:'obsidian',n:'Obsidian',k:'II',s:'A watch dial at midnight. Black guilloché, gold leaf on Bodoni numerals, engraved Cinzel capitals, and tiers cast in metals.'},
+ {id:'phosphor',n:'Phosphor',k:'III',s:'The 1985 ICU monitor. Green phosphor glow, scanlines, curved glass, amber alarms, and a slip printed on a dot-matrix.'},
+ {id:'aurora',n:'Aurora',k:'IV',s:'Frosted glass over moving northern lights. Iridescent buttons, a translucent monitor, and the sky shifting behind every card.'},
+ {id:'breath',n:'Breath',k:'V',s:'A bioluminescent deep sea that breathes. The whole app inhales and exhales at your ventilator rate, and alarms ripple red through the water.'},
+ {id:'standard',n:'Standard',k:'',s:'The current look.'}];
+function themeRead(){const cs=getComputedStyle(document.documentElement);KKEYS.forEach(k=>K[k]=cs.getPropertyValue('--'+k).trim());
+  K.glow=parseFloat(cs.getPropertyValue('--glow'))||0;
+  const tl=cs.getPropertyValue('--tiers').trim().split(',').map(x=>x.trim()).filter(Boolean);
+  TIERS.forEach((t,i)=>t.c=tl.length===TIERS.length?tl[i]:t.c0)}
+function setTheme(id,keep){const t=THEMES.find(x=>x.id===id)?id:'standard';document.documentElement.dataset.theme=t;
+  if(!keep){P.theme=t;save()}themeRead();const mc=document.querySelector('meta[name=theme-color]');if(mc)mc.content=K.bg||'#070a0c'}
 const casesPlayed=()=>P.hist.length+(P.histOld||0);
 const minSkill=()=>Math.min(...SKILLS.map(s=>skillOf(s[0])));
 function hardAcc(n){const h=P.hist.filter(x=>x.diff>=HARD).slice(-n);return h.length<n?{acc:0,have:h.length}:{acc:h.reduce((a,x)=>a+x.score,0)/n,have:n}}
@@ -526,8 +820,8 @@ function weakSpot(){return SKILLS.filter(x=>P.skills[x[0]]&&P.skills[x[0]].n>=3)
 const VIEWS={};let curView=null;
 function view(name,fn){VIEWS[name]=fn}
 function go(h){if(location.hash!==h)location.hash=h;else route()}
-const NAVOF={sim:'vhub',vhub:'vhub',vcases:'vhub',ghub:'ghub',lab:'ghub',slip:'ghub',mission:'ghub',det:'ghub',gcases:'ghub'};
-function route(){const [name,...args]=(location.hash.slice(1)||'home').split('/');const key=VIEWS[name]?name:'home';
+const NAVOF={theme:'home',sim:'vhub',vhub:'vhub',vcases:'vhub',ghub:'ghub',lab:'ghub',slip:'ghub',mission:'ghub',det:'ghub',gcases:'ghub'};
+function route(){document.documentElement.classList.remove('alarming');const [name,...args]=(location.hash.slice(1)||'home').split('/');const key=VIEWS[name]?name:'home';
   if(GUIDE.active)GUIDE.stop(true);
   
   curView=key;if(key==='mission'){VIEWS[key](...args.map(decodeURIComponent))}
@@ -612,6 +906,8 @@ function simRun(){const S=VS.S;S.pbw=pbwOf(S.h,S.sex);VS.sim=vsim(S,VS.Pt);const
   const A=vAlarms(m,S).filter(a=>!/Plateau|Driving|Auto-PEEP/.test(a[1])||(/Plateau|Driving/.test(a[1])&&VS.held.insp)||(/Auto/.test(a[1])&&VS.held.exp)).filter(a=>!/pH/.test(a[1]));
   $('#sAl').innerHTML=A.length?A.slice(0,2).map(a=>`<span class="${a[0]}">${esc(a[1]).toUpperCase()}</span>`).join(''):'<span class="okk">NO ALARMS</span>';
   $('#sPbw').textContent=`PBW ${S.pbw} kg · 6 mL/kg = ${Math.round(S.pbw*6)} · 8 mL/kg = ${Math.round(S.pbw*8)}`;
+  document.documentElement.style.setProperty('--breath',(60/Math.max(4,m.rr||14)).toFixed(2)+'s');
+  document.documentElement.classList.toggle('alarming',A.some(a=>a[0]==='bad'));
   renderGas();renderGoals();if(VS.onRun)VS.onRun(m);if(GUIDE.active)GUIDE.tick()}
 function renderGas(){const g=VS.gas,el=$('#sGas');if(!g){el.innerHTML='<div class="gempty">No gas sent yet. Change settings, then press <b>Send gas</b>.</div>';return}
   const old=VS.gasKey!==simKey();const c=(v,b)=>b?' al':'';
@@ -640,7 +936,7 @@ const VMISSIONS=[
  load:{title:'V1 · Meet the monitor',sub:'Post-op, normal lungs',pk:'normal',S:{mode:'VC',vt:480,rr:14,peep:5,fio2:0.4,ti:1.0,h:172,sex:'M'},lock:['vt','rr','peep','fio2','ti','pinsp','ps','mode']},
  steps:[
  {say:'This is a ventilator screen. You will learn it one piece at a time. <b>Nothing can go wrong here.</b>',wait:'next'},
- {target:'#sCv',hand:false,say:'Three waveforms sweep left to right, one breath at a time. <b style="color:#d9a94c">Yellow is pressure</b> in the airway, <b style="color:#4fc9a6">green is flow</b> in and out, <b style="color:#6fb8ef">blue is volume</b>.',wait:'next'},
+ {target:'#sCv',hand:false,say:'Three waveforms sweep left to right, one breath at a time. <b style="color:var(--paw)">Yellow is pressure</b> in the airway, <b style="color:var(--flow)">green is flow</b> in and out, <b style="color:var(--vol)">blue is volume</b>.',wait:'next'},
  {target:'#n-ppeak',say:'<b>Peak pressure</b>: the highest pressure in each breath. It rises when the airway is narrow OR the lung is stiff. Keep it under 40.',wait:'next'},
  {target:'#n-vte',say:'<b>VTe</b> is the volume that came back out, in mL, and per kg of predicted body weight underneath.',wait:'next'},
  {target:'#sSpo2',say:'<b>SpO₂</b> comes from the pulse oximeter and is live. Everything else about the blood needs a gas.',wait:'next'},
@@ -794,56 +1090,56 @@ function labRun(){const m=LB.m=gasOf(LB.g);
 function artSeesaw(m){const tilt=Math.max(-14,Math.min(14,(7.4-m.ph)*70));const co2r=12+m.pco2*0.42,hr=10+m.hco3*0.75;
   const x=Math.max(30,Math.min(330,30+(m.ph-6.9)/0.8*300));
   return `<svg viewBox="0 -14 360 264" width="100%" height="244" role="img" aria-label="Seesaw. pH ${m.ph}, CO2 ${m.pco2}, bicarbonate ${m.hco3}">
-   <rect x="30" y="18" width="300" height="10" rx="5" fill="#161f24"/><rect x="${30+(7.35-6.9)/0.8*300}" y="18" width="${0.1/0.8*300}" height="10" fill="#18744a"/>
-   <path d="M${x} 10 V34" stroke="#fff" stroke-width="3"/><text x="${x}" y="6" fill="${m.ph<7.35?'#d9564f':m.ph>7.45?'#8ec6ef':'#3fb79b'}" font-size="15" font-weight="700" font-family="IBM Plex Sans Condensed" text-anchor="middle">pH ${m.ph.toFixed(2)}</text>
-   <text x="30" y="46" fill="#6d7a80" font-size="10" font-family="IBM Plex Sans Condensed">6.9</text><text x="330" y="46" fill="#6d7a80" font-size="10" font-family="IBM Plex Sans Condensed" text-anchor="end">7.7</text>
-   <g transform="translate(180,160) rotate(${tilt})"><rect x="-150" y="-5" width="300" height="10" rx="5" fill="#e7edf0"/>
-    <circle cx="-110" cy="${-co2r-5}" r="${co2r}" fill="#5aa9e6"/><text x="-110" y="${-co2r-2}" fill="#04120f" font-size="12" font-weight="700" font-family="IBM Plex Sans Condensed" text-anchor="middle">CO₂</text><text x="-110" y="${-co2r+12}" fill="#04120f" font-size="11" font-family="IBM Plex Sans Condensed" text-anchor="middle">${m.pco2}</text>
-    <circle cx="110" cy="${-hr-5}" r="${hr}" fill="#d9a94c"/><text x="110" y="${-hr-1}" fill="#1a1304" font-size="11" font-weight="700" font-family="IBM Plex Sans Condensed" text-anchor="middle">HCO₃</text><text x="110" y="${-hr+11}" fill="#1a1304" font-size="11" font-family="IBM Plex Sans Condensed" text-anchor="middle">${m.hco3}</text></g>
-   <path d="M180 158 L156 215 H204 Z" fill="#e7edf0"/><rect x="140" y="215" width="80" height="8" rx="4" fill="#e7edf0"/>
-   <text x="70" y="240" fill="#5aa9e6" font-size="11" font-family="IBM Plex Sans Condensed">ACID · lungs</text><text x="330" y="240" fill="#d9a94c" font-size="11" font-family="IBM Plex Sans Condensed" text-anchor="end">BASE · kidneys</text></svg>`}
+   <rect x="30" y="18" width="300" height="10" rx="5" fill="${K.track}"/><rect x="${30+(7.35-6.9)/0.8*300}" y="18" width="${0.1/0.8*300}" height="10" fill="${K.grn3}"/>
+   <path d="M${x} 10 V34" stroke="${K.hi}" stroke-width="3"/><text x="${x}" y="6" fill="${m.ph<7.35?K.red:m.ph>7.45?K.cyn2:K.grn}" font-size="15" font-weight="700" font-family="IBM Plex Sans Condensed" text-anchor="middle">pH ${m.ph.toFixed(2)}</text>
+   <text x="30" y="46" fill="${K.dim}" font-size="10" font-family="IBM Plex Sans Condensed">6.9</text><text x="330" y="46" fill="${K.dim}" font-size="10" font-family="IBM Plex Sans Condensed" text-anchor="end">7.7</text>
+   <g transform="translate(180,160) rotate(${tilt})"><rect x="-150" y="-5" width="300" height="10" rx="5" fill="${K.ink}"/>
+    <circle cx="-110" cy="${-co2r-5}" r="${co2r}" fill="${K.cyn}"/><text x="-110" y="${-co2r-2}" fill="${K.onacc}" font-size="12" font-weight="700" font-family="IBM Plex Sans Condensed" text-anchor="middle">CO₂</text><text x="-110" y="${-co2r+12}" fill="${K.onacc}" font-size="11" font-family="IBM Plex Sans Condensed" text-anchor="middle">${m.pco2}</text>
+    <circle cx="110" cy="${-hr-5}" r="${hr}" fill="${K.yel}"/><text x="110" y="${-hr-1}" fill="${K.onyel}" font-size="11" font-weight="700" font-family="IBM Plex Sans Condensed" text-anchor="middle">HCO₃</text><text x="110" y="${-hr+11}" fill="${K.onyel}" font-size="11" font-family="IBM Plex Sans Condensed" text-anchor="middle">${m.hco3}</text></g>
+   <path d="M180 158 L156 215 H204 Z" fill="${K.ink}"/><rect x="140" y="215" width="80" height="8" rx="4" fill="${K.ink}"/>
+   <text x="70" y="240" fill="${K.cyn}" font-size="11" font-family="IBM Plex Sans Condensed">ACID · lungs</text><text x="330" y="240" fill="${K.yel}" font-size="11" font-family="IBM Plex Sans Condensed" text-anchor="end">BASE · kidneys</text></svg>`}
 function artTime(m,g){const pts=[];for(let h=0;h<=96;h+=4){const mm=gasOf(Object.assign({},g,{hours:h}));pts.push([30+h/96*310,230-(mm.ph-6.8)/0.9*200])}
   const now=30+Math.min(96,g.hours)/96*310,ny=230-(m.ph-6.8)/0.9*200;
   return `<svg viewBox="0 0 360 250" width="100%" height="236" role="img" aria-label="pH over 96 hours, now ${m.ph}">
-   <rect x="30" y="${230-(7.45-6.8)/0.9*200}" width="310" height="${0.1/0.9*200}" fill="#3fb79b" fill-opacity=".10"/>
-   <text x="34" y="${230-(7.45-6.8)/0.9*200-4}" fill="#3fb79b" font-size="10" font-family="IBM Plex Sans Condensed">normal 7.35–7.45</text>
-   <path d="M30 20 V230 H345" fill="none" stroke="#232e33"/>
-   <path d="M${pts.map(p=>p[0].toFixed(0)+' '+p[1].toFixed(0)).join(' L')}" fill="none" stroke="#d9a94c" stroke-width="2.4" transform="translate(0,0)" style="transition:all .3s"/>
-   <path d="M${now} 20 V230" stroke="#d9a94c" stroke-opacity=".5" stroke-dasharray="3 3"/><circle cx="${now}" cy="${ny}" r="7" fill="#d9a94c"/><circle cx="${now}" cy="${ny}" r="12" fill="none" stroke="#d9a94c" stroke-opacity=".4"/>
-   ${[0,24,48,72,96].map(h=>`<text x="${30+h/96*310}" y="246" fill="#6d7a80" font-size="10" font-family="IBM Plex Sans Condensed" text-anchor="middle">${h?h+'h':'0'}</text>`).join('')}
-   <text x="345" y="${ny-12}" fill="#d9a94c" font-size="12" font-weight="700" font-family="IBM Plex Sans Condensed" text-anchor="end">pH ${m.ph.toFixed(2)}</text>
-   <text x="345" y="${ny+4}" fill="#6d7a80" font-size="10" font-family="IBM Plex Sans Condensed" text-anchor="end">kidneys ${Math.round(m.kid*100)}% of the way</text></svg>`}
+   <rect x="30" y="${230-(7.45-6.8)/0.9*200}" width="310" height="${0.1/0.9*200}" fill="${K.grn}" fill-opacity=".10"/>
+   <text x="34" y="${230-(7.45-6.8)/0.9*200-4}" fill="${K.grn}" font-size="10" font-family="IBM Plex Sans Condensed">normal 7.35–7.45</text>
+   <path d="M30 20 V230 H345" fill="none" stroke="${K.line3}"/>
+   <path d="M${pts.map(p=>p[0].toFixed(0)+' '+p[1].toFixed(0)).join(' L')}" fill="none" stroke="${K.yel}" stroke-width="2.4" transform="translate(0,0)" style="transition:all .3s"/>
+   <path d="M${now} 20 V230" stroke="${K.yel}" stroke-opacity=".5" stroke-dasharray="3 3"/><circle cx="${now}" cy="${ny}" r="7" fill="${K.yel}"/><circle cx="${now}" cy="${ny}" r="12" fill="none" stroke="${K.yel}" stroke-opacity=".4"/>
+   ${[0,24,48,72,96].map(h=>`<text x="${30+h/96*310}" y="246" fill="${K.dim}" font-size="10" font-family="IBM Plex Sans Condensed" text-anchor="middle">${h?h+'h':'0'}</text>`).join('')}
+   <text x="345" y="${ny-12}" fill="${K.yel}" font-size="12" font-weight="700" font-family="IBM Plex Sans Condensed" text-anchor="end">pH ${m.ph.toFixed(2)}</text>
+   <text x="345" y="${ny+4}" fill="${K.dim}" font-size="10" font-family="IBM Plex Sans Condensed" text-anchor="end">kidneys ${Math.round(m.kid*100)}% of the way</text></svg>`}
 function artIons(m){const sc=1.55,base=300;const h=v=>v*sc;
   const agH=h(m.agc<0?0:m.ag),hH=h(m.hco3),clH=h(m.cl);
   return `<svg viewBox="0 0 360 320" width="100%" height="300" role="img" aria-label="Cations sodium ${m.na}. Anions chloride ${m.cl}, bicarbonate ${m.hco3}, gap ${m.ag}">
-   <text x="95" y="12" fill="#6d7a80" font-size="11" font-family="IBM Plex Sans Condensed" text-anchor="middle">CATIONS +</text><text x="250" y="12" fill="#6d7a80" font-size="11" font-family="IBM Plex Sans Condensed" text-anchor="middle">ANIONS −</text>
-   <rect x="45" y="${base-h(m.na)}" width="100" height="${h(m.na)}" rx="4" fill="#5aa9e6" fill-opacity=".85"/>
-   <text x="95" y="${base-h(m.na)/2}" fill="#04120f" font-size="15" font-weight="700" font-family="IBM Plex Sans Condensed" text-anchor="middle">Na⁺</text><text x="95" y="${base-h(m.na)/2+16}" fill="#04120f" font-size="13" font-family="IBM Plex Sans Condensed" text-anchor="middle">${m.na}</text>
-   <rect x="200" y="${base-clH-hH-agH}" width="100" height="${agH}" rx="4" fill="#8b8ad0"/><text x="250" y="${base-clH-hH-agH/2+4}" fill="#0d0a24" font-size="11" font-weight="700" font-family="IBM Plex Sans Condensed" text-anchor="middle">GAP ${m.ag}</text>
-   <rect x="200" y="${base-clH-hH}" width="100" height="${hH}" rx="4" fill="#d9a94c"/><text x="250" y="${base-clH-hH/2+4}" fill="#1a1304" font-size="11" font-weight="700" font-family="IBM Plex Sans Condensed" text-anchor="middle">HCO₃ ${m.hco3}</text>
-   <rect x="200" y="${base-clH}" width="100" height="${clH}" rx="4" fill="#3fb79b" fill-opacity=".85"/><text x="250" y="${base-clH/2}" fill="#04130e" font-size="15" font-weight="700" font-family="IBM Plex Sans Condensed" text-anchor="middle">Cl⁻</text><text x="250" y="${base-clH/2+16}" fill="#04130e" font-size="13" font-family="IBM Plex Sans Condensed" text-anchor="middle">${m.cl}</text>
-   ${m.agc-m.ag>1?`<rect x="196" y="${base-clH-hH-agH-h(m.agc-m.ag)}" width="108" height="${h(m.agc-m.ag)}" rx="3" fill="none" stroke="#8b8ad0" stroke-dasharray="3 3"/><text x="310" y="${base-clH-hH-agH-2}" fill="#a3a0d8" font-size="10" font-family="IBM Plex Sans Condensed">+${r1(m.agc-m.ag)} albumin</text>`:''}
-   <text x="180" y="316" fill="#6d7a80" font-size="10" font-family="IBM Plex Sans Condensed" text-anchor="middle">corrected gap ${m.agc}${m.dr?' · delta ratio '+(m.dr>=9?'very high':m.dr):''}</text></svg>`}
-function artOxy(m,g){const sc=0.62,base=250;const bar=(x,v,c,l,tc)=>`<rect x="${x}" y="${base-v*sc}" width="86" height="${v*sc}" rx="4" fill="${c}"/><text x="${x+43}" y="${base-v*sc-8}" fill="#e7edf0" font-size="17" font-weight="700" font-family="IBM Plex Sans Condensed" text-anchor="middle">${Math.round(v)}</text><text x="${x+43}" y="${base-8}" fill="${tc}" font-size="10" font-weight="700" font-family="IBM Plex Sans Condensed" text-anchor="middle">${l}</text>`;
+   <text x="95" y="12" fill="${K.dim}" font-size="11" font-family="IBM Plex Sans Condensed" text-anchor="middle">CATIONS +</text><text x="250" y="12" fill="${K.dim}" font-size="11" font-family="IBM Plex Sans Condensed" text-anchor="middle">ANIONS −</text>
+   <rect x="45" y="${base-h(m.na)}" width="100" height="${h(m.na)}" rx="4" fill="${K.cyn}" fill-opacity=".85"/>
+   <text x="95" y="${base-h(m.na)/2}" fill="${K.onacc}" font-size="15" font-weight="700" font-family="IBM Plex Sans Condensed" text-anchor="middle">Na⁺</text><text x="95" y="${base-h(m.na)/2+16}" fill="${K.onacc}" font-size="13" font-family="IBM Plex Sans Condensed" text-anchor="middle">${m.na}</text>
+   <rect x="200" y="${base-clH-hH-agH}" width="100" height="${agH}" rx="4" fill="${K.vio}"/><text x="250" y="${base-clH-hH-agH/2+4}" fill="${K.onvio}" font-size="11" font-weight="700" font-family="IBM Plex Sans Condensed" text-anchor="middle">GAP ${m.ag}</text>
+   <rect x="200" y="${base-clH-hH}" width="100" height="${hH}" rx="4" fill="${K.yel}"/><text x="250" y="${base-clH-hH/2+4}" fill="${K.onyel}" font-size="11" font-weight="700" font-family="IBM Plex Sans Condensed" text-anchor="middle">HCO₃ ${m.hco3}</text>
+   <rect x="200" y="${base-clH}" width="100" height="${clH}" rx="4" fill="${K.grn}" fill-opacity=".85"/><text x="250" y="${base-clH/2}" fill="${K.onacc}" font-size="15" font-weight="700" font-family="IBM Plex Sans Condensed" text-anchor="middle">Cl⁻</text><text x="250" y="${base-clH/2+16}" fill="${K.onacc}" font-size="13" font-family="IBM Plex Sans Condensed" text-anchor="middle">${m.cl}</text>
+   ${m.agc-m.ag>1?`<rect x="196" y="${base-clH-hH-agH-h(m.agc-m.ag)}" width="108" height="${h(m.agc-m.ag)}" rx="3" fill="none" stroke="${K.vio}" stroke-dasharray="3 3"/><text x="310" y="${base-clH-hH-agH-2}" fill="${K.vio2}" font-size="10" font-family="IBM Plex Sans Condensed">+${r1(m.agc-m.ag)} albumin</text>`:''}
+   <text x="180" y="316" fill="${K.dim}" font-size="10" font-family="IBM Plex Sans Condensed" text-anchor="middle">corrected gap ${m.agc}${m.dr?' · delta ratio '+(m.dr>=9?'very high':m.dr):''}</text></svg>`}
+function artOxy(m,g){const sc=0.62,base=250;const bar=(x,v,c,l,tc)=>`<rect x="${x}" y="${base-v*sc}" width="86" height="${v*sc}" rx="4" fill="${c}"/><text x="${x+43}" y="${base-v*sc-8}" fill="${K.ink}" font-size="17" font-weight="700" font-family="IBM Plex Sans Condensed" text-anchor="middle">${Math.round(v)}</text><text x="${x+43}" y="${base-8}" fill="${tc}" font-size="10" font-weight="700" font-family="IBM Plex Sans Condensed" text-anchor="middle">${l}</text>`;
   const insp=g.fio2*713;
   return `<svg viewBox="0 0 350 270" width="100%" height="258" role="img" aria-label="Inspired ${Math.round(insp)}, alveolar ${m.PA}, arterial ${m.pao2}, A-a gradient ${m.aa}">
-   <path d="M10 250 H340" stroke="#232e33"/>
-   ${bar(20,insp,'#5aa9e6','AIR IN','#04120f')}${bar(125,m.PA,'#2f93bb','ALVEOLUS','#04120f')}${bar(230,m.pao2,m.pao2<60?'#d9564f':'#7ac6a0','ARTERY','#04130e')}
-   <path d="M222 ${base-m.PA*sc} V${base-m.pao2*sc-6}" stroke="#d9564f" stroke-width="2" stroke-dasharray="4 3"/><path d="M216 ${base-m.pao2*sc-12} L222 ${base-m.pao2*sc-2} L228 ${base-m.pao2*sc-12}" fill="none" stroke="#d9564f" stroke-width="2"/>
-   <text x="236" y="${base-m.PA*sc+16}" fill="#e0736c" font-size="12" font-weight="700" font-family="IBM Plex Sans Condensed">A–a ${m.aa}</text>
-   <text x="236" y="${base-m.PA*sc+30}" fill="#e0736c" font-size="10" font-family="IBM Plex Sans Condensed">${m.aa>25?'too big: shunt or V/Q':'normal'}</text>
-   <text x="112" y="${base-insp*sc+20}" fill="#6d7a80" font-size="10" font-family="IBM Plex Sans Condensed">−CO₂</text>
-   <text x="175" y="266" fill="#6d7a80" font-size="10" font-family="IBM Plex Sans Condensed" text-anchor="middle">P/F ${m.pf} · SpO₂ ${Math.round(m.spo2)}%</text></svg>`}
+   <path d="M10 250 H340" stroke="${K.line3}"/>
+   ${bar(20,insp,K.cyn,'AIR IN',K.onacc)}${bar(125,m.PA,K.cyn3,'ALVEOLUS',K.onacc)}${bar(230,m.pao2,m.pao2<60?K.red:K.grn2,'ARTERY',K.onacc)}
+   <path d="M222 ${base-m.PA*sc} V${base-m.pao2*sc-6}" stroke="${K.red}" stroke-width="2" stroke-dasharray="4 3"/><path d="M216 ${base-m.pao2*sc-12} L222 ${base-m.pao2*sc-2} L228 ${base-m.pao2*sc-12}" fill="none" stroke="${K.red}" stroke-width="2"/>
+   <text x="236" y="${base-m.PA*sc+16}" fill="${K.red2}" font-size="12" font-weight="700" font-family="IBM Plex Sans Condensed">A–a ${m.aa}</text>
+   <text x="236" y="${base-m.PA*sc+30}" fill="${K.red2}" font-size="10" font-family="IBM Plex Sans Condensed">${m.aa>25?'too big: shunt or V/Q':'normal'}</text>
+   <text x="112" y="${base-insp*sc+20}" fill="${K.dim}" font-size="10" font-family="IBM Plex Sans Condensed">−CO₂</text>
+   <text x="175" y="266" fill="${K.dim}" font-size="10" font-family="IBM Plex Sans Condensed" text-anchor="middle">P/F ${m.pf} · SpO₂ ${Math.round(m.spo2)}%</text></svg>`}
 function artMap(m){const X=p=>20+Math.min(100,p)/100*320, Y=h=>230-Math.min(45,h)/45*210;
   const iso=ph=>{const a=[];for(let p=10;p<=100;p+=10){const h=0.03*p*Math.pow(10,ph-6.1);if(h<=45)a.push([X(p),Y(h)])}return a.map(q=>q[0].toFixed(0)+' '+q[1].toFixed(0)).join(' L')};
   return `<svg viewBox="0 0 360 250" width="100%" height="236" role="img" aria-label="Acid-base map, CO2 ${m.pco2} against bicarbonate ${m.hco3}, pH ${m.ph}">
-   <path d="M20 20 V230 H340" fill="none" stroke="#232e33"/>
-   ${[[7.0,'#d9564f'],[7.2,'#cf8a63'],[7.4,'#e7edf0'],[7.6,'#5aa9e6']].map(([p,c])=>`<path d="M${iso(p)}" fill="none" stroke="${c}" stroke-opacity=".55" stroke-dasharray="${p===7.4?'':'3 4'}"/>`).join('')}
-   <rect x="${X(35)}" y="${Y(26)}" width="${X(45)-X(35)}" height="${Y(22)-Y(26)}" fill="none" stroke="#3fb79b"/>
-   <text x="${X(42)}" y="16" fill="#cfd8dc" font-size="10" font-family="IBM Plex Sans Condensed">pH 7.4</text>
-   <text x="26" y="36" fill="#8ec6ef" font-size="10" font-family="IBM Plex Sans Condensed" letter-spacing="1">ALKALAEMIA</text><text x="334" y="222" fill="#e0736c" font-size="10" font-family="IBM Plex Sans Condensed" letter-spacing="1" text-anchor="end">ACIDAEMIA</text>
-   <circle cx="${X(m.pco2)}" cy="${Y(m.hco3)}" r="8" fill="#d9a94c"/><circle cx="${X(m.pco2)}" cy="${Y(m.hco3)}" r="13" fill="none" stroke="#d9a94c" stroke-opacity=".45"/>
-   <text x="175" y="248" fill="#6d7a80" font-size="10" font-family="IBM Plex Sans Condensed" text-anchor="middle">PaCO₂ →</text><text x="10" y="125" fill="#6d7a80" font-size="10" font-family="IBM Plex Sans Condensed" transform="rotate(-90 10 125)" text-anchor="middle">HCO₃ →</text></svg>`}
+   <path d="M20 20 V230 H340" fill="none" stroke="${K.line3}"/>
+   ${[[7.0,K.red],[7.2,K.org],[7.4,K.ink],[7.6,K.cyn]].map(([p,c])=>`<path d="M${iso(p)}" fill="none" stroke="${c}" stroke-opacity=".55" stroke-dasharray="${p===7.4?'':'3 4'}"/>`).join('')}
+   <rect x="${X(35)}" y="${Y(26)}" width="${X(45)-X(35)}" height="${Y(22)-Y(26)}" fill="none" stroke="${K.grn}"/>
+   <text x="${X(42)}" y="16" fill="${K.ink2}" font-size="10" font-family="IBM Plex Sans Condensed">pH 7.4</text>
+   <text x="26" y="36" fill="${K.cyn2}" font-size="10" font-family="IBM Plex Sans Condensed" letter-spacing="1">ALKALAEMIA</text><text x="334" y="222" fill="${K.red2}" font-size="10" font-family="IBM Plex Sans Condensed" letter-spacing="1" text-anchor="end">ACIDAEMIA</text>
+   <circle cx="${X(m.pco2)}" cy="${Y(m.hco3)}" r="8" fill="${K.yel}"/><circle cx="${X(m.pco2)}" cy="${Y(m.hco3)}" r="13" fill="none" stroke="${K.yel}" stroke-opacity=".45"/>
+   <text x="175" y="248" fill="${K.dim}" font-size="10" font-family="IBM Plex Sans Condensed" text-anchor="middle">PaCO₂ →</text><text x="10" y="125" fill="${K.dim}" font-size="10" font-family="IBM Plex Sans Condensed" transform="rotate(-90 10 125)" text-anchor="middle">HCO₃ →</text></svg>`}
 
 /* Every field on the Radiometer ABL800/835 slip used in the SGRH ICUs.
    Each entry: k key, l label as printed, u unit, n normal range, sec section,
@@ -1028,12 +1324,12 @@ const SLIP={head:['RADIOMETER ABL800 FLEX','ABL835 ICU · PATIENT REPORT','06:57
   mode:['CMV',''],vt:['420','mL'],ti:['0.70','s'],rr:['20','/min'],peep:['6','cmH₂O'],etco2:['36','mmHg']}};
 const FIELD=k=>SLIP_FIELDS.find(f=>f.k===k);
 function slipRender(hi){const byS={};SLIP_FIELDS.forEach(f=>(byS[f.sec]=byS[f.sec]||[]).push(f));
-  let n=0;const out=[`<div class="ph">${SLIP.head[0]}</div><div class="pmeta"><span>${SLIP.head[1]}</span><span>${SLIP.head[2]}</span></div><div class="pmeta" style="border-bottom:1px solid #1c1b18;padding-bottom:6px"><span>${SLIP.head[3]}</span><span>${SLIP.head[4]}</span></div>`];
+  let n=0;const out=[`<div class="ph">${SLIP.head[0]}</div><div class="pmeta"><span>${SLIP.head[1]}</span><span>${SLIP.head[2]}</span></div><div class="pmeta" style="border-bottom:1px solid var(--pk);padding-bottom:6px"><span>${SLIP.head[3]}</span><span>${SLIP.head[4]}</span></div>`];
   SLIP_SECTIONS.forEach(S=>{n++;if(S.id==='vent')return;out.push(`<div class="psec"><i>${n}</i>${S.t}</div>`);
     (byS[S.id]||[]).forEach(f=>{const v=SLIP.v[f.k]||['',''],fl=v[3],seen=P.fields[f.k];
       out.push(`<button class="prow ${hi===f.k?'hi':''} ${seen&&hi!==f.k?'seen':''}" data-f="${f.k}"><span>${fl==='hi'?'↑ ':fl==='lo'?'↓ ':''}${esc(f.l)}</span><b>${esc(v[0])}</b><em>${esc(v[1]||'')}${v[2]?'<br>'+esc(v[2]):''}</em></button>`)})});
   out.push(`<div class="hand"><span style="grid-column:1/-1;font-family:'IBM Plex Mono',monospace;font-size:11px;color:#555;letter-spacing:.08em">${n} · WRITTEN ON THE SLIP</span>`);
-  (byS.vent||[]).forEach(f=>out.push(`<button class="prow" data-f="${f.k}" style="display:block;border:0;font:inherit;color:#22306e;min-height:30px">${esc(f.l)}</button>`));
+  (byS.vent||[]).forEach(f=>out.push(`<button class="prow" data-f="${f.k}" style="display:block;border:0;font:inherit;color:var(--hand);min-height:30px">${esc(f.l)}</button>`));
   out.push('</div>');return out.join('')}
 function slipSheet(k){const f=FIELD(k),v=SLIP.v[k]||['',''];if(!f)return;P.fields[k]=1;save();
   const tabs=[['what','WHAT'],['causes','CAUSES'],['act','DO'],['trap','TRAP']].filter(t=>t[0]!=='causes'||f.hi||f.lo).filter(t=>t[0]!=='trap'||f.trap);
@@ -1248,7 +1544,7 @@ function badge(t,size){const T=TIERS[t],c=T.c,lg=t===TIERS.length-1,stars=Math.f
    <defs><linearGradient id="bg${t}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".35"/><stop offset="1" stop-color="${c}" stop-opacity=".05"/></linearGradient>
    <clipPath id="cp${t}"><path d="M48 4 L90 28 V80 L48 104 L6 80 V28 Z"/></clipPath></defs>
    ${lg?`<path d="M48 0 L94 26 V82 L48 108 L2 82 V26 Z" fill="none" stroke="${c}" stroke-opacity=".5" stroke-width="2"/>`:''}
-   <path d="M48 4 L90 28 V80 L48 104 L6 80 V28 Z" fill="#0d1317" stroke="${c}" stroke-width="${t>=6?4:3}"/>
+   <path d="M48 4 L90 28 V80 L48 104 L6 80 V28 Z" fill="${K.panel}" stroke="${c}" stroke-width="${t>=6?4:3}"/>
    <path d="M48 4 L90 28 V80 L48 104 L6 80 V28 Z" fill="url(#bg${t})"/>
    ${t>=9?`<path d="M48 14 L80 32 V76 L48 94 L16 76 V32 Z" fill="none" stroke="${c}" stroke-opacity=".6"/>`:''}
    ${lg?`<path d="M30 40 l8 8 10-14 10 14 8-8-4 22H34z" fill="${c}"/>`:`<path d="M24 54 h10 l5 -13 l7 24 l5 -15 l4 4 h17" fill="none" stroke="${c}" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>`}
@@ -1256,13 +1552,13 @@ function badge(t,size){const T=TIERS[t],c=T.c,lg=t===TIERS.length-1,stars=Math.f
    ${st}</svg>`}
 
 view('home',()=>{touchStreak();const T=tierNow(),nm=nextMission();
-  $('#hStreak').textContent=(P.streak.n||0)+'-DAY STREAK';
+  $('#hStreak').innerHTML=`<a href="#theme" style="color:inherit;text-decoration:none">${(P.streak.n||0)}-DAY STREAK · THEME</a>`;
   const vdone=VMISSIONS.filter(m=>P.missions[m.id]).length,gm=typeof GMISSIONS!=='undefined'?GMISSIONS:[],gdone=gm.filter(m=>P.missions[m.id]).length;
   $('#hStart').innerHTML=nm?`<div class="hd">START HERE · NEXT UP</div><h2>${nm.track==='vent'?'Ventilator school':'Blood gas school'}<small>${esc(nm.code)} · ${esc(nm.title)}</small></h2>
      <div class="bar"><i style="width:${Math.round(Object.keys(P.missions).length/MISSIONS.length*100)}%"></i></div><a class="btn go wide" href="${nm.track==='vent'?'#sim/m/'+nm.id:'#mission/'+nm.id}">${Object.keys(P.missions).length?'Continue':'Start'} ${esc(nm.code)} ›</a>`
    :`<div class="hd">BASICS COMPLETE</div><h2>Case rounds<small>Every case moves your rating</small></h2><div class="two"><a class="btn go" href="#det">Gas case ›</a><a class="btn y" href="#sim/c/">Vent case ›</a></div>`;
-  $('#hChan').innerHTML=`<a class="card chan" href="#vhub" style="margin-top:12px"><div><div class="hd" style="color:var(--cyn)">CH 1 · VENTILATOR</div><svg viewBox="0 0 220 60" aria-hidden="true"><path d="${WAVE.vent}" fill="none" stroke="#5aa9e6" stroke-width="2.4"/></svg><p>${vdone}/${VMISSIONS.length} missions, then case rounds</p></div><div class="big" style="color:var(--cyn)"><b>${vdone}</b><span>MISSIONS</span></div></a>
-   <a class="card chan" href="#ghub"><div><div class="hd" style="color:var(--yel)">CH 2 · BLOOD GAS</div><svg viewBox="0 0 220 60" aria-hidden="true"><path d="${WAVE.gas}" fill="none" stroke="#d9a94c" stroke-width="2.4"/></svg><p>${gdone}/${gm.length||10} missions, labs and slip school</p></div><div class="big" style="color:var(--yel)"><b>${gdone}</b><span>MISSIONS</span></div></a>
+  $('#hChan').innerHTML=`<a class="card chan" href="#vhub" style="margin-top:12px"><div><div class="hd" style="color:var(--cyn)">CH 1 · VENTILATOR</div><svg viewBox="0 0 220 60" aria-hidden="true"><path d="${WAVE.vent}" fill="none" stroke="${K.cyn}" stroke-width="2.4"/></svg><p>${vdone}/${VMISSIONS.length} missions, then case rounds</p></div><div class="big" style="color:var(--cyn)"><b>${vdone}</b><span>MISSIONS</span></div></a>
+   <a class="card chan" href="#ghub"><div><div class="hd" style="color:var(--yel)">CH 2 · BLOOD GAS</div><svg viewBox="0 0 220 60" aria-hidden="true"><path d="${WAVE.gas}" fill="none" stroke="${K.yel}" stroke-width="2.4"/></svg><p>${gdone}/${gm.length||10} missions, labs and slip school</p></div><div class="big" style="color:var(--yel)"><b>${gdone}</b><span>MISSIONS</span></div></a>
    <a class="card" href="classic/" style="margin-top:8px;display:flex;justify-content:space-between;text-decoration:none;color:inherit"><span><span class="hd">CLASSIC</span><span style="display:block;font-size:13px;color:var(--mut);margin-top:3px">Fluids, shock, kidney, sedation, Ask</span></span><span style="font-size:13px;color:var(--dim);white-space:nowrap">Open ›</span></a>`;
   $('#hRank').innerHTML=badge(T.i,44)+`<div style="flex:1"><div class="nm" style="color:${T.c}">${T.name}${T.div?`<span class="dv">${T.div}</span>`:''}</div><div class="sm">ICU rating ${P.rating}${T.next?' · '+T.next.n+' at '+T.next.r:''}</div><div class="bar" style="margin-top:6px"><i style="width:${Math.round(T.pct*100)}%;background:${T.c}"></i></div></div>`;
   const a=nm&&nm.track==='vent'?misById('V7'):misById('V7');
@@ -1334,6 +1630,23 @@ function showEvents(ev){(ev||[]).forEach(e=>{if(e.type==='promoted')ceremony(e.t
   else if(e.type==='seriesFailed')toast('<b>Series failed</b><span>Rating dropped. Climb back and try again.</span>','bad');
   else if(e.type==='series')toast(`<b>Series ${e.w}–${e.l}</b><span>4 wins promote you, 2 losses end it.</span>`)})}
 
+
+/* ---------- theme picker ---------- */
+view('theme',()=>{const cur=P.theme||'standard';
+  const sw=id=>{const d=document.createElement('div');d.dataset.theme=id;d.style.display='none';document.body.appendChild(d);
+    const cs=getComputedStyle(d),g=k=>cs.getPropertyValue('--'+k).trim();
+    const out=['bg','panel','ink','grn','cyn','yel','red'].map(k=>`<i style="background:${g(k)||'#333'}"></i>`).join('');
+    d.remove();return out};
+  $('#thBody').innerHTML=`<div class="top"><a class="back" href="#home" aria-label="Back">‹</a><div class="tt"><div class="hd">LOOK AND FEEL</div><b>Choose a theme</b></div></div>
+   <div class="brief">Tap one and the whole app changes at once, here and on every screen. Nothing else moves: the same missions, cases and rank. Pick the one you want to open at 3 a.m.</div>
+   <div class="thl">${THEMES.map(t=>`<button class="th ${t.id===cur?'on':''}" data-t="${t.id}" data-theme="${t.id}">
+     <span class="rn">${t.k||'·'}</span>
+     <span><b>${esc(t.n)}</b><span>${esc(t.s)}</span><span class="sw">${sw(t.id)}</span></span>
+     <em>${t.id===cur?'ON':'TRY'}</em></button>`).join('')}</div><div style="height:20px"></div>`;
+  $('#thBody .thl').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;
+    setTheme(b.dataset.t);VIEWS.theme();if(vmon)vmon.wipe&&vmon.wipe();
+    toast(`<b>${esc(THEMES.find(x=>x.id===b.dataset.t).n)}</b><span>Theme applied everywhere. Look at Home and the simulator.</span>`,'ok')}});
+
 /* ---------- case rounds: the screens that serve generated cases and grade them ---------- */
 const CR={gas:null,vent:null,qi:0,marks:[]};
 const pickScen=(list,rating)=>{const near=list.filter(s=>Math.abs(s.d-rating)<=500);const P2=near.length?near:list;
@@ -1353,7 +1666,7 @@ function caseResult(C,score,res,lines,again){const pc=Math.round(score*100),d=re
   $('#shBody').innerHTML=`<div class="grip"></div>
    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:10px">
     <div><div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;color:var(--pink)">CASE CLOSED · ${band[0]} ${C.diff}</div><h3>${esc(C.title)}</h3></div>
-    <div><div class="val" id="shPc">0%</div><div style="font-size:11px;color:#555;text-align:right"><b id="shD" style="color:${d>=0?'#0a6b4c':'var(--pink)'}">${d>=0?'+':''}${d}</b> rating<br>now <b id="shR">${P.rating-d}</b></div></div></div>
+    <div><div class="val" id="shPc">0%</div><div style="font-size:11px;color:#555;text-align:right"><b id="shD" style="color:${d>=0?'var(--okink)':'var(--pink)'}">${d>=0?'+':''}${d}</b> rating<br>now <b id="shR">${P.rating-d}</b></div></div></div>
    <div class="body" style="margin-top:10px">${lines.map(l=>`<div class="rl"><span class="${l[0]?'y':'n'}">${l[0]?'✓':'✗'}</span><div><b>${esc(l[1])}</b>${l[2]?`<span>${l[2]}</span>`:''}</div></div>`).join('')}</div>
    <div class="acts"><button class="btn" id="shClose">Back</button><button class="btn go" id="shNext">Next case ›</button></div>`;
   $('#sheet').hidden=false;tickTo('#shPc',0,pc,700,v=>v+'%');tickTo('#shR',P.rating-d,P.rating,900);
@@ -1372,7 +1685,7 @@ function detSlip(C){
     const val=R?n.toFixed(R[2]):String(v);
     return `<div class="prow${hi||lo?' flag':''}"><span>${hi?'↑ ':lo?'↓ ':''}${esc(l)}</span><b>${esc(val)}</b><em>${esc(DUNIT[l]||'')}${R?'<br>'+R[0]+' – '+R[1]:''}</em></div>`}).join('');
   return `<div class="ph">RADIOMETER ABL800 FLEX</div><div class="pmeta"><span>ABL835 ICU · PATIENT REPORT</span><span>CASE ROUNDS</span></div>
-   <div class="pmeta" style="border-bottom:1px solid #1c1b18;padding-bottom:6px"><span>Arterial · Syringe – S 195 µL</span><span>FiO₂ ${(C.g.fio2*100).toFixed(1)}%</span></div>
+   <div class="pmeta" style="border-bottom:1px solid var(--pk);padding-bottom:6px"><span>Arterial · Syringe – S 195 µL</span><span>FiO₂ ${(C.g.fio2*100).toFixed(1)}%</span></div>
    <div class="psec"><i>1</i>Measured and calculated</div>${rows}`}
 
 view('det',(scid)=>{const C=CR.gas=gasCase(P.rating,scid);CR.qi=0;CR.marks=[];seenScen(C.sc);
@@ -1583,7 +1896,7 @@ view('exam',()=>{if(EX.on)return;
 addEventListener('hashchange',()=>{if(EX.on&&location.hash!=='#exam'&&location.hash!=='#sim/x')examAbandon()});
 
 /* ---------- boot ---------- */
-simWire();route();
+setTheme(P.theme||'standard',true);simWire();route();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 
 </script></body></html>
