@@ -219,6 +219,23 @@ body.guiding #nav{pointer-events:none;opacity:.25}
 .sh .rl{animation:rise .3s both}
 
 .paper .prow.flag{color:var(--pink)}.paper .prow.flag b{color:var(--pink)}
+
+/* the Legend exam clock */
+#exBar{position:fixed;top:0;left:0;right:0;z-index:140;background:rgba(5,8,10,.96);border-bottom:1px solid #2a2410;padding:calc(env(safe-area-inset-top) + 8px) 14px 0}
+#exBar[hidden]{display:none}
+#exBar .exr{display:flex;justify-content:space-between;align-items:center;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;color:var(--yel)}
+#exBar .exr .bad{color:var(--red)}
+#exBar #exT{font-family:var(--hd);font-size:20px;font-weight:600;letter-spacing:0}
+#exBar #exT.low{color:var(--red);animation:blink .6s steps(2) infinite}
+@keyframes blink{50%{opacity:.25}}
+#exBar .exp{height:3px;background:#1b2420;margin-top:6px}
+#exBar .exp i{display:block;height:100%;background:var(--yel);transition:width .25s linear}
+#exBar:not([hidden])~.view .wrap,body:has(#exBar:not([hidden])) .view .wrap{padding-top:62px}
+.exst{font-size:15px;color:var(--mut);margin:8px 0 10px}
+#exBody h3{font-family:var(--hd);font-size:21px;margin:14px 0 2px;line-height:1.25}
+
+.knob[hidden]{display:none}
+body:has(#exBar:not([hidden])) #toasts{top:calc(74px + env(safe-area-inset-top))}
 </style></head><body>
 <div id="toasts" aria-live="polite"></div>
 
@@ -294,6 +311,14 @@ body.guiding #nav{pointer-events:none;opacity:.25}
  <div id="dQ"></div>
  <div style="height:18px"></div>
 </div></section>
+
+<section class="view" id="v-exam" hidden><div class="wrap">
+ <div class="top"><a class="back" href="#rank" aria-label="Back">‹</a><div class="tt"><div class="hd" style="color:var(--yel)">LEGEND EXAM</div><b>The last gate</b></div></div>
+ <div id="exBody"></div>
+ <div style="height:18px"></div>
+</div></section>
+
+<div id="exBar" hidden></div>
 
 <div id="sheet" hidden><div class="sh" id="shBody"></div></div>
 
@@ -1232,7 +1257,8 @@ view('mission',(id)=>{const m=misById(id);if(!m)return go('#ghub');
   else{$$('.view').forEach(x=>x.hidden=true);$('#v-slip').hidden=false;VIEWS.slip();$('#spSub').textContent=m.title}
   startMission(m)});
 VIEWS.mission.el=null;
-view('sim',(kind,id)=>{if(kind==='c'){return startVentCase(id||null)}
+view('sim',(kind,id)=>{if(kind==='x'){return}
+  if(kind==='c'){return startVentCase(id||null)}
   if(kind==='m'){const m=misById(id);if(!m)return go('#vhub');$('#sBack').href='#vhub';
     simLoad(Object.assign({ctx:'mission'},m.load));$('#sFoot').innerHTML=`<button class="btn wide" id="sRestart">Restart mission</button>`;$('#sRestart').onclick=()=>route();
     startMission(m)}
@@ -1253,7 +1279,7 @@ view('rank',()=>{const T=tierNow(),pr=P.promo,ws=weakSpot();
   <div class="hd sec">Skills · mastery out of 100</div><div>${SKILLS.map(s=>{const v=skillOf(s[0]),c=v>=75?'var(--grn)':v>=50?'var(--yel)':'var(--red)';return `<div class="sk"><span>${s[1]}</span><div class="bar"><i style="width:${v}%;background:${c}"></i></div><b>${v}</b></div>`}).join('')}</div>
   ${ws?`<div class="card adm"><div class="hd">WEAK SPOT</div><p style="margin:6px 0">${ws[1]} is your lowest skill at ${skillOf(ws[0])}. Every tier above Fellow checks your weakest skill, not your best.</p></div>`:''}
   <div class="hd sec">The ladder</div><div class="ladder">${rungs}</div>
-  <div class="card" style="margin:14px 0 24px;border-color:var(--yel)"><div class="hd" style="color:var(--yel)">LEGEND</div><p style="margin:6px 0 0;font-size:14px;color:var(--mut)">Rating 3200, every skill 92+, 800 cases, 95% on your last 100 hard cases, and the timed Legend exam. Legends who stop playing decay back down.</p></div>`;
+  <a class="card" href="#exam" style="margin:14px 0 24px;border-color:var(--yel);display:block;text-decoration:none;color:inherit"><div class="hd" style="color:var(--yel)">LEGEND${P.legendExam?' · EXAM PASSED':''}</div><p style="margin:6px 0 0;font-size:14px;color:var(--mut)">Rating 3200, every skill 92+, 800 cases, 95% on your last 100 hard cases, and the timed Legend exam. Legends who stop playing decay back down.</p><p style="margin:8px 0 0;font-size:13px;color:var(--yel)">Open the exam ›</p></a>`;
   requestAnimationFrame(()=>{const b=$('#rkBar');if(b)b.style.width=Math.round(T.pct*100)+'%'});
   tickTo('#rkR',Math.max(0,P.rating-40),P.rating,800);
   $$('.series i').forEach((x,i)=>{x.style.animationDelay=(0.1+i*0.12)+'s'})});
@@ -1398,6 +1424,123 @@ function finishVentCase(C,bail){const lines=ventLines(C);
   const res=rateCase(C.diff,score,C.sk,C.id);
   P.vcase=P.vcase||{};P.vcase[C.sc]=Math.max(P.vcase[C.sc]||0,Math.round(score*100));save();
   caseResult(C,score,res,lines,()=>{$('#sheet').hidden=true;startVentCase(null)})}
+
+/* ---------- the Legend exam: 20 slips and 5 ventilator crises, timed, two mistakes allowed ---------- */
+const EXN={gas:20,vent:5,miss:2},GASSEC=45,VENTSEC=180;
+const EX={on:false,i:0,miss:0,st:[],q:null,C:null,tEnd:0,tick:null,log:[]};
+
+function examEligible(){return examBlockers().length===0}
+function examBlockers(){const out=needs(12).filter(n=>!n.ok&&!/Legend exam|ICU rating/.test(n.t));
+  if(P.rating<TIERS[12].r-100)out.push({t:`ICU rating ${TIERS[12].r-100} or more`,v:P.rating});return out}
+
+/* draw without replacement from a shuffled deck, so the exam does not ask the same
+   scenario four times running when there are only so many hard ones to go round */
+function deck(ids,n){const out=[];while(out.length<n){const d=ids.slice().sort(()=>Math.random()-0.5);
+  for(const x of d){if(out.length>=n)break;if(out[out.length-1]===x&&d.length>1)continue;out.push(x)}}return out}
+function examBuild(){const st=[];
+  const gids=deck(GSC.filter(g=>g.d>=1700).map(g=>g.id),EXN.gas);
+  const vids=deck(VSC.filter(v=>v.d>=1400).map(v=>v.id),EXN.vent);
+  /* each slip is asked about a different part of the reading, in turn */
+  const slots=['gap','delta','name','act'];
+  gids.forEach((id,i)=>st.push({k:'gas',sc:id,slot:slots[i%slots.length]}));
+  vids.forEach(id=>st.push({k:'vent',sc:id}));
+  /* the ventilator crises are scattered through the slips, never all at the end */
+  return st.sort(()=>Math.random()-0.5)}
+
+function examStart(){Object.assign(EX,{on:true,i:0,miss:0,st:examBuild(),log:[],t0:Date.now()});
+  $('#exBar').hidden=false;examStation()}
+
+function examAbandon(why){if(!EX.on)return;EX.on=false;clearInterval(EX.tick);$('#exBar').hidden=true;
+  toast('<b>Exam abandoned</b><span>'+(why||'You left the exam. It counts as a fail — start again from Rank.')+'</span>','bad')}
+
+function examClock(){clearInterval(EX.tick);
+  EX.tick=setInterval(()=>{const left=Math.max(0,Math.ceil((EX.tEnd-Date.now())/1000));
+    const el=$('#exT');if(el){el.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');el.classList.toggle('low',left<=10)}
+    const b=$('#exFill');if(b)b.style.width=Math.max(0,Math.min(100,(EX.tEnd-Date.now())/EX.span*100))+'%';
+    if(left<=0){clearInterval(EX.tick);examMark(false,'Time ran out.')}},200)}
+
+function examHead(){const s=EX.st[EX.i];
+  $('#exBar').innerHTML=`<div class="exr"><span>STATION ${EX.i+1}/${EX.st.length}</span>
+    <span class="${EX.miss?'bad':''}">${EX.miss} OF ${EXN.miss} MISTAKES</span><span id="exT">—</span></div>
+   <div class="exp"><i id="exFill"></i></div>`}
+
+function examStation(){if(EX.i>=EX.st.length)return examFinish(true);
+  const s=EX.st[EX.i];EX.span=(s.k==='gas'?GASSEC:VENTSEC)*1000;EX.tEnd=Date.now()+EX.span;
+  examHead();examClock();
+  if(s.k==='gas')examGas();else examVent()}
+
+function examGas(){const s=EX.st[EX.i],C=EX.C=gasCase(2500,s.sc);
+  /* one question only, never the easy ones, and a different part of the reading each time */
+  const pick=t=>C.qs.find(q=>t.test(q.q));
+  EX.q=({gap:pick(/anion gap/i),delta:pick(/Delta ratio/i),name:pick(/Name the disorder/i),act:pick(/do you do first/i)})[s.slot]
+    ||pick(/Name the disorder/i)||C.qs[C.qs.length-1];
+  if(location.hash!=='#exam')location.hash='#exam';
+  $$('.view').forEach(v=>v.hidden=true);$('#v-exam').hidden=false;
+  $('#exBody').innerHTML=`<div class="exst"><b>${esc(C.stem)}</b></div>
+   <div class="paper">${detSlip(C)}</div>
+   <h3>${esc(EX.q.q.replace(/^Step \d+ · /,''))}</h3>
+   <div class="ansbox" id="exOpts">${EX.q.o.map((o,j)=>`<button class="btn wide" data-a="${j}">${esc(o[0])}</button>`).join('')}</div>`;
+  $('#exOpts').onclick=e=>{const b=e.target.closest('[data-a]');if(!b||$('#exOpts').dataset.done)return;$('#exOpts').dataset.done='1';
+    const ok=!!EX.q.o[+b.dataset.a][1];
+    $$('#exOpts .btn').forEach((x,j)=>{if(EX.q.o[j][1])x.classList.add('ok');else if(x===b)x.classList.add('no')});
+    setTimeout(()=>examMark(ok,EX.q.why),ok?350:1400)}}
+
+function examVent(){const C=EX.C=ventCase(2400,EX.st[EX.i].sc);
+  if(location.hash!=='#sim/x')location.hash='#sim/x';
+  setTimeout(()=>examVentBuild(C),30)}
+function examVentBuild(C){if(!EX.on)return;
+  $$('.view').forEach(v=>v.hidden=true);$('#v-sim').hidden=false;
+  $('#sBack').href='#exam';
+  CR.act=null;
+  simLoad({ctx:'exam',title:'LEGEND EXAM · CRISIS',sub:C.sub+' — '+C.title,pk:C.pk,S:C.S,goals:C.goals,bed:'EXAM'});
+  const acts=C.acts?`<div class="hd sec">One bedside action</div><div class="ansbox" id="sActs">${C.acts.map((a,i)=>`<button class="btn wide" data-i="${i}">${esc(a.t)}</button>`).join('')}</div>`:'';
+  $('#sFoot').innerHTML=acts+`<div class="cbrief">Three minutes. Every target, or it is a mistake.</div>
+   <button class="btn go wide" id="sSubmit">Hand the patient back ›</button>`;
+  if(C.acts)$('#sActs').onclick=e=>{const b=e.target.closest('[data-i]');if(!b||CR.act!=null)return;
+    const a=C.acts[+b.dataset.i];CR.act=+b.dataset.i;
+    $$('#sActs .btn').forEach(x=>{x.classList.add('spent')});
+    Object.assign(VS.Pt,a.pt||{});VS.held={insp:null,exp:null};VS.gas=null;VS.gasKey=null;simRun()};
+  $('#sSubmit').onclick=()=>{const lines=ventLines(C);
+    const actOk=!C.acts||(CR.act!=null&&C.acts[CR.act].ok);
+    const miss=lines.filter(l=>!l[0]).map(l=>l[1]);
+    if(!actOk)miss.unshift('the right bedside action');
+    examMark(miss.length===0,miss.length?'Missed: '+miss.join(', ')+'.':'')}}
+
+function examMark(ok,why){clearInterval(EX.tick);
+  EX.log.push({k:EX.st[EX.i].k,ok,t:EX.C.title,why:why||''});
+  if(!ok){EX.miss++;toast(`<b>Mistake ${EX.miss} of ${EXN.miss}</b><span>${why||''}</span>`,'bad');
+    if(EX.miss>EXN.miss)return setTimeout(()=>examFinish(false),900)}
+  else toast('<b>Station cleared</b>','ok');
+  EX.i++;setTimeout(()=>{if(EX.on)examStation()},ok?450:1200)}
+
+function examFinish(passed){EX.on=false;clearInterval(EX.tick);$('#exBar').hidden=true;
+  const mins=Math.round((Date.now()-EX.t0)/60000);
+  if(passed){P.legendExam=true;save()}
+  P.examTries=(P.examTries||0)+1;save();
+  location.hash='#exam';$$('.view').forEach(v=>v.hidden=true);$('#v-exam').hidden=false;
+  $('#exBody').innerHTML=`<div class="card" style="border-color:${passed?'var(--yel)':'var(--red)'}">
+    <div class="hd" style="color:${passed?'var(--yel)':'var(--red)'}">${passed?'EXAM PASSED':'EXAM FAILED'}</div>
+    <h2 style="margin:6px 0">${passed?'The last gate is open.':`${EX.miss} mistakes in ${EX.i+1} stations.`}</h2>
+    <p style="color:var(--mut);margin:0 0 10px">${passed?`${EX.st.length} stations, ${EX.miss} mistake${EX.miss===1?'':'s'}, in ${mins<1?'under a minute':mins+' minute'+(mins===1?'':'s')}. Now win the promotion series and the ladder is finished.`:'The exam does not get easier. Attempt '+P.examTries+'.'}</p>
+    <a class="btn go wide" href="#rank">Back to Rank</a></div>
+   <div class="hd sec">Every station</div>
+   <div class="ml">${EX.log.map((l,i)=>`<div class="mi ${l.ok?'done':''}"><div class="ix">${l.ok?'✓':'✗'}</div><div><b>${esc(l.t)}</b><span>${esc(l.why||(l.k==='vent'?'Ventilator crisis':'Slip'))}</span></div><em>${l.k==='vent'?'VENT':'GAS'}</em></div>`).join('')}</div>`;
+  if(passed)setTimeout(()=>toast('<b>Legend exam passed</b><span>Win the promotion series and the ladder is finished.</span>','gold'),600)}
+
+view('exam',()=>{if(EX.on)return;
+  const ready=examEligible(),bl=examBlockers();
+  $('#exBody').innerHTML=`<div class="card" style="border-color:var(--yel)">
+    <div class="hd" style="color:var(--yel)">THE LAST GATE</div>
+    <h2 style="margin:6px 0">Legend exam</h2>
+    <p style="color:var(--mut);margin:0">${EXN.gas} slips at ${GASSEC} seconds each and ${EXN.vent} ventilator crises at three minutes each, shuffled together.
+     ${EXN.miss} mistakes allowed. Leave the exam and it is a fail. ${P.examTries?`You have attempted it ${P.examTries} time${P.examTries===1?'':'s'}.`:''}</p>
+    ${P.legendExam?'<p style="color:var(--yel);margin:10px 0 0">Passed. It stays passed.</p>':''}
+    ${ready?'<button class="btn y wide" id="exGo" style="margin-top:12px">Begin the exam ›</button>'
+      :`<div class="needs" style="margin-top:12px">${bl.map(n=>`<span style="color:var(--dim)">○</span><span>${esc(n.t)}${n.v!=null?` <span style="color:var(--dim)">(now ${n.v})</span>`:''}</span>`).join('')}</div>
+        <p style="color:var(--dim);font-size:13px;margin:10px 0 0">The exam opens once everything above is done.</p>`}</div>`;
+  const g=$('#exGo');if(g)g.onclick=()=>examStart()});
+
+addEventListener('hashchange',()=>{if(EX.on&&location.hash!=='#exam'&&location.hash!=='#sim/x')examAbandon()});
 
 /* ---------- boot ---------- */
 simWire();route();
