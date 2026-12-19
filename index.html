@@ -1,54 +1,56 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#05080a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#070a0c"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>ICU Tutor</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/icon-180.png"><link rel="icon" href="icons/icon-32.png">
-<style>@font-face{font-family:'Chakra Petch';font-weight:500;font-display:swap;src:url(fonts/ChakraPetch-500.woff2) format('woff2')}
-@font-face{font-family:'Chakra Petch';font-weight:600;font-display:swap;src:url(fonts/ChakraPetch-600.woff2) format('woff2')}
-@font-face{font-family:'Chakra Petch';font-weight:700;font-display:swap;src:url(fonts/ChakraPetch-700.woff2) format('woff2')}
+<style>@font-face{font-family:'Newsreader';font-weight:500;font-display:swap;src:url(fonts/Newsreader-500.woff2) format('woff2')}
+@font-face{font-family:'Newsreader';font-weight:600;font-display:swap;src:url(fonts/Newsreader-600.woff2) format('woff2')}
+@font-face{font-family:'Newsreader';font-style:italic;font-weight:400;font-display:swap;src:url(fonts/Newsreader-400i.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Sans Condensed';font-weight:600;font-display:swap;src:url(fonts/IBMPlexSansCondensed-600-latin.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Sans Condensed';font-weight:700;font-display:swap;src:url(fonts/IBMPlexSansCondensed-700-latin.woff2) format('woff2')}
 @font-face{font-family:'IBM Plex Sans';font-weight:400;font-display:swap;src:url(fonts/IBMPlexSans-400-latin.woff2) format('woff2')}
 @font-face{font-family:'IBM Plex Sans';font-weight:500;font-display:swap;src:url(fonts/IBMPlexSans-500-latin.woff2) format('woff2')}
 @font-face{font-family:'IBM Plex Sans';font-weight:600;font-display:swap;src:url(fonts/IBMPlexSans-600-latin.woff2) format('woff2')}
 @font-face{font-family:'IBM Plex Mono';font-weight:400;font-display:swap;src:url(fonts/IBMPlexMono-400-latin.woff2) format('woff2')}
 @font-face{font-family:'IBM Plex Mono';font-weight:600;font-display:swap;src:url(fonts/IBMPlexMono-600-latin.woff2) format('woff2')}
 @font-face{font-family:'Caveat';font-weight:600;font-display:swap;src:url(fonts/Caveat-600.woff2) format('woff2')}
-:root{--bg:#05080a;--panel:#0b0f12;--panel2:#0a1210;--line:#1f2c27;--line2:#172028;--ink:#e3ece7;--mut:#9fb0a8;--dim:#8a9a92;
- --grn:#3ddc84;--cyn:#4cc9f0;--yel:#ffd23f;--red:#ff6b6b;--vio:#7b8cff;--paper:#fdfdfb;--pink:#b0102b;--hd:'Chakra Petch',sans-serif;--tabh:68px;color-scheme:dark}
+:root{--bg:#070a0c;--panel:#0d1317;--panel2:#0d1619;--line:#1e282d;--line2:#161e23;--ink:#e7edf0;--mut:#94a2a9;--dim:#6d7a80;
+ --grn:#3fb79b;--cyn:#5aa9e6;--yel:#d9a94c;--red:#d9564f;--vio:#7f8cc9;--paper:#faf8f3;--pink:#8f1a2c;--hd:'IBM Plex Sans Condensed','IBM Plex Sans',sans-serif;--ser:'Newsreader',Georgia,serif;--lab:'IBM Plex Mono',monospace;--tabh:68px;color-scheme:dark}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 'IBM Plex Sans',system-ui,sans-serif;-webkit-text-size-adjust:100%}
 body{padding-bottom:calc(var(--tabh) + env(safe-area-inset-bottom))}
 a{color:var(--cyn)}
 button{font:inherit;color:inherit;cursor:pointer}
 .wrap{max-width:560px;margin:0 auto;padding:0 14px}
-.hd{font-family:var(--hd);letter-spacing:.12em;font-size:12px;text-transform:uppercase}
+.hd{font-family:var(--lab);font-weight:500;letter-spacing:.14em;font-size:11px;text-transform:uppercase}
 .view{min-height:calc(100vh - var(--tabh));padding-top:env(safe-area-inset-top)}
 .top{display:flex;align-items:center;gap:10px;padding:14px 4px 8px}
 .top .back{width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:var(--dim);text-decoration:none;font-size:22px;flex:none}
-.top .tt{flex:1;min-width:0}.top .tt .hd{color:var(--cyn)}.top .tt b{display:block;font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .tt{flex:1;min-width:0}.top .tt .hd{color:var(--cyn)}.top .tt b{display:block;font-family:var(--ser);font-size:19px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .brand{display:flex;justify-content:space-between;align-items:center;padding:18px 4px 10px;font-family:var(--hd);color:var(--dim);font-size:13px;letter-spacing:.08em}
-.brand b{color:var(--ink);font-size:16px;letter-spacing:.1em}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 16px;border-radius:8px;border:1px solid #26302c;background:transparent;color:var(--ink);font-weight:500;text-decoration:none}
-.btn.go{background:var(--grn);border-color:var(--grn);color:#04110a;font-weight:600}
-.btn.y{background:var(--yel);border-color:var(--yel);color:#1a1500;font-weight:600}
-.btn.r{background:var(--red);border-color:var(--red);color:#1a0305;font-weight:600}
+.brand b{color:var(--ink);font-family:var(--ser);font-weight:600;font-size:21px;letter-spacing:.01em;text-transform:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 16px;border-radius:8px;border:1px solid #232e33;background:transparent;color:var(--ink);font-weight:500;text-decoration:none}
+.btn.go{background:var(--grn);border-color:var(--grn);color:#04130e;font-weight:600}
+.btn.y{background:var(--yel);border-color:var(--yel);color:#1a1304;font-weight:600}
+.btn.r{background:var(--red);border-color:var(--red);color:#1a0605;font-weight:600}
 .btn.wide{width:100%}
 .card{display:block;border-radius:10px;background:var(--panel);border:1px solid var(--line2);padding:14px;text-decoration:none;color:inherit}
 .start{background:var(--panel2);border-color:var(--line);display:flex;flex-direction:column;gap:10px;padding:16px}
-.start .hd{color:var(--grn)}.start h2{margin:0;font-size:22px;line-height:1.2}.start h2 small{display:block;color:var(--mut);font-weight:500;font-size:16px}
-.bar{height:6px;background:#16211d;border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--grn);border-radius:3px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.start .hd{color:var(--grn)}.start h2{margin:0;font-family:var(--ser);font-weight:600;font-size:26px;line-height:1.15;letter-spacing:-.01em}.start h2 small{display:block;color:var(--mut);font-family:'IBM Plex Sans',sans-serif;font-weight:400;font-size:15px;letter-spacing:0;margin-top:3px}
+.bar{height:6px;background:#161f24;border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--grn);border-radius:3px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
 .chan{display:grid;grid-template-columns:1fr 96px;gap:10px;align-items:center;margin-top:8px}
 .chan .big{font-family:var(--hd);text-align:right}.chan .big b{display:block;font-size:34px;font-weight:600;line-height:1}.chan .big span{font-size:11px;letter-spacing:.08em;color:var(--dim)}
 .chan svg{display:block;width:200px;height:38px}
 .chan p{margin:0;font-size:13px;color:var(--mut)}
 .locked{opacity:.55}
-.adm{background:#1a0b0d;border-color:#4a1a1f;margin-top:12px}
+.adm{background:#19100f;border-color:#45221f;margin-top:12px}
 .adm .hd{color:var(--red);display:flex;align-items:center;gap:8px}.dot{width:8px;height:8px;border-radius:50%;background:var(--red);animation:blink 1.2s infinite}
 @keyframes blink{50%{opacity:.3}}
 .rankchip{display:flex;align-items:center;gap:10px;margin-top:12px;text-decoration:none;color:inherit}
 .rankchip .nm{font-family:var(--hd);font-weight:700;font-size:15px;letter-spacing:.04em}
 .rankchip .sm{font-size:12px;color:var(--mut)}
 /* nav */
-#nav{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(4,1fr);background:rgba(5,8,10,.96);backdrop-filter:blur(8px);border-top:1px solid #16201c;padding:6px 6px calc(10px + env(safe-area-inset-bottom))}
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(4,1fr);background:rgba(5,8,10,.96);backdrop-filter:blur(8px);border-top:1px solid #161f24;padding:6px 6px calc(10px + env(safe-area-inset-bottom))}
 #nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:50px;font-family:var(--hd);font-size:11px;letter-spacing:.08em;color:var(--dim);text-decoration:none}
 #nav a.on{color:var(--grn)}#nav svg{width:22px;height:22px}
 body.guiding #nav{pointer-events:none;opacity:.25}
@@ -56,36 +58,36 @@ body.guiding #nav{pointer-events:none;opacity:.25}
 .sec{margin:18px 0 8px;color:var(--dim)}
 .ml{display:flex;flex-direction:column;gap:8px}
 .mi{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:12px;border-radius:10px;background:var(--panel);border:1px solid var(--line2);text-decoration:none;color:inherit;min-height:64px}
-.mi .ix{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:var(--hd);font-weight:700;background:#10161a;border:1px solid #26302c;color:var(--mut)}
-.mi.done .ix{background:#0e2418;border-color:var(--grn);color:var(--grn)}.mi.next{border-color:var(--grn)}.mi.next .ix{background:var(--grn);color:#04110a}
+.mi .ix{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:var(--hd);font-weight:700;background:#101920;border:1px solid #232e33;color:var(--mut)}
+.mi.done .ix{background:#0d2219;border-color:var(--grn);color:var(--grn)}.mi.next{border-color:var(--grn)}.mi.next .ix{background:var(--grn);color:#04130e}
 .mi.lock{opacity:.45;pointer-events:none}
-.mi b{display:block;font-size:15px}.mi span{font-size:13px;color:var(--mut)}.mi em{font-style:normal;font-family:var(--hd);font-size:12px;color:var(--dim)}
+.mi b{display:block;font-size:15.5px;font-weight:600;letter-spacing:-.005em}.mi span{font-size:13px;color:var(--mut)}.mi em{font-style:normal;font-family:var(--hd);font-size:12px;color:var(--dim)}
 /* sim */
-.goals{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px;font-size:12px}.goals span{padding:5px 8px;border-radius:6px;background:#2a0e11;color:#ff9a9a}.goals span.y{background:#0e2418;color:#7ee2a8}
+.goals{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px;font-size:12px}.goals span{padding:5px 8px;border-radius:6px;background:#2a0e11;color:#e68b85}.goals span.y{background:#0d2219;color:#6fcdb4}
 .alarm{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;font-family:var(--hd);font-weight:700;font-size:13px;letter-spacing:.05em}
-.alarm span{padding:7px 10px;border-radius:6px;flex:1 1 auto}.alarm .bad{background:var(--red);color:#1a0305;animation:alm 1s steps(2) infinite}.alarm .warn{background:var(--yel);color:#1a1500}.alarm .okk{background:#0e2418;color:#7ee2a8}
+.alarm span{padding:7px 10px;border-radius:6px;flex:1 1 auto}.alarm .bad{background:var(--red);color:#1a0605;animation:alm 1s steps(2) infinite}.alarm .warn{background:var(--yel);color:#1a1304}.alarm .okk{background:#0d2219;color:#6fcdb4}
 @keyframes alm{50%{filter:brightness(.75)}}
 .scr{display:grid;grid-template-columns:1fr 92px;gap:8px;background:#000;border:1px solid var(--line2);border-radius:10px;padding:8px}
 #sCv{width:100%;height:210px;display:block;border-radius:6px}
 .nums{display:flex;flex-direction:column;gap:2px;font-family:var(--hd);text-align:right}
 .sn span{display:block;font-size:10px;color:var(--dim);letter-spacing:.06em}.sn b{display:block;font-size:21px;font-weight:600;line-height:1.05}.sn i{display:block;font-style:normal;font-size:10px;color:var(--dim)}
-#n-ppeak b{color:var(--yel)}#n-pplat b{color:#ffb26b}#n-vte b{color:var(--cyn)}#n-rr b,#n-ve b{color:var(--grn)}#n-peept b{color:#c9b7ff}.sn.al b{color:var(--red)!important}
+#n-ppeak b{color:var(--yel)}#n-pplat b{color:#d79a62}#n-vte b{color:var(--cyn)}#n-rr b,#n-ve b{color:var(--grn)}#n-peept b{color:#b8b2de}.sn.al b{color:var(--red)!important}
 .vitals{display:grid;grid-template-columns:92px 1fr;gap:8px;margin-top:8px}
-#sSpo2{border-radius:8px;background:var(--panel);font-family:var(--hd);text-align:center;padding:6px 0}#sSpo2 span{display:block;font-size:10px;color:var(--dim)}#sSpo2 b{font-size:24px;color:#7fd8f5}#sSpo2 b.al{color:var(--red)}
+#sSpo2{border-radius:8px;background:var(--panel);font-family:var(--hd);text-align:center;padding:6px 0}#sSpo2 span{display:block;font-size:10px;color:var(--dim)}#sSpo2 b{font-size:24px;color:#8ec6ef}#sSpo2 b.al{color:var(--red)}
 #sGas{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;font-family:var(--hd);text-align:center;border-radius:8px;background:var(--panel);padding:6px 4px;position:relative}
 #sGas .g span{display:block;font-size:10px;color:var(--dim)}#sGas .g b{font-size:17px;font-weight:600}#sGas .g b.al{color:var(--red)}
 #sGas .gempty{grid-column:1/-1;font-family:'IBM Plex Sans';font-size:13px;color:var(--mut);padding:6px}
 #sGas .gold{grid-column:1/-1;font-size:11px;color:var(--yel);letter-spacing:.04em}
 #sGas.flash{animation:flash .9s}@keyframes flash{0%{box-shadow:0 0 0 2px var(--yel)}100%{box-shadow:0 0 0 0 transparent}}
 .seg{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-top:10px}
-.seg button{min-height:42px;border:0;background:transparent;color:var(--mut);font-weight:600;font-size:14px}.seg button.on{background:var(--cyn);color:#021016}
+.seg button{min-height:42px;border:0;background:transparent;color:var(--mut);font-weight:600;font-size:14px}.seg button.on{background:var(--cyn);color:#04120f}
 .knobs{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
 .knob{padding:10px;border-radius:10px;background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
 .knob.locked{opacity:.4}
 .kl{display:flex;justify-content:space-between;font-size:12px;color:var(--mut)}
 .kr{display:flex;align-items:center;justify-content:space-between}
 .kr output{font-family:var(--hd);font-size:26px;font-weight:600}
-.kb{width:44px;height:44px;border-radius:8px;border:1px solid #26302c;background:#10161a;color:var(--ink);font-size:22px;line-height:1;touch-action:manipulation}
+.kb{width:44px;height:44px;border-radius:8px;border:1px solid #232e33;background:#101920;color:var(--ink);font-size:22px;line-height:1;touch-action:manipulation}
 .kb:active{background:#1b2a24}
 .pt{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px;font-size:13px;color:var(--mut)}
 .pt input,.pt select{background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:6px;padding:8px;font:inherit;min-height:40px;width:84px}
@@ -97,20 +99,20 @@ body.guiding #nav{pointer-events:none;opacity:.25}
 @keyframes pulse{50%{box-shadow:0 0 0 3000px rgba(2,4,6,.8),0 0 0 9px rgba(61,220,132,.28)}}
 #gdHand{position:fixed;width:44px;height:52px;pointer-events:none;animation:tap 1s infinite;transition:left .25s,top .25s;filter:drop-shadow(0 2px 4px #000)}
 @keyframes tap{50%{transform:translate(-4px,-7px)}}
-#gdTop{position:fixed;left:0;right:0;top:0;padding:calc(12px + env(safe-area-inset-top)) 16px 10px;background:#05080a;border-bottom:1px solid #16201c;pointer-events:auto;display:flex;gap:10px;align-items:center}
+#gdTop{position:fixed;left:0;right:0;top:0;padding:calc(12px + env(safe-area-inset-top)) 16px 10px;background:#070a0c;border-bottom:1px solid #161f24;pointer-events:auto;display:flex;gap:10px;align-items:center}
 #gdBar{flex:1}.gdtop{display:flex;justify-content:space-between;font-family:var(--hd);font-size:12px;letter-spacing:.1em;color:var(--grn)}
-.gdprog{display:flex;gap:4px;margin-top:6px}.gdprog i{flex:1;height:4px;border-radius:2px;background:#26302c}.gdprog i.on{background:var(--grn)}
+.gdprog{display:flex;gap:4px;margin-top:6px}.gdprog i{flex:1;height:4px;border-radius:2px;background:#232e33}.gdprog i.on{background:var(--grn)}
 #gdQuit{border:0;background:transparent;color:var(--dim);min-height:44px;padding:0 8px;font-size:13px}
-#gdBub{position:fixed;left:14px;right:14px;max-width:520px;margin:0 auto;padding:14px 16px;border-radius:14px;background:#0f1a15;border:1px solid var(--grn);pointer-events:auto;transition:top .25s cubic-bezier(.2,.8,.2,1);font-size:16px;line-height:1.45;animation:pop .3s}
-#gdBub.ok{border-color:var(--yel);background:#17150a}
+#gdBub{position:fixed;left:14px;right:14px;max-width:520px;margin:0 auto;padding:14px 16px;border-radius:14px;background:#0e1a18;border:1px solid var(--grn);pointer-events:auto;transition:top .25s cubic-bezier(.2,.8,.2,1);font-size:16px;line-height:1.45;animation:pop .3s}
+#gdBub.ok{border-color:var(--yel);background:#171308}
 @keyframes pop{from{transform:scale(.94);opacity:0}}
-.gdwho{display:flex;align-items:center;gap:10px;margin-bottom:6px;font-family:var(--hd);font-size:12px;letter-spacing:.1em;color:var(--grn)}.gdwho i{width:30px;height:30px;border-radius:50%;background:var(--grn);color:#04110a;font-style:normal;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:13px;letter-spacing:0}
+.gdwho{display:flex;align-items:center;gap:10px;margin-bottom:6px;font-family:var(--hd);font-size:12px;letter-spacing:.1em;color:var(--grn)}.gdwho i{width:30px;height:30px;border-radius:50%;background:var(--grn);color:#04130e;font-style:normal;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:13px;letter-spacing:0}
 #gdArrow{position:absolute;bottom:-11px;width:20px;height:12px}
 #gdBub.up #gdArrow{bottom:auto;top:-11px;transform:rotate(180deg)}
 .gdbtns{display:flex;justify-content:flex-end;margin-top:10px}.gdok{font-family:var(--hd);color:var(--yel);letter-spacing:.1em;font-size:13px;margin-bottom:4px}
 /* toast */
 #toasts{position:fixed;left:0;right:0;top:calc(12px + env(safe-area-inset-top));z-index:200;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
-.toast{max-width:92%;padding:12px 16px;border-radius:10px;background:#0f1a15;border:1px solid var(--line);animation:tin .35s cubic-bezier(.2,.8,.2,1)}
+.toast{max-width:92%;padding:12px 16px;border-radius:10px;background:#0e1a18;border:1px solid var(--line);animation:tin .35s cubic-bezier(.2,.8,.2,1)}
 .toast b{display:block;font-family:var(--hd);letter-spacing:.06em}.toast span{font-size:13px;color:var(--mut)}
 .toast.ok{border-color:var(--grn)}.toast.gold{border-color:var(--yel)}.toast.bad{border-color:var(--red)}
 .toast.out{opacity:0;transform:translateY(-10px);transition:.4s}
@@ -118,27 +120,27 @@ body.guiding #nav{pointer-events:none;opacity:.25}
 /* rank */
 .rk{display:flex;align-items:center;gap:16px}
 .badge{width:96px;height:108px;flex:none}
-.rk .nm{font-family:var(--hd);font-size:26px;font-weight:700;line-height:1.05}
+.rk .nm{font-family:var(--ser);font-size:27px;font-weight:600;line-height:1.08;letter-spacing:-.01em;text-transform:none}
 .rk .rt{font-family:var(--hd);color:var(--mut)}.rk .rt b{color:var(--ink)}
 .ladder{display:flex;flex-direction:column-reverse;gap:4px}
 .rung{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;padding:8px 10px;border-radius:8px;background:var(--panel);font-size:14px}
 .rung i{width:14px;height:14px;transform:rotate(45deg);border-radius:3px;display:block;margin:auto;border:2px solid currentColor}
 .rung.got i{background:currentColor}.rung.me{outline:2px solid currentColor;animation:me 2.4s infinite}.rung em{font-style:normal;font-family:var(--hd);font-size:12px;color:var(--dim)}
-.rung.top{background:linear-gradient(90deg,#2a2208,#0b0f12 70%)}
+.rung.top{background:linear-gradient(90deg,#2a2208,#0d1317 70%)}
 @keyframes me{50%{outline-offset:2px}}
 .sk{display:grid;grid-template-columns:150px 1fr 30px;gap:8px;align-items:center;font-size:13px;margin-bottom:8px}
 .sk .bar{height:8px}.sk b{font-family:var(--hd);text-align:right;font-weight:600}
 .needs{display:grid;grid-template-columns:20px 1fr;gap:6px 8px;font-size:14px}
-.series{display:flex;gap:6px}.series i{width:22px;height:22px;border-radius:50%;border:2px solid #26302c}.series i.w{background:var(--grn);border-color:var(--grn)}.series i.l{background:var(--red);border-color:var(--red)}
+.series{display:flex;gap:6px}.series i{width:22px;height:22px;border-radius:50%;border:2px solid #232e33}.series i.w{background:var(--grn);border-color:var(--grn)}.series i.l{background:var(--red);border-color:var(--red)}
 /* ceremony */
-#cer{position:fixed;inset:0;z-index:300;background-color:#05080a;background-image:radial-gradient(circle at 50% 42%,rgba(24,34,29,1),rgba(3,5,7,1));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px}
+#cer{position:fixed;inset:0;z-index:300;background-color:#070a0c;background-image:radial-gradient(circle at 50% 42%,rgba(24,34,29,1),rgba(3,5,7,1));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px}
 #cer[hidden]{display:none}
 #cer #cerBody{display:flex;flex-direction:column;align-items:center;gap:12px;position:relative;z-index:1}
 #cer .cb{display:flex;justify-content:center;animation:forge 1.4s cubic-bezier(.2,.8,.2,1) both}
 @keyframes forge{0%{transform:scale(.2) rotate(-30deg);filter:brightness(4) blur(6px);opacity:0}60%{transform:scale(1.12) rotate(4deg);filter:brightness(2)}100%{transform:none;filter:none;opacity:1}}
 #cer .sweep{animation:sweep 2.2s .9s ease-in-out infinite}
 @keyframes sweep{0%{transform:translateX(-140px)}60%,100%{transform:translateX(160px)}}
-#cer .cn{font-family:var(--hd);font-size:34px;font-weight:700;letter-spacing:.04em;animation:rise .8s .9s both}
+#cer .cn{font-family:var(--ser);font-size:36px;font-weight:600;letter-spacing:.01em;text-transform:none;animation:rise .8s .9s both}
 #cer .cs{color:var(--mut);max-width:340px;animation:rise .8s 1.2s both}
 #cer .btn{animation:rise .6s 1.6s both}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}}
@@ -150,7 +152,7 @@ body.guiding #nav{pointer-events:none;opacity:.25}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* labs */
-.brief{padding:10px 12px;border-radius:8px;background:#17150a;border:1px solid #3a3410;font-size:14px;line-height:1.45;margin-bottom:8px}
+.brief{padding:10px 12px;border-radius:8px;background:#171308;border:1px solid #3a3410;font-size:14px;line-height:1.45;margin-bottom:8px}
 .art{background:#000;border:1px solid var(--line2);border-radius:10px;padding:8px 6px}
 .lnums{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:8px;font-family:var(--hd);text-align:center}
 .lnums .g{background:var(--panel);border-radius:8px;padding:6px 0}.lnums .g span{display:block;font-size:10px;color:var(--dim)}.lnums .g b{font-size:17px;font-weight:600}.lnums .g b.al{color:var(--red)}
@@ -160,53 +162,53 @@ body.guiding #nav{pointer-events:none;opacity:.25}
 .lc input[type=range]{width:100%;accent-color:var(--yel);height:34px}
 .ansbox{display:flex;flex-direction:column;gap:8px;margin-top:12px}.ansbox .btn{justify-content:flex-start;text-align:left;min-height:52px}
 /* slip school */
-.paper{background:var(--paper);color:#141414;font-family:'IBM Plex Mono',monospace;padding:14px 10px 16px;border-radius:2px}
-.paper .ph{text-align:center;font-family:var(--hd);font-weight:700;font-size:19px;letter-spacing:.02em}
+.paper{background:var(--paper);color:#1c1b18;font-family:'IBM Plex Mono',monospace;padding:14px 10px 16px;border-radius:2px}
+.paper .ph{text-align:center;font-family:var(--hd);font-weight:600;font-size:18px;letter-spacing:.06em}
 .paper .pmeta{display:flex;justify-content:space-between;font-size:10px;color:#444;padding:0 6px}
 .paper .psec{display:flex;align-items:center;gap:8px;margin-top:10px;font-weight:600;font-size:13px}
-.paper .psec i{width:20px;height:20px;border-radius:50%;background:#141414;color:var(--paper);font-style:normal;font-size:11px;display:flex;align-items:center;justify-content:center}
-.paper .prow{display:grid;grid-template-columns:1fr 58px 78px;align-items:center;gap:4px;min-height:32px;padding:0 6px;border:0;border-bottom:1px dotted #cfcdc8;background:transparent;text-align:left;font:400 12px 'IBM Plex Mono',monospace;color:#141414;width:100%}
+.paper .psec i{width:20px;height:20px;border-radius:50%;background:#1c1b18;color:var(--paper);font-style:normal;font-size:11px;display:flex;align-items:center;justify-content:center}
+.paper .prow{display:grid;grid-template-columns:1fr 58px 78px;align-items:center;gap:4px;min-height:32px;padding:0 6px;border:0;border-bottom:1px dotted #cfcdc8;background:transparent;text-align:left;font:400 12px 'IBM Plex Mono',monospace;color:#1c1b18;width:100%}
 .paper .prow b{text-align:right;font-weight:600}.paper .prow em{font-style:normal;color:#555;font-size:10px;line-height:1.25;padding-left:6px}
-.paper .prow.hi{background:#ffe1e5;color:var(--pink)}.paper .prow.hi b{color:var(--pink)}
-.paper .prow.seen{background:#eef6ef}
-.paper .hand{font-family:'Caveat',cursive;font-size:22px;color:#1d2f8f;display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;padding:8px 6px 0;margin-top:8px;border-top:1px dashed #141414}
+.paper .prow.hi{background:#f6e3e2;color:var(--pink)}.paper .prow.hi b{color:var(--pink)}
+.paper .prow.seen{background:#eef4f0}
+.paper .hand{font-family:'Caveat',cursive;font-size:22px;color:#22306e;display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;padding:8px 6px 0;margin-top:8px;border-top:1px dashed #1c1b18}
 #sheet{position:fixed;inset:0;z-index:150;background:rgba(2,4,6,.72);display:flex;align-items:flex-end}
 #sheet[hidden]{display:none}
-.sh{width:100%;max-width:560px;margin:0 auto;max-height:88vh;overflow:auto;background:var(--paper);color:#141414;border-radius:16px 16px 0 0;padding:10px 18px 24px;animation:up .28s cubic-bezier(.2,.8,.2,1)}
+.sh{width:100%;max-width:560px;margin:0 auto;max-height:88vh;overflow:auto;background:var(--paper);color:#1c1b18;border-radius:16px 16px 0 0;padding:10px 18px 24px;animation:up .28s cubic-bezier(.2,.8,.2,1)}
 @keyframes up{from{transform:translateY(40px)}}
 .sh .grip{width:40px;height:4px;border-radius:2px;background:#cfcdc8;margin:0 auto 10px}
-.sh h3{margin:2px 0 0;font-family:var(--hd);font-size:26px}
+.sh h3{margin:2px 0 0;font-family:var(--ser);font-weight:600;font-size:27px;line-height:1.15}
 .sh .val{font-family:var(--hd);font-size:28px;font-weight:600;color:var(--pink);text-align:right;line-height:1}
-.sh .tabs{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid #141414;margin:12px 0;font-family:'IBM Plex Mono',monospace;font-size:11px}
-.sh .tabs button{min-height:40px;border:0;border-left:1px solid #141414;background:transparent;color:#141414}
-.sh .tabs button:first-child{border-left:0}.sh .tabs button.on{background:#141414;color:var(--paper)}
+.sh .tabs{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid #1c1b18;margin:12px 0;font-family:'IBM Plex Mono',monospace;font-size:11px}
+.sh .tabs button{min-height:40px;border:0;border-left:1px solid #1c1b18;background:transparent;color:#1c1b18}
+.sh .tabs button:first-child{border-left:0}.sh .tabs button.on{background:#1c1b18;color:var(--paper)}
 .sh .body{font-family:'IBM Plex Sans',sans-serif;font-size:15px;line-height:1.5}
-.sh .body b{color:#141414}
+.sh .body b{color:#1c1b18}
 .sh .trap{border:2px solid var(--pink);padding:10px 12px;margin-top:10px;font-size:14px}
 .sh .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
-.sh .acts .btn{border-color:#c9c7c2;color:#141414;background:#f1f0ec;box-shadow:0 3px 0 #a9a7a2}
+.sh .acts .btn{border-color:#c9c7c2;color:#1c1b18;background:#f1f0ec;box-shadow:0 3px 0 #a9a7a2}
 .sh .acts .btn.go{background:var(--pink);border-color:var(--pink);color:#fff;box-shadow:0 3px 0 #6b0a1a}
 
 /* ---------- case rounds ---------- */
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
-.crs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;border-top:1px solid #1b2420;padding-top:10px}
+.crs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;border-top:1px solid #19232a;padding-top:10px}
 .crs div{text-align:center}
 .crs b{display:block;font-family:var(--hd);font-size:22px;font-weight:600}
 .crs span{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;color:var(--dim)}
 .qh{display:flex;align-items:center;gap:10px;margin-top:16px}
 .qh span{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.12em;color:var(--dim);white-space:nowrap}
-.qbar{flex:1;height:4px;border-radius:2px;background:#1b2420;overflow:hidden}
+.qbar{flex:1;height:4px;border-radius:2px;background:#19232a;overflow:hidden}
 .qbar i{display:block;height:100%;background:var(--yel);transition:width .4s cubic-bezier(.2,.8,.2,1)}
-#dQ h3{font-family:var(--hd);font-size:21px;margin:8px 0 2px;line-height:1.25}
+#dQ h3{font-family:var(--ser);font-weight:600;font-size:23px;margin:8px 0 2px;line-height:1.25}
 .ansbox .btn.ok{border-color:var(--grn);background:rgba(61,220,132,.12)}
 .ansbox .btn.no{border-color:var(--red);background:rgba(255,107,107,.12)}
-.why{margin-top:12px;border-left:2px solid #26302c;padding:2px 0 2px 12px;animation:rise .35s both}
+.why{margin-top:12px;border-left:2px solid #232e33;padding:2px 0 2px 12px;animation:rise .35s both}
 .why p{margin:4px 0 12px;font-size:15px;color:var(--mut)}
 .why b{color:var(--ink)}
 .cbrief{margin-top:14px;font-size:14px;color:var(--mut);line-height:1.5}
 .cbrief b{display:block;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;margin-top:6px}
 .sh .rl{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dotted #cfcdc8}
-.sh .rl span.y{color:#0a7a3d;font-weight:700}.sh .rl span.n{color:var(--pink);font-weight:700}
+.sh .rl span.y{color:#0a6b4c;font-weight:700}.sh .rl span.n{color:var(--pink);font-weight:700}
 .sh .rl b{display:block;font-size:14px}
 .sh .rl div span{display:block;font-size:13px;color:#555;margin-top:2px}
 
@@ -228,14 +230,52 @@ body.guiding #nav{pointer-events:none;opacity:.25}
 #exBar #exT{font-family:var(--hd);font-size:20px;font-weight:600;letter-spacing:0}
 #exBar #exT.low{color:var(--red);animation:blink .6s steps(2) infinite}
 @keyframes blink{50%{opacity:.25}}
-#exBar .exp{height:3px;background:#1b2420;margin-top:6px}
+#exBar .exp{height:3px;background:#19232a;margin-top:6px}
 #exBar .exp i{display:block;height:100%;background:var(--yel);transition:width .25s linear}
 #exBar:not([hidden])~.view .wrap,body:has(#exBar:not([hidden])) .view .wrap{padding-top:62px}
 .exst{font-size:15px;color:var(--mut);margin:8px 0 10px}
-#exBody h3{font-family:var(--hd);font-size:21px;margin:14px 0 2px;line-height:1.25}
+#exBody h3{font-family:var(--ser);font-weight:600;font-size:23px;margin:14px 0 2px;line-height:1.25}
 
 .knob[hidden]{display:none}
 body:has(#exBar:not([hidden])) #toasts{top:calc(74px + env(safe-area-inset-top))}
+
+/* type finish */
+h2,h3{letter-spacing:-.01em}
+.nums,.lnums,.crs b,.kr output,#sGas,#sSpo2,.rk .rt,.sk b,#exBar #exT,.chan .big b,.delta{font-variant-numeric:tabular-nums}
+.mi em,.toast b,.alarm,#nav a,.rung em,.gdwho,.gdok{font-family:var(--lab);font-weight:500;letter-spacing:.12em;text-transform:uppercase}
+.mi em,#nav a,.rung em{font-size:10.5px}
+.toast b{font-size:11px;letter-spacing:.14em;margin-bottom:3px;color:var(--mut)}
+.alarm{font-size:11px;letter-spacing:.14em}
+.gdok{font-size:11px}
+#exBody h2{font-family:var(--ser);font-weight:600}
+.card h2,.card h3{font-family:var(--ser);font-weight:600}
+.sh .body,.why p,.cbrief,.brief{font-size:15px;line-height:1.55}
+.brief em,.sh .body em{font-family:var(--ser);font-style:italic}
+
+/* ---------- finish: restraint on fills, hairlines, type scale ---------- */
+.card{border-radius:12px;border-color:var(--line2)}
+.start{border-radius:14px}
+.btn{border-radius:9px;border-color:#283439;font-weight:500;letter-spacing:.01em}
+.btn:active{transform:translateY(1px)}
+.btn.go{background:#2c8f7b;border-color:#2c8f7b;color:#f0faf7;font-weight:600}
+.btn.y{background:#9d7a2c;border-color:#9d7a2c;color:#fdf7e8;font-weight:600}
+.btn.r{background:transparent;border-color:#6d2f2c;color:#e2857f;font-weight:600}
+.ansbox .btn{font-weight:400}
+/* segmented mode control: a quiet underline, not a slab of colour */
+.seg{background:var(--panel);border:1px solid var(--line2);border-radius:10px;overflow:hidden}
+.seg button{background:transparent;color:var(--mut);border:0;border-bottom:2px solid transparent;font-weight:500}
+.seg button.on{background:#101b20;color:var(--ink);border-bottom-color:var(--cyn)}
+/* rank name and division */
+.rk .nm,.rankchip .nm{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+.rk .nm{font-size:25px}
+.rankchip .nm{font-family:var(--ser);font-weight:600;font-size:17px;letter-spacing:0;text-transform:none}
+.nm .dv{font-family:var(--lab);font-weight:500;font-size:11px;letter-spacing:.16em;opacity:.75}
+.rk .rt{font-family:'IBM Plex Sans',sans-serif;font-size:14px;color:var(--mut)}
+.rk .rt b{font-family:var(--hd);font-size:17px}
+/* hairline separation instead of boxes where it crowds */
+.needs{font-size:14.5px}
+.sk span:first-child{font-size:14.5px}
+#cer .cn{letter-spacing:0}
 </style></head><body>
 <div id="toasts" aria-live="polite"></div>
 
@@ -398,8 +438,8 @@ class VMon{constructor(cv,getSrc,opt){this.cv=cv;this.get=getSrc;this.o=opt||{};
       const tr=this.cur.trace,k=Math.min(tr.t.length-1,this.ci);this.buf.p[this.x]=tr.p[k];this.buf.f[this.x]=tr.f[k];this.buf.v[this.x]=tr.v[k];
       this.ci+=Math.max(1,Math.round(1/pxs/this.cur.dt));this.x=(this.x+1)%this.W;}
     const s=src.sim.m;this.sc={p:Math.max(30,Math.ceil((Math.max(s.ppeak,src.S.peep+5)+6)/10)*10),f:Math.max(60,Math.ceil(Math.max(...src.sim.trace.f.map(Math.abs))/30)*30+15),v:Math.max(400,Math.ceil((Math.max(...src.sim.trace.v)+100)/100)*100)};}
-  draw(){const c=this.ctx,W=this.W,H=this.H,ch=this.o.mini?[['p','Paw','cmH₂O','#ffd24a']]:[['p','Paw','cmH₂O','#ffd24a'],['f','Flow','L/min','#4cf08f'],['v','Volume','mL','#5ad1ff']];
-    c.fillStyle='#0a0d13';c.fillRect(0,0,W,H);const h=H/ch.length;c.font='600 11px "IBM Plex Mono",monospace';
+  draw(){const c=this.ctx,W=this.W,H=this.H,ch=this.o.mini?[['p','Paw','cmH₂O','#ddb05a']]:[['p','Paw','cmH₂O','#ddb05a'],['f','Flow','L/min','#4fc9a6'],['v','Volume','mL','#6fb8ef']];
+    c.fillStyle='#080c0f';c.fillRect(0,0,W,H);const h=H/ch.length;c.font='600 11px "IBM Plex Mono",monospace';
     ch.forEach(([k,lab,u,col],j)=>{const y0=j*h,sc=this.sc[k],bi=k==='f',ymap=v=>bi?y0+h/2-(v/sc)*(h/2-8):y0+h-6-(v/sc)*(h-16);
       c.strokeStyle='rgba(255,255,255,.07)';c.lineWidth=1;for(let g=0;g<=4;g++){const yy=y0+6+g*(h-12)/4;c.beginPath();c.moveTo(0,yy);c.lineTo(W,yy);c.stroke()}
       if(bi){c.strokeStyle='rgba(255,255,255,.22)';c.beginPath();c.moveTo(0,y0+h/2);c.lineTo(W,y0+h/2);c.stroke()}
@@ -426,19 +466,19 @@ function recordSkill(k,score){const s=P.skills[k]||(P.skills[k]={m:0,n:0});s.n++
 /* tiers: a long, brutal ladder. Rating moves slowly (K falls as you climb), every new tier needs a
    promotion series, you can be demoted, and the top tiers decay if you stop playing. */
 const TIERS=[
- {n:'Medical Student',r:0,c:'#8a9a92'},
- {n:'Intern',r:300,c:'#a7b4ad'},
- {n:'Resident',r:600,c:'#3ddc84'},
- {n:'Senior Resident',r:900,c:'#3ddc84'},
- {n:'Registrar',r:1200,c:'#4cc9f0'},
- {n:'Senior Registrar',r:1450,c:'#4cc9f0'},
- {n:'Fellow',r:1700,c:'#7b8cff',need:{basics:1}},
- {n:'Attending',r:1950,c:'#7b8cff',need:{skill:55,cases:150}},
- {n:'Consultant',r:2200,c:'#c38bff',need:{skill:65,cases:250}},
- {n:'Senior Consultant',r:2450,c:'#c38bff',need:{skill:75,cases:350}},
- {n:'Intensivist',r:2700,c:'#ff9a4c',need:{skill:82,cases:450,hard:[50,0.85]}},
- {n:'Master Intensivist',r:2950,c:'#ff6b6b',need:{skill:88,cases:600,hard:[100,0.9]}},
- {n:'Legend',r:3200,c:'#ffd23f',need:{skill:92,cases:800,hard:[100,0.95],exam:1}}];
+ {n:'Medical Student',r:0,c:'#7a858a'},
+ {n:'Intern',r:300,c:'#93a0a6'},
+ {n:'Resident',r:600,c:'#6fae92'},
+ {n:'Senior Resident',r:900,c:'#4f9e86'},
+ {n:'Registrar',r:1200,c:'#5a93b8'},
+ {n:'Senior Registrar',r:1450,c:'#4b7fae'},
+ {n:'Fellow',r:1700,c:'#6e7fb5',need:{basics:1}},
+ {n:'Attending',r:1950,c:'#7f78bd',need:{skill:55,cases:150}},
+ {n:'Consultant',r:2200,c:'#9a7bb5',need:{skill:65,cases:250}},
+ {n:'Senior Consultant',r:2450,c:'#a9719c',need:{skill:75,cases:350}},
+ {n:'Intensivist',r:2700,c:'#b5844f',need:{skill:82,cases:450,hard:[50,0.85]}},
+ {n:'Master Intensivist',r:2950,c:'#b85f4a',need:{skill:88,cases:600,hard:[100,0.9]}},
+ {n:'Legend',r:3200,c:'#c9a227',need:{skill:92,cases:800,hard:[100,0.95],exam:1}}];
 const HARD=2400;
 const casesPlayed=()=>P.hist.length+(P.histOld||0);
 const minSkill=()=>Math.min(...SKILLS.map(s=>skillOf(s[0])));
@@ -600,7 +640,7 @@ const VMISSIONS=[
  load:{title:'V1 · Meet the monitor',sub:'Post-op, normal lungs',pk:'normal',S:{mode:'VC',vt:480,rr:14,peep:5,fio2:0.4,ti:1.0,h:172,sex:'M'},lock:['vt','rr','peep','fio2','ti','pinsp','ps','mode']},
  steps:[
  {say:'This is a ventilator screen. You will learn it one piece at a time. <b>Nothing can go wrong here.</b>',wait:'next'},
- {target:'#sCv',hand:false,say:'Three waveforms sweep left to right, one breath at a time. <b style="color:#ffd23f">Yellow is pressure</b> in the airway, <b style="color:#4cf08f">green is flow</b> in and out, <b style="color:#5ad1ff">blue is volume</b>.',wait:'next'},
+ {target:'#sCv',hand:false,say:'Three waveforms sweep left to right, one breath at a time. <b style="color:#d9a94c">Yellow is pressure</b> in the airway, <b style="color:#4fc9a6">green is flow</b> in and out, <b style="color:#6fb8ef">blue is volume</b>.',wait:'next'},
  {target:'#n-ppeak',say:'<b>Peak pressure</b>: the highest pressure in each breath. It rises when the airway is narrow OR the lung is stiff. Keep it under 40.',wait:'next'},
  {target:'#n-vte',say:'<b>VTe</b> is the volume that came back out, in mL, and per kg of predicted body weight underneath.',wait:'next'},
  {target:'#sSpo2',say:'<b>SpO₂</b> comes from the pulse oximeter and is live. Everything else about the blood needs a gas.',wait:'next'},
@@ -754,56 +794,56 @@ function labRun(){const m=LB.m=gasOf(LB.g);
 function artSeesaw(m){const tilt=Math.max(-14,Math.min(14,(7.4-m.ph)*70));const co2r=12+m.pco2*0.42,hr=10+m.hco3*0.75;
   const x=Math.max(30,Math.min(330,30+(m.ph-6.9)/0.8*300));
   return `<svg viewBox="0 -14 360 264" width="100%" height="244" role="img" aria-label="Seesaw. pH ${m.ph}, CO2 ${m.pco2}, bicarbonate ${m.hco3}">
-   <rect x="30" y="18" width="300" height="10" rx="5" fill="#16211d"/><rect x="${30+(7.35-6.9)/0.8*300}" y="18" width="${0.1/0.8*300}" height="10" fill="#18744a"/>
-   <path d="M${x} 10 V34" stroke="#fff" stroke-width="3"/><text x="${x}" y="6" fill="${m.ph<7.35?'#ff6b6b':m.ph>7.45?'#7fd8f5':'#3ddc84'}" font-size="15" font-weight="700" font-family="Chakra Petch" text-anchor="middle">pH ${m.ph.toFixed(2)}</text>
-   <text x="30" y="46" fill="#8a9a92" font-size="10" font-family="Chakra Petch">6.9</text><text x="330" y="46" fill="#8a9a92" font-size="10" font-family="Chakra Petch" text-anchor="end">7.7</text>
-   <g transform="translate(180,160) rotate(${tilt})"><rect x="-150" y="-5" width="300" height="10" rx="5" fill="#e3ece7"/>
-    <circle cx="-110" cy="${-co2r-5}" r="${co2r}" fill="#4cc9f0"/><text x="-110" y="${-co2r-2}" fill="#021016" font-size="12" font-weight="700" font-family="Chakra Petch" text-anchor="middle">CO₂</text><text x="-110" y="${-co2r+12}" fill="#021016" font-size="11" font-family="Chakra Petch" text-anchor="middle">${m.pco2}</text>
-    <circle cx="110" cy="${-hr-5}" r="${hr}" fill="#ffd23f"/><text x="110" y="${-hr-1}" fill="#1a1500" font-size="11" font-weight="700" font-family="Chakra Petch" text-anchor="middle">HCO₃</text><text x="110" y="${-hr+11}" fill="#1a1500" font-size="11" font-family="Chakra Petch" text-anchor="middle">${m.hco3}</text></g>
-   <path d="M180 158 L156 215 H204 Z" fill="#e3ece7"/><rect x="140" y="215" width="80" height="8" rx="4" fill="#e3ece7"/>
-   <text x="70" y="240" fill="#4cc9f0" font-size="11" font-family="Chakra Petch">ACID · lungs</text><text x="330" y="240" fill="#ffd23f" font-size="11" font-family="Chakra Petch" text-anchor="end">BASE · kidneys</text></svg>`}
+   <rect x="30" y="18" width="300" height="10" rx="5" fill="#161f24"/><rect x="${30+(7.35-6.9)/0.8*300}" y="18" width="${0.1/0.8*300}" height="10" fill="#18744a"/>
+   <path d="M${x} 10 V34" stroke="#fff" stroke-width="3"/><text x="${x}" y="6" fill="${m.ph<7.35?'#d9564f':m.ph>7.45?'#8ec6ef':'#3fb79b'}" font-size="15" font-weight="700" font-family="IBM Plex Sans Condensed" text-anchor="middle">pH ${m.ph.toFixed(2)}</text>
+   <text x="30" y="46" fill="#6d7a80" font-size="10" font-family="IBM Plex Sans Condensed">6.9</text><text x="330" y="46" fill="#6d7a80" font-size="10" font-family="IBM Plex Sans Condensed" text-anchor="end">7.7</text>
+   <g transform="translate(180,160) rotate(${tilt})"><rect x="-150" y="-5" width="300" height="10" rx="5" fill="#e7edf0"/>
+    <circle cx="-110" cy="${-co2r-5}" r="${co2r}" fill="#5aa9e6"/><text x="-110" y="${-co2r-2}" fill="#04120f" font-size="12" font-weight="700" font-family="IBM Plex Sans Condensed" text-anchor="middle">CO₂</text><text x="-110" y="${-co2r+12}" fill="#04120f" font-size="11" font-family="IBM Plex Sans Condensed" text-anchor="middle">${m.pco2}</text>
+    <circle cx="110" cy="${-hr-5}" r="${hr}" fill="#d9a94c"/><text x="110" y="${-hr-1}" fill="#1a1304" font-size="11" font-weight="700" font-family="IBM Plex Sans Condensed" text-anchor="middle">HCO₃</text><text x="110" y="${-hr+11}" fill="#1a1304" font-size="11" font-family="IBM Plex Sans Condensed" text-anchor="middle">${m.hco3}</text></g>
+   <path d="M180 158 L156 215 H204 Z" fill="#e7edf0"/><rect x="140" y="215" width="80" height="8" rx="4" fill="#e7edf0"/>
+   <text x="70" y="240" fill="#5aa9e6" font-size="11" font-family="IBM Plex Sans Condensed">ACID · lungs</text><text x="330" y="240" fill="#d9a94c" font-size="11" font-family="IBM Plex Sans Condensed" text-anchor="end">BASE · kidneys</text></svg>`}
 function artTime(m,g){const pts=[];for(let h=0;h<=96;h+=4){const mm=gasOf(Object.assign({},g,{hours:h}));pts.push([30+h/96*310,230-(mm.ph-6.8)/0.9*200])}
   const now=30+Math.min(96,g.hours)/96*310,ny=230-(m.ph-6.8)/0.9*200;
   return `<svg viewBox="0 0 360 250" width="100%" height="236" role="img" aria-label="pH over 96 hours, now ${m.ph}">
-   <rect x="30" y="${230-(7.45-6.8)/0.9*200}" width="310" height="${0.1/0.9*200}" fill="#3ddc84" fill-opacity=".10"/>
-   <text x="34" y="${230-(7.45-6.8)/0.9*200-4}" fill="#3ddc84" font-size="10" font-family="Chakra Petch">normal 7.35–7.45</text>
-   <path d="M30 20 V230 H345" fill="none" stroke="#26302c"/>
-   <path d="M${pts.map(p=>p[0].toFixed(0)+' '+p[1].toFixed(0)).join(' L')}" fill="none" stroke="#ffd23f" stroke-width="2.4" transform="translate(0,0)" style="transition:all .3s"/>
-   <path d="M${now} 20 V230" stroke="#ffd23f" stroke-opacity=".5" stroke-dasharray="3 3"/><circle cx="${now}" cy="${ny}" r="7" fill="#ffd23f"/><circle cx="${now}" cy="${ny}" r="12" fill="none" stroke="#ffd23f" stroke-opacity=".4"/>
-   ${[0,24,48,72,96].map(h=>`<text x="${30+h/96*310}" y="246" fill="#8a9a92" font-size="10" font-family="Chakra Petch" text-anchor="middle">${h?h+'h':'0'}</text>`).join('')}
-   <text x="345" y="${ny-12}" fill="#ffd23f" font-size="12" font-weight="700" font-family="Chakra Petch" text-anchor="end">pH ${m.ph.toFixed(2)}</text>
-   <text x="345" y="${ny+4}" fill="#8a9a92" font-size="10" font-family="Chakra Petch" text-anchor="end">kidneys ${Math.round(m.kid*100)}% of the way</text></svg>`}
+   <rect x="30" y="${230-(7.45-6.8)/0.9*200}" width="310" height="${0.1/0.9*200}" fill="#3fb79b" fill-opacity=".10"/>
+   <text x="34" y="${230-(7.45-6.8)/0.9*200-4}" fill="#3fb79b" font-size="10" font-family="IBM Plex Sans Condensed">normal 7.35–7.45</text>
+   <path d="M30 20 V230 H345" fill="none" stroke="#232e33"/>
+   <path d="M${pts.map(p=>p[0].toFixed(0)+' '+p[1].toFixed(0)).join(' L')}" fill="none" stroke="#d9a94c" stroke-width="2.4" transform="translate(0,0)" style="transition:all .3s"/>
+   <path d="M${now} 20 V230" stroke="#d9a94c" stroke-opacity=".5" stroke-dasharray="3 3"/><circle cx="${now}" cy="${ny}" r="7" fill="#d9a94c"/><circle cx="${now}" cy="${ny}" r="12" fill="none" stroke="#d9a94c" stroke-opacity=".4"/>
+   ${[0,24,48,72,96].map(h=>`<text x="${30+h/96*310}" y="246" fill="#6d7a80" font-size="10" font-family="IBM Plex Sans Condensed" text-anchor="middle">${h?h+'h':'0'}</text>`).join('')}
+   <text x="345" y="${ny-12}" fill="#d9a94c" font-size="12" font-weight="700" font-family="IBM Plex Sans Condensed" text-anchor="end">pH ${m.ph.toFixed(2)}</text>
+   <text x="345" y="${ny+4}" fill="#6d7a80" font-size="10" font-family="IBM Plex Sans Condensed" text-anchor="end">kidneys ${Math.round(m.kid*100)}% of the way</text></svg>`}
 function artIons(m){const sc=1.55,base=300;const h=v=>v*sc;
   const agH=h(m.agc<0?0:m.ag),hH=h(m.hco3),clH=h(m.cl);
   return `<svg viewBox="0 0 360 320" width="100%" height="300" role="img" aria-label="Cations sodium ${m.na}. Anions chloride ${m.cl}, bicarbonate ${m.hco3}, gap ${m.ag}">
-   <text x="95" y="12" fill="#8a9a92" font-size="11" font-family="Chakra Petch" text-anchor="middle">CATIONS +</text><text x="250" y="12" fill="#8a9a92" font-size="11" font-family="Chakra Petch" text-anchor="middle">ANIONS −</text>
-   <rect x="45" y="${base-h(m.na)}" width="100" height="${h(m.na)}" rx="4" fill="#4cc9f0" fill-opacity=".85"/>
-   <text x="95" y="${base-h(m.na)/2}" fill="#021016" font-size="15" font-weight="700" font-family="Chakra Petch" text-anchor="middle">Na⁺</text><text x="95" y="${base-h(m.na)/2+16}" fill="#021016" font-size="13" font-family="Chakra Petch" text-anchor="middle">${m.na}</text>
-   <rect x="200" y="${base-clH-hH-agH}" width="100" height="${agH}" rx="4" fill="#9a8cff"/><text x="250" y="${base-clH-hH-agH/2+4}" fill="#0d0a24" font-size="11" font-weight="700" font-family="Chakra Petch" text-anchor="middle">GAP ${m.ag}</text>
-   <rect x="200" y="${base-clH-hH}" width="100" height="${hH}" rx="4" fill="#ffd23f"/><text x="250" y="${base-clH-hH/2+4}" fill="#1a1500" font-size="11" font-weight="700" font-family="Chakra Petch" text-anchor="middle">HCO₃ ${m.hco3}</text>
-   <rect x="200" y="${base-clH}" width="100" height="${clH}" rx="4" fill="#3ddc84" fill-opacity=".85"/><text x="250" y="${base-clH/2}" fill="#04110a" font-size="15" font-weight="700" font-family="Chakra Petch" text-anchor="middle">Cl⁻</text><text x="250" y="${base-clH/2+16}" fill="#04110a" font-size="13" font-family="Chakra Petch" text-anchor="middle">${m.cl}</text>
-   ${m.agc-m.ag>1?`<rect x="196" y="${base-clH-hH-agH-h(m.agc-m.ag)}" width="108" height="${h(m.agc-m.ag)}" rx="3" fill="none" stroke="#9a8cff" stroke-dasharray="3 3"/><text x="310" y="${base-clH-hH-agH-2}" fill="#b3a8ff" font-size="10" font-family="Chakra Petch">+${r1(m.agc-m.ag)} albumin</text>`:''}
-   <text x="180" y="316" fill="#8a9a92" font-size="10" font-family="Chakra Petch" text-anchor="middle">corrected gap ${m.agc}${m.dr?' · delta ratio '+(m.dr>=9?'very high':m.dr):''}</text></svg>`}
-function artOxy(m,g){const sc=0.62,base=250;const bar=(x,v,c,l,tc)=>`<rect x="${x}" y="${base-v*sc}" width="86" height="${v*sc}" rx="4" fill="${c}"/><text x="${x+43}" y="${base-v*sc-8}" fill="#e3ece7" font-size="17" font-weight="700" font-family="Chakra Petch" text-anchor="middle">${Math.round(v)}</text><text x="${x+43}" y="${base-8}" fill="${tc}" font-size="10" font-weight="700" font-family="Chakra Petch" text-anchor="middle">${l}</text>`;
+   <text x="95" y="12" fill="#6d7a80" font-size="11" font-family="IBM Plex Sans Condensed" text-anchor="middle">CATIONS +</text><text x="250" y="12" fill="#6d7a80" font-size="11" font-family="IBM Plex Sans Condensed" text-anchor="middle">ANIONS −</text>
+   <rect x="45" y="${base-h(m.na)}" width="100" height="${h(m.na)}" rx="4" fill="#5aa9e6" fill-opacity=".85"/>
+   <text x="95" y="${base-h(m.na)/2}" fill="#04120f" font-size="15" font-weight="700" font-family="IBM Plex Sans Condensed" text-anchor="middle">Na⁺</text><text x="95" y="${base-h(m.na)/2+16}" fill="#04120f" font-size="13" font-family="IBM Plex Sans Condensed" text-anchor="middle">${m.na}</text>
+   <rect x="200" y="${base-clH-hH-agH}" width="100" height="${agH}" rx="4" fill="#8b8ad0"/><text x="250" y="${base-clH-hH-agH/2+4}" fill="#0d0a24" font-size="11" font-weight="700" font-family="IBM Plex Sans Condensed" text-anchor="middle">GAP ${m.ag}</text>
+   <rect x="200" y="${base-clH-hH}" width="100" height="${hH}" rx="4" fill="#d9a94c"/><text x="250" y="${base-clH-hH/2+4}" fill="#1a1304" font-size="11" font-weight="700" font-family="IBM Plex Sans Condensed" text-anchor="middle">HCO₃ ${m.hco3}</text>
+   <rect x="200" y="${base-clH}" width="100" height="${clH}" rx="4" fill="#3fb79b" fill-opacity=".85"/><text x="250" y="${base-clH/2}" fill="#04130e" font-size="15" font-weight="700" font-family="IBM Plex Sans Condensed" text-anchor="middle">Cl⁻</text><text x="250" y="${base-clH/2+16}" fill="#04130e" font-size="13" font-family="IBM Plex Sans Condensed" text-anchor="middle">${m.cl}</text>
+   ${m.agc-m.ag>1?`<rect x="196" y="${base-clH-hH-agH-h(m.agc-m.ag)}" width="108" height="${h(m.agc-m.ag)}" rx="3" fill="none" stroke="#8b8ad0" stroke-dasharray="3 3"/><text x="310" y="${base-clH-hH-agH-2}" fill="#a3a0d8" font-size="10" font-family="IBM Plex Sans Condensed">+${r1(m.agc-m.ag)} albumin</text>`:''}
+   <text x="180" y="316" fill="#6d7a80" font-size="10" font-family="IBM Plex Sans Condensed" text-anchor="middle">corrected gap ${m.agc}${m.dr?' · delta ratio '+(m.dr>=9?'very high':m.dr):''}</text></svg>`}
+function artOxy(m,g){const sc=0.62,base=250;const bar=(x,v,c,l,tc)=>`<rect x="${x}" y="${base-v*sc}" width="86" height="${v*sc}" rx="4" fill="${c}"/><text x="${x+43}" y="${base-v*sc-8}" fill="#e7edf0" font-size="17" font-weight="700" font-family="IBM Plex Sans Condensed" text-anchor="middle">${Math.round(v)}</text><text x="${x+43}" y="${base-8}" fill="${tc}" font-size="10" font-weight="700" font-family="IBM Plex Sans Condensed" text-anchor="middle">${l}</text>`;
   const insp=g.fio2*713;
   return `<svg viewBox="0 0 350 270" width="100%" height="258" role="img" aria-label="Inspired ${Math.round(insp)}, alveolar ${m.PA}, arterial ${m.pao2}, A-a gradient ${m.aa}">
-   <path d="M10 250 H340" stroke="#26302c"/>
-   ${bar(20,insp,'#4cc9f0','AIR IN','#021016')}${bar(125,m.PA,'#2f93bb','ALVEOLUS','#021016')}${bar(230,m.pao2,m.pao2<60?'#ff6b6b':'#7ac6a0','ARTERY','#04110a')}
-   <path d="M222 ${base-m.PA*sc} V${base-m.pao2*sc-6}" stroke="#ff6b6b" stroke-width="2" stroke-dasharray="4 3"/><path d="M216 ${base-m.pao2*sc-12} L222 ${base-m.pao2*sc-2} L228 ${base-m.pao2*sc-12}" fill="none" stroke="#ff6b6b" stroke-width="2"/>
-   <text x="236" y="${base-m.PA*sc+16}" fill="#ff8a8a" font-size="12" font-weight="700" font-family="Chakra Petch">A–a ${m.aa}</text>
-   <text x="236" y="${base-m.PA*sc+30}" fill="#ff8a8a" font-size="10" font-family="Chakra Petch">${m.aa>25?'too big: shunt or V/Q':'normal'}</text>
-   <text x="112" y="${base-insp*sc+20}" fill="#8a9a92" font-size="10" font-family="Chakra Petch">−CO₂</text>
-   <text x="175" y="266" fill="#8a9a92" font-size="10" font-family="Chakra Petch" text-anchor="middle">P/F ${m.pf} · SpO₂ ${Math.round(m.spo2)}%</text></svg>`}
+   <path d="M10 250 H340" stroke="#232e33"/>
+   ${bar(20,insp,'#5aa9e6','AIR IN','#04120f')}${bar(125,m.PA,'#2f93bb','ALVEOLUS','#04120f')}${bar(230,m.pao2,m.pao2<60?'#d9564f':'#7ac6a0','ARTERY','#04130e')}
+   <path d="M222 ${base-m.PA*sc} V${base-m.pao2*sc-6}" stroke="#d9564f" stroke-width="2" stroke-dasharray="4 3"/><path d="M216 ${base-m.pao2*sc-12} L222 ${base-m.pao2*sc-2} L228 ${base-m.pao2*sc-12}" fill="none" stroke="#d9564f" stroke-width="2"/>
+   <text x="236" y="${base-m.PA*sc+16}" fill="#e0736c" font-size="12" font-weight="700" font-family="IBM Plex Sans Condensed">A–a ${m.aa}</text>
+   <text x="236" y="${base-m.PA*sc+30}" fill="#e0736c" font-size="10" font-family="IBM Plex Sans Condensed">${m.aa>25?'too big: shunt or V/Q':'normal'}</text>
+   <text x="112" y="${base-insp*sc+20}" fill="#6d7a80" font-size="10" font-family="IBM Plex Sans Condensed">−CO₂</text>
+   <text x="175" y="266" fill="#6d7a80" font-size="10" font-family="IBM Plex Sans Condensed" text-anchor="middle">P/F ${m.pf} · SpO₂ ${Math.round(m.spo2)}%</text></svg>`}
 function artMap(m){const X=p=>20+Math.min(100,p)/100*320, Y=h=>230-Math.min(45,h)/45*210;
   const iso=ph=>{const a=[];for(let p=10;p<=100;p+=10){const h=0.03*p*Math.pow(10,ph-6.1);if(h<=45)a.push([X(p),Y(h)])}return a.map(q=>q[0].toFixed(0)+' '+q[1].toFixed(0)).join(' L')};
   return `<svg viewBox="0 0 360 250" width="100%" height="236" role="img" aria-label="Acid-base map, CO2 ${m.pco2} against bicarbonate ${m.hco3}, pH ${m.ph}">
-   <path d="M20 20 V230 H340" fill="none" stroke="#26302c"/>
-   ${[[7.0,'#ff6b6b'],[7.2,'#ff9a6b'],[7.4,'#e3ece7'],[7.6,'#4cc9f0']].map(([p,c])=>`<path d="M${iso(p)}" fill="none" stroke="${c}" stroke-opacity=".55" stroke-dasharray="${p===7.4?'':'3 4'}"/>`).join('')}
-   <rect x="${X(35)}" y="${Y(26)}" width="${X(45)-X(35)}" height="${Y(22)-Y(26)}" fill="none" stroke="#3ddc84"/>
-   <text x="${X(42)}" y="16" fill="#c9d4ce" font-size="10" font-family="Chakra Petch">pH 7.4</text>
-   <text x="26" y="36" fill="#7fd8f5" font-size="10" font-family="Chakra Petch" letter-spacing="1">ALKALAEMIA</text><text x="334" y="222" fill="#ff8a8a" font-size="10" font-family="Chakra Petch" letter-spacing="1" text-anchor="end">ACIDAEMIA</text>
-   <circle cx="${X(m.pco2)}" cy="${Y(m.hco3)}" r="8" fill="#ffd23f"/><circle cx="${X(m.pco2)}" cy="${Y(m.hco3)}" r="13" fill="none" stroke="#ffd23f" stroke-opacity=".45"/>
-   <text x="175" y="248" fill="#8a9a92" font-size="10" font-family="Chakra Petch" text-anchor="middle">PaCO₂ →</text><text x="10" y="125" fill="#8a9a92" font-size="10" font-family="Chakra Petch" transform="rotate(-90 10 125)" text-anchor="middle">HCO₃ →</text></svg>`}
+   <path d="M20 20 V230 H340" fill="none" stroke="#232e33"/>
+   ${[[7.0,'#d9564f'],[7.2,'#cf8a63'],[7.4,'#e7edf0'],[7.6,'#5aa9e6']].map(([p,c])=>`<path d="M${iso(p)}" fill="none" stroke="${c}" stroke-opacity=".55" stroke-dasharray="${p===7.4?'':'3 4'}"/>`).join('')}
+   <rect x="${X(35)}" y="${Y(26)}" width="${X(45)-X(35)}" height="${Y(22)-Y(26)}" fill="none" stroke="#3fb79b"/>
+   <text x="${X(42)}" y="16" fill="#cfd8dc" font-size="10" font-family="IBM Plex Sans Condensed">pH 7.4</text>
+   <text x="26" y="36" fill="#8ec6ef" font-size="10" font-family="IBM Plex Sans Condensed" letter-spacing="1">ALKALAEMIA</text><text x="334" y="222" fill="#e0736c" font-size="10" font-family="IBM Plex Sans Condensed" letter-spacing="1" text-anchor="end">ACIDAEMIA</text>
+   <circle cx="${X(m.pco2)}" cy="${Y(m.hco3)}" r="8" fill="#d9a94c"/><circle cx="${X(m.pco2)}" cy="${Y(m.hco3)}" r="13" fill="none" stroke="#d9a94c" stroke-opacity=".45"/>
+   <text x="175" y="248" fill="#6d7a80" font-size="10" font-family="IBM Plex Sans Condensed" text-anchor="middle">PaCO₂ →</text><text x="10" y="125" fill="#6d7a80" font-size="10" font-family="IBM Plex Sans Condensed" transform="rotate(-90 10 125)" text-anchor="middle">HCO₃ →</text></svg>`}
 
 /* Every field on the Radiometer ABL800/835 slip used in the SGRH ICUs.
    Each entry: k key, l label as printed, u unit, n normal range, sec section,
@@ -988,12 +1028,12 @@ const SLIP={head:['RADIOMETER ABL800 FLEX','ABL835 ICU · PATIENT REPORT','06:57
   mode:['CMV',''],vt:['420','mL'],ti:['0.70','s'],rr:['20','/min'],peep:['6','cmH₂O'],etco2:['36','mmHg']}};
 const FIELD=k=>SLIP_FIELDS.find(f=>f.k===k);
 function slipRender(hi){const byS={};SLIP_FIELDS.forEach(f=>(byS[f.sec]=byS[f.sec]||[]).push(f));
-  let n=0;const out=[`<div class="ph">${SLIP.head[0]}</div><div class="pmeta"><span>${SLIP.head[1]}</span><span>${SLIP.head[2]}</span></div><div class="pmeta" style="border-bottom:1px solid #141414;padding-bottom:6px"><span>${SLIP.head[3]}</span><span>${SLIP.head[4]}</span></div>`];
+  let n=0;const out=[`<div class="ph">${SLIP.head[0]}</div><div class="pmeta"><span>${SLIP.head[1]}</span><span>${SLIP.head[2]}</span></div><div class="pmeta" style="border-bottom:1px solid #1c1b18;padding-bottom:6px"><span>${SLIP.head[3]}</span><span>${SLIP.head[4]}</span></div>`];
   SLIP_SECTIONS.forEach(S=>{n++;if(S.id==='vent')return;out.push(`<div class="psec"><i>${n}</i>${S.t}</div>`);
     (byS[S.id]||[]).forEach(f=>{const v=SLIP.v[f.k]||['',''],fl=v[3],seen=P.fields[f.k];
       out.push(`<button class="prow ${hi===f.k?'hi':''} ${seen&&hi!==f.k?'seen':''}" data-f="${f.k}"><span>${fl==='hi'?'↑ ':fl==='lo'?'↓ ':''}${esc(f.l)}</span><b>${esc(v[0])}</b><em>${esc(v[1]||'')}${v[2]?'<br>'+esc(v[2]):''}</em></button>`)})});
   out.push(`<div class="hand"><span style="grid-column:1/-1;font-family:'IBM Plex Mono',monospace;font-size:11px;color:#555;letter-spacing:.08em">${n} · WRITTEN ON THE SLIP</span>`);
-  (byS.vent||[]).forEach(f=>out.push(`<button class="prow" data-f="${f.k}" style="display:block;border:0;font:inherit;color:#1d2f8f;min-height:30px">${esc(f.l)}</button>`));
+  (byS.vent||[]).forEach(f=>out.push(`<button class="prow" data-f="${f.k}" style="display:block;border:0;font:inherit;color:#22306e;min-height:30px">${esc(f.l)}</button>`));
   out.push('</div>');return out.join('')}
 function slipSheet(k){const f=FIELD(k),v=SLIP.v[k]||['',''];if(!f)return;P.fields[k]=1;save();
   const tabs=[['what','WHAT'],['causes','CAUSES'],['act','DO'],['trap','TRAP']].filter(t=>t[0]!=='causes'||f.hi||f.lo).filter(t=>t[0]!=='trap'||f.trap);
@@ -1208,7 +1248,7 @@ function badge(t,size){const T=TIERS[t],c=T.c,lg=t===TIERS.length-1,stars=Math.f
    <defs><linearGradient id="bg${t}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".35"/><stop offset="1" stop-color="${c}" stop-opacity=".05"/></linearGradient>
    <clipPath id="cp${t}"><path d="M48 4 L90 28 V80 L48 104 L6 80 V28 Z"/></clipPath></defs>
    ${lg?`<path d="M48 0 L94 26 V82 L48 108 L2 82 V26 Z" fill="none" stroke="${c}" stroke-opacity=".5" stroke-width="2"/>`:''}
-   <path d="M48 4 L90 28 V80 L48 104 L6 80 V28 Z" fill="#0b0f12" stroke="${c}" stroke-width="${t>=6?4:3}"/>
+   <path d="M48 4 L90 28 V80 L48 104 L6 80 V28 Z" fill="#0d1317" stroke="${c}" stroke-width="${t>=6?4:3}"/>
    <path d="M48 4 L90 28 V80 L48 104 L6 80 V28 Z" fill="url(#bg${t})"/>
    ${t>=9?`<path d="M48 14 L80 32 V76 L48 94 L16 76 V32 Z" fill="none" stroke="${c}" stroke-opacity=".6"/>`:''}
    ${lg?`<path d="M30 40 l8 8 10-14 10 14 8-8-4 22H34z" fill="${c}"/>`:`<path d="M24 54 h10 l5 -13 l7 24 l5 -15 l4 4 h17" fill="none" stroke="${c}" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>`}
@@ -1221,10 +1261,10 @@ view('home',()=>{touchStreak();const T=tierNow(),nm=nextMission();
   $('#hStart').innerHTML=nm?`<div class="hd">START HERE · NEXT UP</div><h2>${nm.track==='vent'?'Ventilator school':'Blood gas school'}<small>${esc(nm.code)} · ${esc(nm.title)}</small></h2>
      <div class="bar"><i style="width:${Math.round(Object.keys(P.missions).length/MISSIONS.length*100)}%"></i></div><a class="btn go wide" href="${nm.track==='vent'?'#sim/m/'+nm.id:'#mission/'+nm.id}">${Object.keys(P.missions).length?'Continue':'Start'} ${esc(nm.code)} ›</a>`
    :`<div class="hd">BASICS COMPLETE</div><h2>Case rounds<small>Every case moves your rating</small></h2><div class="two"><a class="btn go" href="#det">Gas case ›</a><a class="btn y" href="#sim/c/">Vent case ›</a></div>`;
-  $('#hChan').innerHTML=`<a class="card chan" href="#vhub" style="margin-top:12px"><div><div class="hd" style="color:var(--cyn)">CH 1 · VENTILATOR</div><svg viewBox="0 0 220 60" aria-hidden="true"><path d="${WAVE.vent}" fill="none" stroke="#4cc9f0" stroke-width="2.4"/></svg><p>${vdone}/${VMISSIONS.length} missions, then case rounds</p></div><div class="big" style="color:var(--cyn)"><b>${vdone}</b><span>MISSIONS</span></div></a>
-   <a class="card chan" href="#ghub"><div><div class="hd" style="color:var(--yel)">CH 2 · BLOOD GAS</div><svg viewBox="0 0 220 60" aria-hidden="true"><path d="${WAVE.gas}" fill="none" stroke="#ffd23f" stroke-width="2.4"/></svg><p>${gdone}/${gm.length||10} missions, labs and slip school</p></div><div class="big" style="color:var(--yel)"><b>${gdone}</b><span>MISSIONS</span></div></a>
-   <a class="card" href="classic/" style="margin-top:8px;display:flex;justify-content:space-between;text-decoration:none;color:inherit"><span class="hd">CLASSIC · FLUIDS, SHOCK, KIDNEY, ASK</span><span style="font-size:12px;color:var(--dim)">Old modules ›</span></a>`;
-  $('#hRank').innerHTML=badge(T.i,44)+`<div style="flex:1"><div class="nm" style="color:${T.c}">${T.name.toUpperCase()} ${T.div}</div><div class="sm">ICU rating ${P.rating}${T.next?' · '+T.next.n+' at '+T.next.r:''}</div><div class="bar" style="margin-top:6px"><i style="width:${Math.round(T.pct*100)}%;background:${T.c}"></i></div></div>`;
+  $('#hChan').innerHTML=`<a class="card chan" href="#vhub" style="margin-top:12px"><div><div class="hd" style="color:var(--cyn)">CH 1 · VENTILATOR</div><svg viewBox="0 0 220 60" aria-hidden="true"><path d="${WAVE.vent}" fill="none" stroke="#5aa9e6" stroke-width="2.4"/></svg><p>${vdone}/${VMISSIONS.length} missions, then case rounds</p></div><div class="big" style="color:var(--cyn)"><b>${vdone}</b><span>MISSIONS</span></div></a>
+   <a class="card chan" href="#ghub"><div><div class="hd" style="color:var(--yel)">CH 2 · BLOOD GAS</div><svg viewBox="0 0 220 60" aria-hidden="true"><path d="${WAVE.gas}" fill="none" stroke="#d9a94c" stroke-width="2.4"/></svg><p>${gdone}/${gm.length||10} missions, labs and slip school</p></div><div class="big" style="color:var(--yel)"><b>${gdone}</b><span>MISSIONS</span></div></a>
+   <a class="card" href="classic/" style="margin-top:8px;display:flex;justify-content:space-between;text-decoration:none;color:inherit"><span><span class="hd">CLASSIC</span><span style="display:block;font-size:13px;color:var(--mut);margin-top:3px">Fluids, shock, kidney, sedation, Ask</span></span><span style="font-size:13px;color:var(--dim);white-space:nowrap">Open ›</span></a>`;
+  $('#hRank').innerHTML=badge(T.i,44)+`<div style="flex:1"><div class="nm" style="color:${T.c}">${T.name}${T.div?`<span class="dv">${T.div}</span>`:''}</div><div class="sm">ICU rating ${P.rating}${T.next?' · '+T.next.n+' at '+T.next.r:''}</div><div class="bar" style="margin-top:6px"><i style="width:${Math.round(T.pct*100)}%;background:${T.c}"></i></div></div>`;
   const a=nm&&nm.track==='vent'?misById('V7'):misById('V7');
   $('#hAdm').innerHTML=`<div class="hd"><span class="dot"></span>NEW ADMISSION · BED 07</div><p style="margin:8px 0">62 M, day 2 after Whipple. RR 32, SpO₂ 88% on 6 L, intubated 10 minutes ago. The settings are yours.</p><a class="btn r" href="#sim/free/ards">Take the case</a>`});
 
@@ -1272,7 +1312,7 @@ view('rank',()=>{const T=tierNow(),pr=P.promo,ws=weakSpot();
   const rungs=TIERS.map((t,i)=>`<div class="rung ${i<=T.i?'got':''} ${i===T.i?'me':''} ${i===TIERS.length-1?'top':''}" style="color:${t.c}"><i></i><span style="color:var(--ink)">${t.n}</span><em>${t.r}</em></div>`).join('');
   const nx=T.next?needs(T.i+1):[];
   $('#rkBody').innerHTML=`<div class="top"><a class="back" href="#home" aria-label="Back">‹</a><div class="tt"><div class="hd" style="color:${T.c}">TIER ${T.i+1} OF ${TIERS.length}</div><b>Your rank</b></div><span class="hd" style="color:var(--dim)">${P.streak.n||0}-DAY STREAK</span></div>
-  <div class="card rk">${badge(T.i)}<div style="flex:1"><div class="nm" style="color:${T.c}">${T.name.toUpperCase()} ${T.div}</div><div class="rt">ICU rating <b id="rkR">${P.rating}</b></div>
+  <div class="card rk">${badge(T.i)}<div style="flex:1"><div class="nm" style="color:${T.c}">${T.name}${T.div?`<span class="dv">${T.div}</span>`:''}</div><div class="rt">ICU rating <b id="rkR">${P.rating}</b></div>
    <div class="bar" style="margin-top:8px"><i style="width:0;background:${T.c}" id="rkBar"></i></div><div style="font-size:12px;color:var(--mut);margin-top:4px">${T.next?`${Math.max(0,T.next.r-P.rating)} to <b style="color:var(--ink)">${T.next.n}</b>`:'The top of the ladder. Hold it.'}</div></div></div>
   ${pr?`<div class="card" style="margin-top:10px;border-color:${TIERS[pr.to].c}"><div class="hd" style="color:${TIERS[pr.to].c}">PROMOTION SERIES · ${TIERS[pr.to].n.toUpperCase()}</div><p style="margin:6px 0">Win 4 of 5 cases at ${TIERS[pr.to].n} difficulty. Two losses and you drop back.</p><div class="series">${[0,1,2,3,4].map(i=>`<i class="${pr.g[i]===1?'w':pr.g[i]===0?'l':''}"></i>`).join('')}</div></div>`:''}
   ${T.next?`<div class="hd sec">To reach ${T.next.n}</div><div class="card needs">${nx.map(n=>`<span style="color:${n.ok?'var(--grn)':'var(--dim)'}">${n.ok?'✓':'○'}</span><span>${esc(n.t)}${n.v!=null&&!n.ok?` <span style="color:var(--dim)">(now ${n.v})</span>`:''}</span>`).join('')}</div>`:''}
@@ -1313,7 +1353,7 @@ function caseResult(C,score,res,lines,again){const pc=Math.round(score*100),d=re
   $('#shBody').innerHTML=`<div class="grip"></div>
    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:10px">
     <div><div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;color:var(--pink)">CASE CLOSED · ${band[0]} ${C.diff}</div><h3>${esc(C.title)}</h3></div>
-    <div><div class="val" id="shPc">0%</div><div style="font-size:11px;color:#555;text-align:right"><b id="shD" style="color:${d>=0?'#0a7a3d':'var(--pink)'}">${d>=0?'+':''}${d}</b> rating<br>now <b id="shR">${P.rating-d}</b></div></div></div>
+    <div><div class="val" id="shPc">0%</div><div style="font-size:11px;color:#555;text-align:right"><b id="shD" style="color:${d>=0?'#0a6b4c':'var(--pink)'}">${d>=0?'+':''}${d}</b> rating<br>now <b id="shR">${P.rating-d}</b></div></div></div>
    <div class="body" style="margin-top:10px">${lines.map(l=>`<div class="rl"><span class="${l[0]?'y':'n'}">${l[0]?'✓':'✗'}</span><div><b>${esc(l[1])}</b>${l[2]?`<span>${l[2]}</span>`:''}</div></div>`).join('')}</div>
    <div class="acts"><button class="btn" id="shClose">Back</button><button class="btn go" id="shNext">Next case ›</button></div>`;
   $('#sheet').hidden=false;tickTo('#shPc',0,pc,700,v=>v+'%');tickTo('#shR',P.rating-d,P.rating,900);
@@ -1332,7 +1372,7 @@ function detSlip(C){
     const val=R?n.toFixed(R[2]):String(v);
     return `<div class="prow${hi||lo?' flag':''}"><span>${hi?'↑ ':lo?'↓ ':''}${esc(l)}</span><b>${esc(val)}</b><em>${esc(DUNIT[l]||'')}${R?'<br>'+R[0]+' – '+R[1]:''}</em></div>`}).join('');
   return `<div class="ph">RADIOMETER ABL800 FLEX</div><div class="pmeta"><span>ABL835 ICU · PATIENT REPORT</span><span>CASE ROUNDS</span></div>
-   <div class="pmeta" style="border-bottom:1px solid #141414;padding-bottom:6px"><span>Arterial · Syringe – S 195 µL</span><span>FiO₂ ${(C.g.fio2*100).toFixed(1)}%</span></div>
+   <div class="pmeta" style="border-bottom:1px solid #1c1b18;padding-bottom:6px"><span>Arterial · Syringe – S 195 µL</span><span>FiO₂ ${(C.g.fio2*100).toFixed(1)}%</span></div>
    <div class="psec"><i>1</i>Measured and calculated</div>${rows}`}
 
 view('det',(scid)=>{const C=CR.gas=gasCase(P.rating,scid);CR.qi=0;CR.marks=[];seenScen(C.sc);
