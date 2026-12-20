@@ -523,7 +523,9 @@ class VMon{constructor(cv,getSrc,opt){this.cv=cv;this.get=getSrc;this.o=opt||{};
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const KEY='icu-tutor-v7';
-const P=Object.assign({rating:0,xp:0,streak:{last:null,n:0},missions:{},skills:{},hist:[],vcase:{},gcase:{},fields:{},legendExam:false},JSON.parse(localStorage.getItem(KEY)||'{}'));
+function readSave(){try{const raw=localStorage.getItem(KEY);if(!raw)return{};const o=JSON.parse(raw);
+  return o&&typeof o==='object'&&!Array.isArray(o)?o:{}}catch(e){return{}}}
+const P=Object.assign({rating:0,xp:0,streak:{last:null,n:0},missions:{},skills:{},hist:[],vcase:{},gcase:{},fields:{},legendExam:false},readSave());
 function save(){localStorage.setItem(KEY,JSON.stringify(P))}
 function touchStreak(){const d=new Date().toISOString().slice(0,10);if(P.streak.last===d)return;const y=new Date(Date.now()-864e5).toISOString().slice(0,10);P.streak.n=P.streak.last===y?P.streak.n+1:1;P.streak.last=d;save()}
 
@@ -550,6 +552,27 @@ const TIERS=[
  {n:'Legend',r:3200,c:'#c9a227',need:{skill:92,cases:800,hard:[100,0.95],exam:1}}];
 const HARD=2400;
 TIERS.forEach(t=>t.c0=t.c);
+
+/* a damaged, hand-edited or out-of-date save must never crash the app */
+(function sane(){const num=(v,d)=>Number.isFinite(+v)?+v:d;
+ P.rating=Math.max(0,Math.min(5000,num(P.rating,0)));
+ P.xp=Math.max(0,num(P.xp,0));
+ P.tier=Math.max(0,Math.min(TIERS.length-1,Math.round(num(P.tier,0))));
+ {let nat=0;TIERS.forEach((t,i)=>{if(P.rating>=t.r)nat=i});if(P.tier>nat+1)P.tier=nat;}
+ if(!P.streak||typeof P.streak!=='object'||Array.isArray(P.streak))P.streak={last:null,n:0};
+ P.streak.n=Math.max(0,num(P.streak.n,0));
+ ['missions','skills','vcase','gcase','fields'].forEach(k=>{if(!P[k]||typeof P[k]!=='object'||Array.isArray(P[k]))P[k]={}});
+ if(!Array.isArray(P.hist))P.hist=[];
+ P.hist=P.hist.filter(h=>h&&typeof h==='object').map(h=>({t:num(h.t,Date.now()),id:h.id,diff:num(h.diff,1000),
+   score:Math.max(0,Math.min(1,num(h.score,0))),skills:Array.isArray(h.skills)?h.skills:[]}));
+ P.histOld=Math.max(0,num(P.histOld,0));
+ Object.keys(P.skills).forEach(k=>{const s=P.skills[k];
+   if(!s||typeof s!=='object'){delete P.skills[k];return}
+   s.m=Math.max(0,Math.min(100,num(s.m,0)));s.n=Math.max(0,num(s.n,0))});
+ if(P.promo&&(typeof P.promo!=='object'||!Array.isArray(P.promo.g)||!TIERS[P.promo.to]))P.promo=null;
+ P.legendExam=!!P.legendExam;
+ if(P.theme!==undefined&&typeof P.theme!=='string')delete P.theme;
+ save()})();
 
 /* ---------- themes: every colour lives in CSS; JS reads it into K ---------- */
 const K={};
@@ -749,7 +772,7 @@ const VMISSIONS=[
  {say:'Before intubation he was breathing 28 times a minute to blow off CO₂ and protect his pH against a metabolic acidosis. Now the ventilator breathes for him at 12.',wait:'next'},
  {target:'#bGas',say:'Send a gas.',wait:'tap'},
  {target:'#sGas',hand:false,say:'pH has crashed. His lungs used to cover the acid; at rate 12 they can\'t. Winter\'s target: PaCO₂ = 1.5 × 13 + 8 ≈ <b>28</b>.',wait:'next'},
- {target:'.knob[data-k=rr]',hand:'.knob[data-k=rr] .plus',say:'Raise the <b>rate</b>, then press <b>Send gas</b>. Repeat until PaCO₂ is <b>33 or less</b>, keeping the breath at 8 mL/kg or under. A shorter insp. time leaves more room for the next breath.',wait:()=>fresh()&&VS.gas.pco2<=33&&M().vtkg<=8,
+ {target:'.knob[data-k=rr]',hand:'.knob[data-k=rr] .plus',say:'Raise the <b>rate</b>, then press <b>Send gas</b>. Repeat until PaCO₂ is <b>36 or less</b>, keeping the breath at 8 mL/kg or under. If the rate alone stalls, give a slightly bigger breath too. Past about 34 the lung has no time to empty and the CO₂ climbs again.',wait:()=>fresh()&&VS.gas.pco2<=36&&M().vtkg<=8,
   why:'Minute ventilation (rate × volume) sets the CO₂. New PaCO₂ ≈ old PaCO₂ × old MV ÷ new MV. Match the ventilator to what the patient was doing before you sedated him.'},
  {target:'#n-ve',say:'Minute ventilation is now about double. Watch for auto-PEEP at high rates: you will meet it in V8.',wait:'next'}]},
 {id:'V4',code:'V4',track:'vent',title:'Oxygen: up, then down',xp:45,skills:['oxy'],
