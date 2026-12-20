@@ -17,6 +17,8 @@
 :root{--bg:#070a0c;--panel:#0d1317;--panel2:#0d1619;--line:#1e282d;--line2:#161e23;--ink:#e7edf0;--mut:#94a2a9;--dim:#6d7a80;
  --grn:#3fb79b;--cyn:#5aa9e6;--yel:#d9a94c;--red:#d9564f;--vio:#7f8cc9;--paper:#faf8f3;--pink:#8f1a2c;--hd:'IBM Plex Sans Condensed','IBM Plex Sans',sans-serif;--ser:'Newsreader',Georgia,serif;--lab:'IBM Plex Mono',monospace;--tabh:68px;
  --pk:#1c1b18;--line3:#232e33;--prule:#cfcdc8;--track:#19232a;--okbg:#0d2219;--onacc:#04130e;--btny:#9d7a2c;--grn2:#6fcdb4;--btn:#2c8f7b;--onyel:#1a1304;--onred:#1a0605;--yelbg:#171308;--panel3:#101920;--bub:#0e1a18;--onbtny:#fdf7e8;--phi:#f6e3e2;--pbtn:#f1f0ec;--onbtn:#f0faf7;--pseen:#eef4f0;--red3:#e68b85;--red2:#e0736c;--org:#d79a62;--pbtnb:#c9c7c2;--vio2:#b8b2de;--pbtns:#a9a7a2;--cyn2:#8ec6ef;--redline:#6d2f2c;--pinkdk:#6b0a1a;--admline:#45221f;--yelline:#3a3410;--redbg:#2a0e11;--btnline:#283439;--hand:#22306e;--okline:#1b2a24;--admbg:#19100f;--segon:#101b20;--okink:#0a6b4c;--paw:#ddb05a;--flow:#4fc9a6;--vol:#6fb8ef;--mon:#080c0f;--grid:rgba(255,255,255,.07);--grid2:rgba(255,255,255,.12);--mtext:rgba(255,255,255,.45);--sweep:rgba(255,255,255,.5);--hi:#ffffff;--ink2:#cfd8dc;--cyn3:#2f93bb;--grn3:#18744a;--onvio:#0d0a24;--okinkj:#0a6b4c;--navbg:rgba(5,8,10,.96);--scr:#000;--cerbg:radial-gradient(circle at 50% 42%,rgba(24,34,29,1),rgba(3,5,7,1));--body:'IBM Plex Sans',system-ui,sans-serif;--glow:0;--mfont:600 11px "IBM Plex Mono",monospace;
+ 
+ 
  color-scheme:dark}
 *{box-sizing:border-box}
 html{background:var(--bg)}
@@ -285,203 +287,13 @@ h2,h3{letter-spacing:-.01em}
    Five themes. Every colour in the app is a token, so a theme is just tokens
    plus a little structure. --tiers is the 13-colour rank ladder.
    ========================================================================== */
-@font-face{font-family:'Fell';font-weight:400;font-display:swap;src:url(fonts/Fell-400.woff2) format('woff2')}
-@font-face{font-family:'Fell';font-style:italic;font-weight:400;font-display:swap;src:url(fonts/Fell-400i.woff2) format('woff2')}
-@font-face{font-family:'Fell SC';font-weight:400;font-display:swap;src:url(fonts/FellSC-400.woff2) format('woff2')}
-@font-face{font-family:'Garamond X';font-weight:400;font-display:swap;src:url(fonts/Garamond-400.woff2) format('woff2')}
-@font-face{font-family:'Garamond X';font-weight:600;font-display:swap;src:url(fonts/Garamond-600.woff2) format('woff2')}
-@font-face{font-family:'Bodoni X';font-weight:500;font-display:swap;src:url(fonts/Bodoni-500.woff2) format('woff2')}
-@font-face{font-family:'Bodoni X';font-weight:700;font-display:swap;src:url(fonts/Bodoni-700.woff2) format('woff2')}
-@font-face{font-family:'Bodoni X';font-style:italic;font-weight:400;font-display:swap;src:url(fonts/Bodoni-400i.woff2) format('woff2')}
-@font-face{font-family:'Cinzel';font-weight:500;font-display:swap;src:url(fonts/Cinzel-500.woff2) format('woff2')}
-@font-face{font-family:'Cinzel';font-weight:700;font-display:swap;src:url(fonts/Cinzel-700.woff2) format('woff2')}
-@font-face{font-family:'Jost';font-weight:300;font-display:swap;src:url(fonts/Jost-300.woff2) format('woff2')}
-@font-face{font-family:'Jost';font-weight:400;font-display:swap;src:url(fonts/Jost-400.woff2) format('woff2')}
-@font-face{font-family:'Jost';font-weight:500;font-display:swap;src:url(fonts/Jost-500.woff2) format('woff2')}
-@font-face{font-family:'VT323';font-weight:400;font-display:swap;src:url(fonts/VT323-400.woff2) format('woff2')}
-@font-face{font-family:'Manrope';font-weight:400;font-display:swap;src:url(fonts/Manrope-400.woff2) format('woff2')}
-@font-face{font-family:'Manrope';font-weight:600;font-display:swap;src:url(fonts/Manrope-600.woff2) format('woff2')}
-@font-face{font-family:'Manrope';font-weight:800;font-display:swap;src:url(fonts/Manrope-800.woff2) format('woff2')}
-@font-face{font-family:'Sora';font-weight:300;font-display:swap;src:url(fonts/Sora-300.woff2) format('woff2')}
-@font-face{font-family:'Sora';font-weight:600;font-display:swap;src:url(fonts/Sora-600.woff2) format('woff2')}
 @font-face{font-family:'Unbounded';font-weight:400;font-display:swap;src:url(fonts/Unbounded-400.woff2) format('woff2')}
 @font-face{font-family:'Unbounded';font-weight:700;font-display:swap;src:url(fonts/Unbounded-700.woff2) format('woff2')}
 @font-face{font-family:'Outfit';font-weight:300;font-display:swap;src:url(fonts/Outfit-300.woff2) format('woff2')}
 @font-face{font-family:'Outfit';font-weight:400;font-display:swap;src:url(fonts/Outfit-400.woff2) format('woff2')}
 @font-face{font-family:'Outfit';font-weight:600;font-display:swap;src:url(fonts/Outfit-600.woff2) format('woff2')}
 
-:root{--tiers:#7a858a,#93a0a6,#6fae92,#4f9e86,#5a93b8,#4b7fae,#6e7fb5,#7f78bd,#9a7bb5,#a9719c,#b5844f,#b85f4a,#c9a227}
 #bgfx{position:fixed;inset:0;z-index:-1;pointer-events:none}
-#scanfx{position:fixed;inset:0;z-index:250;pointer-events:none;display:none}
-
-/* ==========================================================================
-   I · ATLAS — an engraved anatomy atlas. Aged paper, sepia ink, oxblood and
-   Prussian blue. The only light theme: it reads like a book on the desk.
-   ========================================================================== */
-[data-theme=atlas]{color-scheme:light;
- --bg:#e4d9c2;--panel:#efe6d2;--panel2:#f3ecdb;--panel3:#e7dcc4;--line:#c3b391;--line2:#cfc1a2;--line3:#bba984;
- --ink:#2b2318;--ink2:#4a3f2d;--mut:#6b5c45;--dim:#8a7a5f;
- --grn:#2f5d4a;--grn2:#3c7a5f;--grn3:#2f5d4a;--cyn:#1f3f6b;--cyn2:#2d5a84;--cyn3:#4a6e96;
- --yel:#9a6b1f;--red:#8c2320;--red2:#a33b33;--red3:#8c2320;--vio:#5a4a7a;--vio2:#6f5f8f;--org:#a05a24;
- --paper:#f6efdd;--pink:#7a1f26;--pk:#2b2318;
- --onacc:#f6efdd;--onyel:#fdf6e6;--onvio:#f6efdd;--onred:#fdf6e6;
- --track:#d3c5a6;--hi:#2b2318;
- --paw:#8c2320;--flow:#2f5d4a;--vol:#1f3f6b;--mon:#f1e8d4;
- --grid:rgba(43,35,24,.10);--grid2:rgba(43,35,24,.22);--mtext:rgba(43,35,24,.55);--sweep:rgba(43,35,24,.45);
- --btn:#2f5d4a;--btny:#9a6b1f;--onbtn:#f6efdd;--onbtny:#fdf6e6;
- --okbg:#dfe8dc;--okline:#9fb39a;--okink:#2f5d4a;--yelbg:#f0e4c6;--yelline:#cdb98a;--redbg:#f0dcd8;--redline:#c08c86;
- --admbg:#f0dcd8;--admline:#c08c86;--segon:#e2d6bb;--bub:#f6efdd;--hand:#1f3f6b;
- --prule:#c3b391;--pbtn:#e8dfc9;--pbtns:#bba984;--pbtnb:#c3b391;--pseen:#e6eddf;--phi:#f2dcd6;--pinkdk:#5a151b;
- --navbg:rgba(228,217,194,.95);--scr:#f1e8d4;
- --cerbg:radial-gradient(circle at 50% 42%,#f3ead6,#d8caae);
- --body:'Garamond X',Georgia,serif;--ser:'Fell',Georgia,serif;--hd:'Fell SC','Fell',serif;--lab:'Fell SC',serif;
- --mfont:400 13px Fell,serif;--glow:0;
- --tiers:#8a7a5f,#9c8d70,#6f8f6a,#4f7a52,#3f6b84,#30577a,#4a4f8a,#5a4a7a,#7a3f6b,#8c2f52,#a05a24,#8c2320,#9a6b1f}
-[data-theme=atlas] #bgfx{background-image:
-  repeating-linear-gradient(0deg,rgba(120,100,70,.045) 0 1px,transparent 1px 3px),
-  radial-gradient(circle at 20% 10%,rgba(160,130,80,.18),transparent 55%),
-  radial-gradient(circle at 85% 80%,rgba(140,110,70,.16),transparent 50%)}
-[data-theme=atlas] .card,[data-theme=atlas] .mi,[data-theme=atlas] .knob{box-shadow:1px 1px 0 rgba(90,70,40,.18);border-radius:3px}
-[data-theme=atlas] .btn{border-radius:3px;border-width:1.5px}
-[data-theme=atlas] .bar,[data-theme=atlas] .qbar{background:
-  repeating-linear-gradient(45deg,rgba(43,35,24,.22) 0 2px,transparent 2px 5px),var(--track);border:1px solid var(--line)}
-[data-theme=atlas] .bar i,[data-theme=atlas] .qbar i{background:
-  repeating-linear-gradient(45deg,rgba(246,239,221,.55) 0 2px,transparent 2px 5px),var(--grn)}
-[data-theme=atlas] .scr{border:1.5px solid var(--line);box-shadow:inset 0 0 0 4px var(--mon),1px 1px 0 rgba(90,70,40,.2)}
-[data-theme=atlas] .hd{letter-spacing:.06em}
-[data-theme=atlas] .brand b{letter-spacing:.04em}
-[data-theme=atlas] #nav a.on{color:var(--pink)}
-[data-theme=atlas] .rung i{border-radius:0}
-
-
-/* ==========================================================================
-   II · OBSIDIAN — a watch dial at midnight. Guilloché black, gold leaf,
-   engraved capitals, tiers cast in metals.
-   ========================================================================== */
-[data-theme=obsidian]{
- --bg:#07070a;--panel:#0e0e13;--panel2:#121219;--panel3:#15151c;--line:#2a2a21;--line2:#1b1b22;--line3:#2b2b33;
- --ink:#ece6d8;--ink2:#cbc2ad;--mut:#9a927f;--dim:#6d6657;
- --grn:#b9975b;--grn2:#d4b878;--grn3:#8a6f3a;--cyn:#8fa3b8;--cyn2:#b3c3d4;--cyn3:#5e7a96;
- --yel:#d4af37;--red:#a33a33;--red2:#c25a51;--red3:#c25a51;--vio:#8c7fa8;--vio2:#a99cc2;--org:#c08a4a;
- --paper:#f3efe4;--pink:#7a2230;--pk:#15130e;
- --onacc:#12100a;--onyel:#1a1504;--onvio:#12101a;--onred:#1a0605;
- --track:#1e1e26;--hi:#ece6d8;
- --paw:#d4af37;--flow:#b9975b;--vol:#8fa3b8;--mon:#07070a;
- --grid:rgba(212,175,55,.08);--grid2:rgba(212,175,55,.18);--mtext:rgba(236,230,216,.45);--sweep:rgba(212,175,55,.6);
- --btn:#b9975b;--btny:#d4af37;--onbtn:#14110a;--onbtny:#1a1504;
- --okbg:#17150c;--okline:#5a4a23;--okink:#8a6f3a;--yelbg:#17150c;--yelline:#4a3d1a;--redbg:#1c0f0e;--redline:#5a2a26;
- --admbg:#1c0f0e;--admline:#5a2a26;--segon:#19191f;--bub:#111016;--hand:#3a4a7a;
- --prule:#d6cfbd;--pbtn:#e9e3d4;--pbtns:#b5ae9c;--pbtnb:#cdc6b4;--pseen:#eceadd;--phi:#f0e2dd;--pinkdk:#4a1018;
- --navbg:rgba(7,7,10,.96);--scr:#030305;
- --cerbg:radial-gradient(circle at 50% 42%,#1a1608,#040406);
- --body:'Jost',system-ui,sans-serif;--ser:'Cinzel',Georgia,serif;--hd:'Bodoni X',Georgia,serif;--lab:'Jost',sans-serif;
- --mfont:500 11px Jost,sans-serif;--glow:6;
- --tiers:#6d6657,#8a8274,#7f8f7a,#6a8a76,#7d90a3,#6c82a0,#8c7fa8,#9b8cb5,#a98fb0,#b58a9a,#c08a4a,#b9975b,#d4af37}
-[data-theme=obsidian] #bgfx{background:
-  repeating-conic-gradient(from 0deg at 50% 38%,rgba(212,175,55,.045) 0 2deg,transparent 2deg 6deg),
-  radial-gradient(circle at 50% 38%,rgba(212,175,55,.07),transparent 62%)}
-[data-theme=obsidian] .card,[data-theme=obsidian] .mi{border-radius:4px;
-  background-image:repeating-linear-gradient(135deg,rgba(212,175,55,.035) 0 1px,transparent 1px 7px)}
-[data-theme=obsidian] .start,[data-theme=obsidian] .rk{border-color:#4a3d1a;box-shadow:inset 0 0 0 1px rgba(212,175,55,.12)}
-[data-theme=obsidian] .btn{border-radius:2px;letter-spacing:.06em}
-[data-theme=obsidian] .btn.go{box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
-[data-theme=obsidian] .hd{letter-spacing:.22em}
-[data-theme=obsidian] .brand b,[data-theme=obsidian] .top .tt b,[data-theme=obsidian] .start h2,
-[data-theme=obsidian] .rk .nm,[data-theme=obsidian] #cer .cn{text-transform:uppercase;letter-spacing:.08em}
-[data-theme=obsidian] .start h2{font-size:21px}
-[data-theme=obsidian] .start h2 small{text-transform:none;letter-spacing:0;font-family:'Jost',sans-serif}
-[data-theme=obsidian] .rk .nm{font-size:19px}
-[data-theme=obsidian] #cer .cn{font-size:28px}
-[data-theme=obsidian] .sn b,[data-theme=obsidian] .kr output,[data-theme=obsidian] .chan .big b{font-weight:700}
-[data-theme=obsidian] .bar i{box-shadow:0 0 10px rgba(212,175,55,.55)}
-[data-theme=obsidian] .rung.top{background:linear-gradient(90deg,rgba(212,175,55,.22),var(--panel) 70%)}
-
-/* ==========================================================================
-   III · PHOSPHOR — the 1985 bedside monitor. Green glass, scanlines, burn-in.
-   ========================================================================== */
-[data-theme=phosphor]{
- --bg:#030705;--panel:#07120c;--panel2:#091710;--panel3:#0b1d14;--line:#1a4a32;--line2:#133a2a;--line3:#1f5a3c;
- --ink:#7dffb0;--ink2:#9fffc6;--mut:#3fae76;--dim:#2a7a52;
- --grn:#39ff88;--grn2:#7dffb0;--grn3:#1f8a4c;--cyn:#39ffd0;--cyn2:#8affe4;--cyn3:#1f8a74;
- --yel:#ffb000;--red:#ff3b2f;--red2:#ff7a6a;--red3:#ff7a6a;--vio:#7af0ff;--vio2:#aef6ff;--org:#ff8a00;
- --paper:#e8e4d8;--pink:#8a2a1a;--pk:#1a1a14;
- --onacc:#021208;--onyel:#1a1000;--onvio:#021208;--onred:#1a0300;
- --track:#0e2a1c;--hi:#d6ffe6;
- --paw:#ffb000;--flow:#39ff88;--vol:#39ffd0;--mon:#020805;
- --grid:rgba(57,255,136,.10);--grid2:rgba(57,255,136,.22);--mtext:rgba(125,255,176,.5);--sweep:rgba(214,255,230,.85);
- --btn:#0e3a22;--btny:#4a3300;--onbtn:#7dffb0;--onbtny:#ffb000;
- --okbg:#082415;--okline:#1f8a4c;--okink:#1f8a4c;--yelbg:#1a1200;--yelline:#5a4000;--redbg:#2a0a06;--redline:#8a2a1a;
- --admbg:#2a0a06;--admline:#8a2a1a;--segon:#0e2a1c;--bub:#07150d;--hand:#1f4a8a;
- --prule:#b8b4a6;--pbtn:#dcd8ca;--pbtns:#a8a496;--pbtnb:#c0bcae;--pseen:#dfe4d4;--phi:#ead8d0;--pinkdk:#5a1a0e;
- --navbg:rgba(3,7,5,.96);--scr:#020805;
- --cerbg:radial-gradient(circle at 50% 42%,#0a2a18,#010403);
- --body:'VT323',ui-monospace,monospace;--ser:'VT323',monospace;--hd:'VT323',monospace;--lab:'VT323',monospace;
- --mfont:400 15px VT323,monospace;--glow:9;
- --tiers:#2a7a52,#3fae76,#39ff88,#7dffb0,#39ffd0,#8affe4,#7af0ff,#aef6ff,#d6ffe6,#ffe08a,#ffb000,#ff8a00,#ff3b2f}
-[data-theme=phosphor] body{font-size:19px;letter-spacing:.01em}
-[data-theme=phosphor] #scanfx{display:block;background:
-  repeating-linear-gradient(0deg,rgba(0,0,0,.34) 0 1px,transparent 1px 3px);mix-blend-mode:multiply}
-[data-theme=phosphor] #bgfx{background:radial-gradient(ellipse at 50% 45%,rgba(57,255,136,.07),transparent 62%);
-  box-shadow:inset 0 0 160px rgba(0,0,0,.95)}
-[data-theme=phosphor] .card,[data-theme=phosphor] .mi,[data-theme=phosphor] .knob,[data-theme=phosphor] .btn,
-[data-theme=phosphor] .seg,[data-theme=phosphor] .scr{border-radius:2px}
-[data-theme=phosphor] h2,[data-theme=phosphor] h3,[data-theme=phosphor] .brand b,[data-theme=phosphor] .nm,
-[data-theme=phosphor] .sn b,[data-theme=phosphor] .kr output,[data-theme=phosphor] #exBar #exT{
-  text-shadow:0 0 8px currentColor;text-transform:uppercase;letter-spacing:.04em}
-[data-theme=phosphor] .start h2{font-size:30px}
-[data-theme=phosphor] .hd{letter-spacing:.2em;font-size:14px}
-[data-theme=phosphor] .mi em,[data-theme=phosphor] #nav a,[data-theme=phosphor] .rung em{font-size:14px}
-[data-theme=phosphor] .toast b,[data-theme=phosphor] .alarm{font-size:15px;letter-spacing:.14em}
-[data-theme=phosphor] .btn{text-transform:uppercase;letter-spacing:.12em}
-[data-theme=phosphor] .paper{filter:grayscale(.25) contrast(1.08)}
-[data-theme=phosphor] .bar i,[data-theme=phosphor] .qbar i{box-shadow:0 0 12px currentColor}
-[data-theme=phosphor] .rung i{border-radius:0;transform:none;width:12px;height:12px}
-
-/* ==========================================================================
-   IV · AURORA — frosted glass over moving northern lights.
-   ========================================================================== */
-[data-theme=aurora]{
- --bg:#070b16;--panel:rgba(22,30,52,.55);--panel2:rgba(28,38,64,.55);--panel3:rgba(36,48,78,.6);
- --line:rgba(150,180,255,.20);--line2:rgba(150,180,255,.13);--line3:rgba(150,180,255,.26);
- --ink:#eef2ff;--ink2:#cdd6f4;--mut:#9aa6cc;--dim:#6f7aa0;
- --grn:#4ae0c0;--grn2:#8af0dc;--grn3:#2a9a86;--cyn:#6aa8ff;--cyn2:#a8c8ff;--cyn3:#3a6ab8;
- --yel:#ffc96b;--red:#ff6b8a;--red2:#ff9ab0;--red3:#ff9ab0;--vio:#b98aff;--vio2:#d4b8ff;--org:#ff9f6b;
- --paper:#f7f6fb;--pink:#b5246b;--pk:#1a1726;
- --onacc:#04140f;--onyel:#1a1304;--onvio:#120a1a;--onred:#1a0608;
- --track:rgba(150,180,255,.14);--hi:#ffffff;
- --paw:#ffc96b;--flow:#4ae0c0;--vol:#6aa8ff;--mon:rgba(8,12,26,.72);
- --grid:rgba(180,200,255,.10);--grid2:rgba(180,200,255,.2);--mtext:rgba(238,242,255,.5);--sweep:rgba(255,255,255,.65);
- --btn:#2f8f9b;--btny:#9d7a2c;--onbtn:#eafcff;--onbtny:#fdf7e8;
- --okbg:rgba(74,224,192,.12);--okline:rgba(74,224,192,.4);--okink:#1f7a68;
- --yelbg:rgba(255,201,107,.10);--yelline:rgba(255,201,107,.3);
- --redbg:rgba(255,107,138,.10);--redline:rgba(255,107,138,.32);
- --admbg:rgba(255,107,138,.10);--admline:rgba(255,107,138,.32);--segon:rgba(106,168,255,.18);
- --bub:rgba(20,26,46,.82);--hand:#3a56a8;
- --prule:#d8d5e4;--pbtn:#eeecf5;--pbtns:#b8b4c8;--pbtnb:#cfcbdc;--pseen:#eaf4f0;--phi:#fae6ee;--pinkdk:#7a1246;
- --navbg:rgba(10,14,28,.72);--scr:rgba(6,10,22,.7);
- --cerbg:radial-gradient(circle at 50% 42%,rgba(74,224,192,.18),rgba(7,11,22,1));
- --body:'Manrope',system-ui,sans-serif;--ser:'Sora',system-ui,sans-serif;--hd:'Sora',sans-serif;--lab:'Manrope',sans-serif;
- --mfont:600 11px Manrope,sans-serif;--glow:10;
- --tiers:#7a8aa8,#9aa6cc,#4ae0c0,#8af0dc,#6aa8ff,#a8c8ff,#b98aff,#d4b8ff,#ff9ab0,#ff6b8a,#ff9f6b,#ffc96b,#ffe9a8}
-[data-theme=aurora] #bgfx{background:
-  radial-gradient(75% 45% at 12% 6%,rgba(74,224,192,.85),transparent 62%),
-  radial-gradient(65% 42% at 88% 22%,rgba(185,138,255,.80),transparent 64%),
-  radial-gradient(85% 50% at 50% 96%,rgba(106,168,255,.72),transparent 62%),
-  radial-gradient(50% 34% at 74% 62%,rgba(255,107,138,.45),transparent 62%);
-  filter:blur(44px) saturate(1.2);opacity:.55;animation:aur 26s ease-in-out infinite alternate}
-@keyframes aur{0%{transform:translate3d(0,0,0) scale(1.05)}50%{transform:translate3d(-4%,3%,0) scale(1.18)}100%{transform:translate3d(3%,-3%,0) scale(1.08)}}
-[data-theme=aurora] .card,[data-theme=aurora] .mi,[data-theme=aurora] .knob,[data-theme=aurora] .seg,
-[data-theme=aurora] .scr,[data-theme=aurora] .toast,[data-theme=aurora] #nav,[data-theme=aurora] .sh{
-  backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3)}
-[data-theme=aurora] .card,[data-theme=aurora] .mi{border-radius:18px;box-shadow:0 8px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08)}
-[data-theme=aurora] .btn{border-radius:14px}
-[data-theme=aurora] .btn.go{background:linear-gradient(120deg,#4ae0c0,#6aa8ff);border:0;color:#04121a;
-  box-shadow:0 6px 22px rgba(74,224,192,.32)}
-[data-theme=aurora] .btn.y{background:linear-gradient(120deg,#ffc96b,#ff9f6b);border:0;color:#1a1304}
-[data-theme=aurora] .bar i,[data-theme=aurora] .qbar i{background:linear-gradient(90deg,#4ae0c0,#6aa8ff)}
-[data-theme=aurora] .start h2,[data-theme=aurora] .rk .nm{letter-spacing:-.02em}
-[data-theme=aurora] .hd{letter-spacing:.18em;font-weight:600}
-[data-theme=aurora] .badge{filter:drop-shadow(0 6px 18px rgba(106,168,255,.35))}
 
 /* ==========================================================================
    V · BREATH — a bioluminescent deep sea that breathes at the patient's rate.
@@ -531,24 +343,8 @@ h2,h3{letter-spacing:-.01em}
 [data-theme=breath] #nav a.on{text-shadow:0 0 12px var(--grn)}
 [data-theme=breath] .badge{filter:drop-shadow(0 0 14px rgba(46,240,192,.35))}
 [data-theme=breath] .sn b{text-shadow:0 0 10px currentColor}
-
-/* ---------- the picker ---------- */
-.thl{display:flex;flex-direction:column;gap:10px}
-.th{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;padding:16px;border-radius:12px;
- background:var(--bg);color:var(--ink);font-family:var(--body);border:1px solid var(--line);text-align:left;width:100%;
- background-image:linear-gradient(135deg,var(--panel),var(--bg) 70%);overflow:hidden}
-.th .rn{font-family:var(--ser)}
-.th .rn{font-family:var(--ser);font-size:20px;color:var(--mut);text-align:center}
-.th b{display:block;font-family:var(--ser);font-size:18px;font-weight:600}
-.th span{display:block;font-size:13.5px;color:var(--mut);margin-top:3px;line-height:1.45}
-.th .sw{display:flex;gap:4px;margin-top:8px}
-.th .sw i{width:16px;height:16px;border-radius:4px;display:block;border:1px solid rgba(255,255,255,.14)}
-.th.on{box-shadow:inset 0 0 0 2px var(--grn)}
-.th b{color:var(--ink)}
-.th .rn{color:var(--yel)}
-.th em{font-style:normal;font-family:var(--lab);font-size:10.5px;letter-spacing:.14em;color:var(--dim);text-transform:uppercase}
 </style></head><body>
-<div id="bgfx"></div><div id="scanfx"></div>
+<div id="bgfx"></div>
 <div id="toasts" aria-live="polite"></div>
 
 <section class="view" id="v-home" hidden><div class="wrap">
@@ -632,7 +428,6 @@ h2,h3{letter-spacing:-.01em}
 
 <div id="exBar" hidden></div>
 
-<section class="view" id="v-theme" hidden><div class="wrap" id="thBody"></div></section>
 
 <div id="sheet" hidden><div class="sh" id="shBody"></div></div>
 
@@ -761,18 +556,13 @@ const K={};
 const KKEYS=['bg','panel','panel2','panel3','line','line2','line3','ink','ink2','mut','dim','grn','grn2','grn3','cyn','cyn2','cyn3',
  'yel','red','red2','red3','vio','vio2','org','paper','pink','pk','onacc','onyel','onvio','onred','track','hi','paw','flow','vol','mon',
  'grid','grid2','mtext','sweep','mfont'];
-const THEMES=[
- {id:'atlas',n:'Atlas',k:'I',s:'An engraved anatomy atlas. Aged paper, sepia ink, oxblood and Prussian blue, hatched bars, and a monitor drawn like a kymograph drum.'},
- {id:'obsidian',n:'Obsidian',k:'II',s:'A watch dial at midnight. Black guilloché, gold leaf on Bodoni numerals, engraved Cinzel capitals, and tiers cast in metals.'},
- {id:'phosphor',n:'Phosphor',k:'III',s:'The 1985 ICU monitor. Green phosphor glow, scanlines, curved glass, amber alarms, and a slip printed on a dot-matrix.'},
- {id:'aurora',n:'Aurora',k:'IV',s:'Frosted glass over moving northern lights. Iridescent buttons, a translucent monitor, and the sky shifting behind every card.'},
- {id:'breath',n:'Breath',k:'V',s:'A bioluminescent deep sea that breathes. The whole app inhales and exhales at your ventilator rate, and alarms ripple red through the water.'},
- {id:'standard',n:'Standard',k:'',s:'The current look.'}];
+const DEFTHEME='breath';
+const THEMES=[{id:'breath',n:'Breath',k:'V',s:'A bioluminescent deep sea that breathes at your ventilator rate.'}];
 function themeRead(){const cs=getComputedStyle(document.documentElement);KKEYS.forEach(k=>K[k]=cs.getPropertyValue('--'+k).trim());
   K.glow=parseFloat(cs.getPropertyValue('--glow'))||0;
   const tl=cs.getPropertyValue('--tiers').trim().split(',').map(x=>x.trim()).filter(Boolean);
   TIERS.forEach((t,i)=>t.c=tl.length===TIERS.length?tl[i]:t.c0)}
-function setTheme(id,keep){const t=THEMES.find(x=>x.id===id)?id:'standard';document.documentElement.dataset.theme=t;
+function setTheme(id,keep){const t=THEMES.find(x=>x.id===id)?id:DEFTHEME;document.documentElement.dataset.theme=t;
   if(!keep){P.theme=t;save()}themeRead();const mc=document.querySelector('meta[name=theme-color]');if(mc)mc.content=K.bg||'#070a0c'}
 const casesPlayed=()=>P.hist.length+(P.histOld||0);
 const minSkill=()=>Math.min(...SKILLS.map(s=>skillOf(s[0])));
@@ -820,7 +610,7 @@ function weakSpot(){return SKILLS.filter(x=>P.skills[x[0]]&&P.skills[x[0]].n>=3)
 const VIEWS={};let curView=null;
 function view(name,fn){VIEWS[name]=fn}
 function go(h){if(location.hash!==h)location.hash=h;else route()}
-const NAVOF={theme:'home',sim:'vhub',vhub:'vhub',vcases:'vhub',ghub:'ghub',lab:'ghub',slip:'ghub',mission:'ghub',det:'ghub',gcases:'ghub'};
+const NAVOF={sim:'vhub',vhub:'vhub',vcases:'vhub',ghub:'ghub',lab:'ghub',slip:'ghub',mission:'ghub',det:'ghub',gcases:'ghub'};
 function route(){document.documentElement.classList.remove('alarming');const [name,...args]=(location.hash.slice(1)||'home').split('/');const key=VIEWS[name]?name:'home';
   if(GUIDE.active)GUIDE.stop(true);
   
@@ -1552,7 +1342,7 @@ function badge(t,size){const T=TIERS[t],c=T.c,lg=t===TIERS.length-1,stars=Math.f
    ${st}</svg>`}
 
 view('home',()=>{touchStreak();const T=tierNow(),nm=nextMission();
-  $('#hStreak').innerHTML=`<a href="#theme" style="color:inherit;text-decoration:none">${(P.streak.n||0)}-DAY STREAK · THEME</a>`;
+  $('#hStreak').textContent=`${(P.streak.n||0)}-DAY STREAK`;
   const vdone=VMISSIONS.filter(m=>P.missions[m.id]).length,gm=typeof GMISSIONS!=='undefined'?GMISSIONS:[],gdone=gm.filter(m=>P.missions[m.id]).length;
   $('#hStart').innerHTML=nm?`<div class="hd">START HERE · NEXT UP</div><h2>${nm.track==='vent'?'Ventilator school':'Blood gas school'}<small>${esc(nm.code)} · ${esc(nm.title)}</small></h2>
      <div class="bar"><i style="width:${Math.round(Object.keys(P.missions).length/MISSIONS.length*100)}%"></i></div><a class="btn go wide" href="${nm.track==='vent'?'#sim/m/'+nm.id:'#mission/'+nm.id}">${Object.keys(P.missions).length?'Continue':'Start'} ${esc(nm.code)} ›</a>`
@@ -1629,23 +1419,6 @@ function showEvents(ev){(ev||[]).forEach(e=>{if(e.type==='promoted')ceremony(e.t
   else if(e.type==='seriesStart')toast(`<b>Promotion series: ${TIERS[e.tier].n}</b><span>Win 4 of the next 5 cases.</span>`,'gold');
   else if(e.type==='seriesFailed')toast('<b>Series failed</b><span>Rating dropped. Climb back and try again.</span>','bad');
   else if(e.type==='series')toast(`<b>Series ${e.w}–${e.l}</b><span>4 wins promote you, 2 losses end it.</span>`)})}
-
-
-/* ---------- theme picker ---------- */
-view('theme',()=>{const cur=P.theme||'standard';
-  const sw=id=>{const d=document.createElement('div');d.dataset.theme=id;d.style.display='none';document.body.appendChild(d);
-    const cs=getComputedStyle(d),g=k=>cs.getPropertyValue('--'+k).trim();
-    const out=['bg','panel','ink','grn','cyn','yel','red'].map(k=>`<i style="background:${g(k)||'#333'}"></i>`).join('');
-    d.remove();return out};
-  $('#thBody').innerHTML=`<div class="top"><a class="back" href="#home" aria-label="Back">‹</a><div class="tt"><div class="hd">LOOK AND FEEL</div><b>Choose a theme</b></div></div>
-   <div class="brief">Tap one and the whole app changes at once, here and on every screen. Nothing else moves: the same missions, cases and rank. Pick the one you want to open at 3 a.m.</div>
-   <div class="thl">${THEMES.map(t=>`<button class="th ${t.id===cur?'on':''}" data-t="${t.id}" data-theme="${t.id}">
-     <span class="rn">${t.k||'·'}</span>
-     <span><b>${esc(t.n)}</b><span>${esc(t.s)}</span><span class="sw">${sw(t.id)}</span></span>
-     <em>${t.id===cur?'ON':'TRY'}</em></button>`).join('')}</div><div style="height:20px"></div>`;
-  $('#thBody .thl').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;
-    setTheme(b.dataset.t);VIEWS.theme();if(vmon)vmon.wipe&&vmon.wipe();
-    toast(`<b>${esc(THEMES.find(x=>x.id===b.dataset.t).n)}</b><span>Theme applied everywhere. Look at Home and the simulator.</span>`,'ok')}});
 
 /* ---------- case rounds: the screens that serve generated cases and grade them ---------- */
 const CR={gas:null,vent:null,qi:0,marks:[]};
@@ -1896,7 +1669,7 @@ view('exam',()=>{if(EX.on)return;
 addEventListener('hashchange',()=>{if(EX.on&&location.hash!=='#exam'&&location.hash!=='#sim/x')examAbandon()});
 
 /* ---------- boot ---------- */
-setTheme(P.theme||'standard',true);simWire();route();
+setTheme(P.theme||DEFTHEME,true);simWire();route();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 
 </script></body></html>
